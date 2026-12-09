@@ -1,9 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>games</title>
+
+<!-- PWA SETTINGS -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Games">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="./icon.png">
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif;cursor:none} body *{cursor:none!important}
@@ -24,15 +35,7 @@ main{max-width:1200px;margin:0 auto;padding:10px 22px 50px}
 .category-select{width:auto;min-width:0;max-width:190px;padding:3px 5px;border:1px solid #777;border-radius:2px;background:ButtonFace;color:ButtonText;font:13px Arial,Helvetica,sans-serif;cursor:auto}
 .empty-category{display:none;margin:0;padding:16px 0;color:#888;font-size:13px}
 .section-tabs{display:flex;gap:8px;align-items:center;margin:4px 0 20px}.section-tab{appearance:none;border:1px solid #444;border-radius:6px;background:#111;color:#aaa;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}.section-tab.active{background:#fff;color:#000;border-color:#fff}.chat-tab{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}.chat-tab small{font-size:10px;font-weight:400;color:#888;line-height:1.2}.chat-tab.active small{color:#666}.page-section[hidden]{display:none!important}
-/* Chat view expands edge-to-edge inside the page area. */
-body.chat-active main{max-width:none;width:100%;padding:0}
-body.chat-active .section-tabs{margin:4px 22px 14px}
-.chat-section{display:block;margin:0;padding:0;width:100%;height:calc(100dvh - 174px);min-height:420px}
-.chat-frame{display:block;width:100%;height:100%;min-height:0;border:0;border-radius:0;background:#080808}
-@media(max-width:520px){
-  body.chat-active .section-tabs{margin:4px 12px 12px}
-  .chat-section{height:calc(100dvh - 154px);min-height:380px}
-}
+.chat-section{margin:0;padding:0;width:100%;min-height:calc(100vh - 170px)}.chat-frame{display:block;width:100%;height:calc(100vh - 190px);min-height:520px;border:1px solid #252525;border-radius:9px;background:#080808}@media(max-width:520px){.chat-section{min-height:calc(100vh - 150px)}.chat-frame{height:calc(100vh - 170px);min-height:460px}}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
 .game[hidden]{display:none!important}
 .game{position:relative;display:block;overflow:hidden;border-radius:9px;background:#101010;text-decoration:none;cursor:pointer;transform:perspective(850px) translate3d(var(--cursor-x,0px),var(--cursor-y,0px),0) rotateX(var(--cursor-rotate-x,0deg)) rotateY(var(--cursor-rotate-y,0deg));transform-style:preserve-3d;will-change:transform;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,filter .22s ease}
@@ -58,7 +61,6 @@ body.chat-active .section-tabs{margin:4px 22px 14px}
 body.game-is-open{overflow:hidden}
 @media(max-width:600px){.game-close{top:12px;right:12px;width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.game-screen,.game-launcher{transition:none}}
-
 </style>
 </head>
 <body>
@@ -73,7 +75,7 @@ body.game-is-open{overflow:hidden}
     <div class="category-bar-wrap">
       <div class="category-picker">
         <select class="category-select" id="categorySelect" aria-label="game category">
-          <option value="all">nora games</option>
+          <option value="all">all games</option>
           <option value="noah">noah's tutoring games</option>
         </select>
       </div>
@@ -82,7 +84,7 @@ body.game-is-open{overflow:hidden}
     <p class="empty-category" id="noahsEmpty">no games have been added to noah's tutoring yet.</p>
   </section>
   <section class="page-section chat-section" id="chatSection" aria-label="chat" hidden>
-    <iframe class="chat-frame" src="https://noraproxy.github.io/chatrooms.html" title="chatrooms" loading="eager" allow="camera; microphone; autoplay; fullscreen; display-capture" allowfullscreen></iframe>
+    <iframe class="chat-frame" src="https://noraproxy.github.io/chatrooms.html" title="chatrooms" loading="lazy"></iframe>
   </section>
 </main>
 <div class="game-launcher" id="gameLauncher" aria-hidden="true">
@@ -178,9 +180,9 @@ const gamesTab = document.getElementById("gamesTab");
 const chatTab = document.getElementById("chatTab");
 const gamesSection = document.getElementById("gamesSection");
 const chatSection = document.getElementById("chatSection");
+
 function showSection(section) {
   const showChat = section === "chat";
-  document.body.classList.toggle("chat-active", showChat);
   gamesSection.hidden = showChat;
   chatSection.hidden = !showChat;
   gamesTab.classList.toggle("active", !showChat);
@@ -188,151 +190,201 @@ function showSection(section) {
   gamesTab.setAttribute("aria-selected", String(!showChat));
   chatTab.setAttribute("aria-selected", String(showChat));
 }
+
 gamesTab.addEventListener("click", () => showSection("games"));
 chatTab.addEventListener("click", () => showSection("chat"));
 
 const container = document.getElementById("games");
 const noahsEmpty = document.getElementById("noahsEmpty");
 const categorySelect = document.getElementById("categorySelect");
-let activeCategory = "all";
+
 games.forEach(game => {
   const card = document.createElement("div");
   card.className = "game";
   card._gameData = game;
   card.setAttribute("role", "button");
   card.tabIndex = 0;
+
   const image = document.createElement("img");
   image.src = game.image;
   image.alt = game.name;
   image.loading = "lazy";
+
   const info = document.createElement("div");
   info.className = "game-info";
+
   const title = document.createElement("strong");
   title.textContent = game.name;
+
   info.append(title);
   card.setAttribute("aria-label", game.name);
   card.append(image, info);
   card.dataset.noahGame = game["Noah's games"] === true ? "true" : "false";
   container.appendChild(card);
 });
+
 function applyCategory(category) {
-  activeCategory = category;
   const noahMode = category === "noah";
   let visibleCount = 0;
+
   cardsForFiltering.forEach(card => {
-    const show = category === "all" ? card.dataset.noahGame !== "true" : card.dataset.noahGame === "true";
+    const show = category === "all"
+      ? card.dataset.noahGame !== "true"
+      : card.dataset.noahGame === "true";
+
     card.hidden = !show;
     if (show) visibleCount++;
   });
+
   noahsEmpty.style.display = noahMode && visibleCount === 0 ? "block" : "none";
   categorySelect.value = category;
 }
+
 const cardsForFiltering = [...container.querySelectorAll(".game")];
 categorySelect.addEventListener("change", () => applyCategory(categorySelect.value));
+applyCategory("all");
 
 // Open games inside this page with an app-style thumbnail launch animation.
 const cards = [...document.querySelectorAll(".game")];
 const launcher = document.getElementById("gameLauncher");
 const gameFrame = document.getElementById("gameFrame");
 const closeGameButton = document.getElementById("closeGame");
+
 let openingImage = null;
 let launchBusy = false;
+
 function openGame(game, card) {
   if (launchBusy || launcher.classList.contains("open") || !game.link) return;
+
   launchBusy = true;
   const sourceImage = card.querySelector("img");
   const rect = sourceImage.getBoundingClientRect();
   const clone = sourceImage.cloneNode();
+
   clone.className = "game-opening-image";
   clone.style.left = `${rect.left}px`;
   clone.style.top = `${rect.top}px`;
   clone.style.width = `${rect.width}px`;
   clone.style.height = `${rect.height}px`;
+
   document.body.appendChild(clone);
   openingImage = clone;
   document.body.classList.add("game-is-open");
   launcher.classList.add("open");
   launcher.setAttribute("aria-hidden", "false");
   gameFrame.src = game.link;
-  // Keep keyboard input inside the game so Enter cannot reactivate the focused game card.
+
   requestAnimationFrame(() => gameFrame.focus({ preventScroll: true }));
+
   const animation = clone.animate([
     {left:`${rect.left}px`,top:`${rect.top}px`,width:`${rect.width}px`,height:`${rect.height}px`,borderRadius:"10px",opacity:1,transform:"scale(1)"},
     {left:"0px",top:"0px",width:"100vw",height:"100vh",borderRadius:"0px",opacity:0,transform:"scale(1.04)"}
-  ], {duration:620,easing:"cubic-bezier(.18,.78,.22,1)",fill:"forwards"});
+  ], {
+    duration:620,
+    easing:"cubic-bezier(.18,.78,.22,1)",
+    fill:"forwards"
+  });
+
   animation.finished.catch(()=>{}).then(()=>{
     clone.remove();
     if (openingImage === clone) openingImage = null;
     launchBusy = false;
   });
 }
+
 function closeGame() {
   launcher.classList.remove("open");
   launcher.setAttribute("aria-hidden", "true");
   document.body.classList.remove("game-is-open");
-  // Stop the game when its window closes.
   gameFrame.src = "about:blank";
-  if (openingImage) { openingImage.remove(); openingImage = null; }
+
+  if (openingImage) {
+    openingImage.remove();
+    openingImage = null;
+  }
+
   launchBusy = false;
 }
+
 cards.forEach(card => {
   card.addEventListener("click", () => openGame(card._gameData, card));
+
   card.addEventListener("keydown", event => {
-    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openGame(card._gameData, card); }
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openGame(card._gameData, card);
+    }
   });
 });
+
 closeGameButton.addEventListener("click", closeGame);
+
 document.addEventListener("keydown", event => {
   if (!launcher.classList.contains("open")) return;
+
   if (event.key === "Escape") {
     event.preventDefault();
     closeGame();
     return;
   }
-  // Never let Enter reactivate the thumbnail behind an already-open game.
+
   if (event.key === "Enter" && event.target !== gameFrame && event.target !== closeGameButton) {
     event.preventDefault();
     event.stopPropagation();
   }
 });
 
-// Prevent image Save As/context menus and unwanted double-click selection on the site.
+// Prevent image Save As/context menus and unwanted double-click selection.
 document.addEventListener("contextmenu", event => event.preventDefault());
 document.addEventListener("dragstart", event => event.preventDefault());
 document.addEventListener("dblclick", event => event.preventDefault());
-// Suppress the browser Save Page shortcut on this game hub.
+
 document.addEventListener("keydown", event => {
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") event.preventDefault();
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
+    event.preventDefault();
+  }
 });
 
 // Custom black-and-white circle cursor with a short alternating trail.
 const customCursor = document.getElementById("customCursor");
 let lastTrailAt = 0;
 let trailFlip = false;
+
 window.addEventListener("pointermove", event => {
   if (!customCursor || event.pointerType === "touch") return;
-  customCursor.style.transform = `translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%)`;
+
+  customCursor.style.transform =
+    `translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%)`;
+
   const now = performance.now();
+
   if (now - lastTrailAt > 24) {
     const particle = document.createElement("span");
     particle.className = `cursor-trail ${trailFlip ? "white" : "black"}`;
     particle.style.left = `${event.clientX}px`;
     particle.style.top = `${event.clientY}px`;
+
     document.body.appendChild(particle);
-    particle.addEventListener("animationend", () => particle.remove(), { once:true });
+
+    particle.addEventListener("animationend", () => particle.remove(), {
+      once:true
+    });
+
     trailFlip = !trailFlip;
     lastTrailAt = now;
   }
 });
+
 window.addEventListener("pointerdown", () => customCursor?.classList.add("down"));
 window.addEventListener("pointerup", () => customCursor?.classList.remove("down"));
 window.addEventListener("blur", () => customCursor?.classList.remove("down"));
 
-// Subtle cursor-driven parallax: cards tilt and drift toward the pointer.
+// Subtle cursor-driven parallax.
 const logo = document.querySelector(".logo");
 let pointerX = window.innerWidth / 2;
 let pointerY = window.innerHeight / 2;
 let framePending = false;
+
 function updateCursorMotion() {
   cards.forEach(card => {
     const rect = card.getBoundingClientRect();
@@ -340,41 +392,66 @@ function updateCursorMotion() {
     const centerY = rect.top + rect.height / 2;
     const dx = (pointerX - centerX) / Math.max(window.innerWidth, 1);
     const dy = (pointerY - centerY) / Math.max(window.innerHeight, 1);
+
     card.style.setProperty("--cursor-x", `${dx * 13}px`);
     card.style.setProperty("--cursor-y", `${dy * 13}px`);
     card.style.setProperty("--cursor-rotate-y", `${dx * 5}deg`);
     card.style.setProperty("--cursor-rotate-x", `${-dy * 5}deg`);
   });
+
   if (logo) {
     const dx = (pointerX / Math.max(window.innerWidth, 1) - .5);
     const dy = (pointerY / Math.max(window.innerHeight, 1) - .5);
     logo.style.transform = `translate3d(${dx * 9}px, ${dy * 6}px, 0)`;
   }
+
   framePending = false;
 }
+
 window.addEventListener("pointermove", event => {
   pointerX = event.clientX;
   pointerY = event.clientY;
+
   if (!framePending) {
     framePending = true;
     requestAnimationFrame(updateCursorMotion);
   }
 }, { passive: true });
+
 window.addEventListener("pointerleave", () => {
   pointerX = window.innerWidth / 2;
   pointerY = window.innerHeight / 2;
+
   if (!framePending) {
     framePending = true;
     requestAnimationFrame(updateCursorMotion);
   }
 });
+
 window.addEventListener("resize", () => {
   if (!framePending) {
     framePending = true;
     requestAnimationFrame(updateCursorMotion);
   }
 });
+
 updateCursorMotion();
 </script>
+
+<!-- PWA SERVICE WORKER REGISTRATION -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(registration => {
+        console.log("PWA ready:", registration.scope);
+      })
+      .catch(error => {
+        console.error("PWA registration failed:", error);
+      });
+  });
+}
+</script>
+
 </body>
 </html>
