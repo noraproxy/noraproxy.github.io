@@ -29,14 +29,14 @@ body{margin:0;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif;
 @media(hover:none),(pointer:coarse){body,body *{cursor:auto!important}.custom-cursor,.cursor-trail{display:none!important}}
 header{display:flex;justify-content:center;align-items:center;padding:18px 16px 12px}
 .logo{display:block;width:min(190px,42vw);max-height:68px;object-fit:contain;will-change:transform;transition:transform .18s ease-out}
-main{max-width:1200px;margin:0 auto;padding:10px 22px 50px}
+main{width:100%;max-width:none;margin:0;padding:10px 0 0;min-height:calc(100vh - 98px)}
 .game-category{margin:10px 0 34px}
 .category-bar-wrap{position:relative;display:flex;justify-content:flex-start;margin:4px 0 18px;z-index:20}
 .category-picker{display:inline-flex;align-items:center}
 .category-select{width:auto;min-width:0;max-width:190px;padding:3px 5px;border:1px solid #777;border-radius:2px;background:ButtonFace;color:ButtonText;font:13px Arial,Helvetica,sans-serif;cursor:auto}
 .empty-category{display:none;margin:0;padding:16px 0;color:#888;font-size:13px}
-.section-tabs{display:flex;gap:8px;align-items:center;margin:4px 0 20px}.section-tab{appearance:none;border:1px solid #444;border-radius:6px;background:#111;color:#aaa;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}.section-tab.active{background:#fff;color:#000;border-color:#fff}.chat-tab{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}.chat-tab small{font-size:10px;font-weight:400;color:#888;line-height:1.2}.chat-tab.active small{color:#666}.page-section[hidden]{display:none!important}
-.chat-section{margin:0;padding:0;width:100%;min-height:calc(100vh - 170px)}.chat-frame{display:block;width:100%;height:calc(100vh - 190px);min-height:520px;border:1px solid #252525;border-radius:9px;background:#080808}@media(max-width:520px){.chat-section{min-height:calc(100vh - 150px)}.chat-frame{height:calc(100vh - 170px);min-height:460px}}
+.section-tabs{display:flex;gap:8px;align-items:center;margin:4px 0 14px;padding:0 22px}.section-tab{appearance:none;border:1px solid #444;border-radius:6px;background:#111;color:#aaa;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}.section-tab.active{background:#fff;color:#000;border-color:#fff}.chat-tab{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}.chat-tab small{font-size:10px;font-weight:400;color:#888;line-height:1.2}.chat-tab.active small{color:#666}.page-section[hidden]{display:none!important}
+.game-category{padding:0 22px}.embed-section{display:block;margin:0;padding:0;width:100%;height:calc(100vh - 160px);height:calc(100dvh - 160px);min-height:360px;overflow:hidden}.embed-frame{display:block;width:100%;height:100%;min-height:0;border:0;border-radius:0;outline:0;background:#000}@media(max-width:520px){main{padding-top:8px}.section-tabs{padding:0 12px;margin-bottom:10px}.game-category{padding:0 12px}.embed-section{height:calc(100vh - 145px);height:calc(100dvh - 145px);min-height:360px}}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
 .game[hidden]{display:none!important}
 .game{position:relative;display:block;overflow:hidden;border-radius:9px;background:#101010;text-decoration:none;cursor:pointer;transform:perspective(850px) translate3d(var(--cursor-x,0px),var(--cursor-y,0px),0) rotateX(var(--cursor-rotate-x,0deg)) rotateY(var(--cursor-rotate-y,0deg));transform-style:preserve-3d;will-change:transform;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,filter .22s ease}
@@ -48,7 +48,7 @@ main{max-width:1200px;margin:0 auto;padding:10px 22px 50px}
 .game:hover .game-info,.game:focus-visible .game-info{opacity:1;transform:translateY(0)}
 .game-info strong{font-size:16px;line-height:1.2;margin-bottom:6px;text-shadow:0 2px 8px #000}
 @media(hover:none){.game-info{opacity:1;transform:none;background:linear-gradient(transparent 15%,rgba(0,0,0,.88) 100%);padding:10px}.game-info strong{font-size:13px}.game img{filter:brightness(.78)}}
-@media(max-width:520px){main{padding:10px 12px 30px}.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:520px){main{padding:8px 0 20px}.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 
 /* In-page game launcher */
 .game-launcher{position:fixed;inset:0;z-index:1000;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease}
@@ -74,6 +74,7 @@ body.game-is-open{overflow:hidden}
   <nav class="section-tabs" aria-label="sections">
     <button class="section-tab active" id="gamesTab" type="button" aria-selected="true">games</button>
     <button class="section-tab chat-tab" id="chatTab" type="button" aria-selected="false"><span>chat</span><small>with chatrooms, voice and video chat btw</small></button>
+    <button class="section-tab" id="songsTab" type="button" aria-selected="false">songs</button>
   </nav>
   <section class="page-section game-category" id="gamesSection" aria-label="games">
     <div class="category-bar-wrap">
@@ -87,8 +88,11 @@ body.game-is-open{overflow:hidden}
     <div class="games" id="games"></div>
     <p class="empty-category" id="noahsEmpty">no games have been added to noah's tutoring yet.</p>
   </section>
-  <section class="page-section chat-section" id="chatSection" aria-label="chat" hidden>
-    <iframe class="chat-frame" src="https://noraproxy.github.io/chatrooms.html" title="chatrooms" loading="lazy"></iframe>
+  <section class="page-section embed-section" id="chatSection" aria-label="chat" hidden>
+    <iframe class="embed-frame" src="https://noraproxy.github.io/chatrooms.html" title="chatrooms" loading="lazy" allow="autoplay; microphone; camera; fullscreen; clipboard-read; clipboard-write"></iframe>
+  </section>
+  <section class="page-section embed-section" id="songsSection" aria-label="songs" hidden>
+    <iframe class="embed-frame" src="https://noraproxy.github.io/songs.html" title="songs" loading="lazy" allow="autoplay; fullscreen"></iframe>
   </section>
 </main>
 <div class="game-launcher" id="gameLauncher" aria-hidden="true">
@@ -182,21 +186,25 @@ const games = [
 
 const gamesTab = document.getElementById("gamesTab");
 const chatTab = document.getElementById("chatTab");
+const songsTab = document.getElementById("songsTab");
 const gamesSection = document.getElementById("gamesSection");
 const chatSection = document.getElementById("chatSection");
+const songsSection = document.getElementById("songsSection");
 
 function showSection(section) {
-  const showChat = section === "chat";
-  gamesSection.hidden = showChat;
-  chatSection.hidden = !showChat;
-  gamesTab.classList.toggle("active", !showChat);
-  chatTab.classList.toggle("active", showChat);
-  gamesTab.setAttribute("aria-selected", String(!showChat));
-  chatTab.setAttribute("aria-selected", String(showChat));
+  gamesSection.hidden = section !== "games";
+  chatSection.hidden = section !== "chat";
+  songsSection.hidden = section !== "songs";
+  [[gamesTab,"games"],[chatTab,"chat"],[songsTab,"songs"]].forEach(([tab,name]) => {
+    const active = section === name;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", String(active));
+  });
 }
 
 gamesTab.addEventListener("click", () => showSection("games"));
 chatTab.addEventListener("click", () => showSection("chat"));
+songsTab.addEventListener("click", () => showSection("songs"));
 
 const container = document.getElementById("games");
 const noahsEmpty = document.getElementById("noahsEmpty");
