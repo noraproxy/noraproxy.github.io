@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>nora</title>
+<title>Nora</title>
 <meta name="description" content="nora is a upcoming w.i.p proxy where u can chat, call, play games, watch movies, use ai alot of more features, stay tuned, install to keep yourself updated!">
 
 <!-- PWA SETTINGS -->
@@ -12,9 +12,10 @@
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Games">
+<meta name="apple-mobile-web-app-title" content="Nora">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="apple-touch-icon" href="./icon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 
 <style>
 *{box-sizing:border-box}
@@ -32,6 +33,12 @@ header{display:flex;justify-content:center;align-items:center;padding:18px 16px 
 main{width:100%;max-width:none;margin:0;padding:10px 0 0;min-height:calc(100vh - 98px)}
 .game-category{margin:10px 0 34px}
 .category-bar-wrap{position:relative;display:flex;justify-content:flex-start;margin:4px 0 18px;z-index:20}
+.game-search-wrap{width:min(520px,100%);margin:0 0 12px}
+.game-search{display:block;width:100%;height:42px;padding:0 14px;border:1px solid #444;border-radius:7px;outline:none;background:#090909;color:#fff;font:14px Arial,Helvetica,sans-serif;transition:border-color .18s,background .18s}
+.game-search::placeholder{color:#777}
+.game-search:focus{border-color:#fff;background:#101010}
+.game-search-status{min-height:16px;margin:0 0 12px;color:#888;font-size:12px}
+.game-search-status:empty{display:none}
 .category-picker{display:inline-flex;align-items:center}
 .category-select{width:auto;min-width:0;max-width:190px;padding:3px 5px;border:1px solid #777;border-radius:2px;background:ButtonFace;color:ButtonText;font:13px Arial,Helvetica,sans-serif;cursor:auto}
 .empty-category{display:none;margin:0;padding:16px 0;color:#888;font-size:13px}
@@ -64,6 +71,25 @@ body.game-is-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.game-screen,.game-launcher{transition:none}}
 
 
+/* Local Nora account gate for chat and songs */
+.account-status{margin-left:auto;display:flex;align-items:center;gap:10px;color:#aaa;font-size:12px;min-width:0}.account-status[hidden]{display:none!important}
+.account-status button{border:1px solid #444;border-radius:6px;background:#111;color:#fff;padding:7px 10px;font:inherit;cursor:pointer}
+.account-modal[hidden]{display:none!important}
+.account-modal{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.84);backdrop-filter:blur(12px)}
+.account-card{position:relative;width:min(420px,100%);padding:30px;border:1px solid #444;border-radius:14px;background:#080808;box-shadow:0 24px 90px rgba(0,0,0,.7);color:#fff}
+.account-card h2{margin:0 0 8px;font-size:25px;letter-spacing:-.5px}
+.account-subtitle{margin:0 0 24px;color:#999;font-size:13px;line-height:1.5}
+.account-close{position:absolute;right:14px;top:12px;width:32px;height:32px;border:0;background:transparent;color:#aaa;font-size:25px;cursor:pointer}
+.account-form{display:grid;gap:13px}
+.account-form label{display:grid;gap:7px;color:#bbb;font-size:12px}
+.account-form input{width:100%;padding:12px 13px;border:1px solid #444;border-radius:7px;outline:none;background:#111;color:#fff;font:14px Arial, sans-serif}
+.account-form input:focus{border-color:#fff}
+.account-primary{width:100%;padding:12px;border:1px solid #fff;border-radius:7px;background:#fff;color:#000;font-size:14px;font-weight:700;cursor:pointer}
+.account-switch{margin-top:17px;text-align:center;color:#999;font-size:12px}
+.account-switch button{border:0;background:none;color:#fff;text-decoration:underline;font:inherit;cursor:pointer}
+.account-message{min-height:18px;margin:0;color:#ffb4b4;font-size:12px;line-height:1.4}
+@media(max-width:520px){.section-tabs{flex-wrap:wrap}.account-status{width:100%;margin:4px 0 0}.account-card{padding:25px 20px}}
+
 </style>
 </head>
 <body>
@@ -75,6 +101,7 @@ body.game-is-open{overflow:hidden}
     <button class="section-tab active" id="gamesTab" type="button" aria-selected="true">games</button>
     <button class="section-tab chat-tab" id="chatTab" type="button" aria-selected="false"><span>chat</span><small>with chatrooms, voice and video chat btw</small></button>
     <button class="section-tab" id="songsTab" type="button" aria-selected="false">songs</button>
+    <div class="account-status" id="accountStatus" hidden><span id="accountStatusText"></span><button id="signOutButton" type="button">sign out</button></div>
   </nav>
   <section class="page-section game-category" id="gamesSection" aria-label="games">
     <div class="category-bar-wrap">
@@ -85,6 +112,10 @@ body.game-is-open{overflow:hidden}
         </select>
       </div>
     </div>
+    <div class="game-search-wrap">
+      <input class="game-search" id="gameSearch" type="search" placeholder="search all games..." aria-label="search all games" autocomplete="off">
+    </div>
+    <p class="game-search-status" id="gameSearchStatus" aria-live="polite"></p>
     <div class="games" id="games"></div>
     <p class="empty-category" id="noahsEmpty">no games have been added to noah's tutoring yet.</p>
   </section>
@@ -95,6 +126,23 @@ body.game-is-open{overflow:hidden}
     <iframe class="embed-frame" src="https://noraproxy.github.io/songs.html" title="songs" loading="lazy" allow="autoplay; fullscreen"></iframe>
   </section>
 </main>
+
+<div class="account-modal" id="accountModal" hidden>
+  <section class="account-card" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <button class="account-close" id="accountClose" type="button" aria-label="close">×</button>
+    <h2 id="accountTitle">welcome to nora</h2>
+    <p class="account-subtitle" id="accountSubtitle">Sign in or create an account to use chat and songs.</p>
+    <form class="account-form" id="accountForm">
+      <label>username<input id="accountUsername" name="username" type="text" autocomplete="username" minlength="3" maxlength="24" required></label>
+      <label>password<input id="accountPassword" name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+      <label id="confirmPasswordWrap" hidden>confirm password<input id="accountConfirm" name="confirmPassword" type="password" autocomplete="new-password" minlength="8"></label>
+      <p class="account-message" id="accountMessage" role="status" aria-live="polite"></p>
+      <button class="account-primary" id="accountSubmit" type="submit">sign in</button>
+    </form>
+    <p class="account-switch" id="accountSwitch">new to nora? <button id="switchAccountMode" type="button">create an account</button></p>
+  </section>
+</div>
+
 <div class="game-launcher" id="gameLauncher" aria-hidden="true">
   <div class="game-screen">
     <iframe id="gameFrame" title="game" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write" allowfullscreen></iframe>
@@ -202,9 +250,118 @@ function showSection(section) {
   });
 }
 
+const accountModal = document.getElementById("accountModal");
+const accountForm = document.getElementById("accountForm");
+const accountUsername = document.getElementById("accountUsername");
+const accountPassword = document.getElementById("accountPassword");
+const accountConfirm = document.getElementById("accountConfirm");
+const confirmPasswordWrap = document.getElementById("confirmPasswordWrap");
+const accountMessage = document.getElementById("accountMessage");
+const accountSubmit = document.getElementById("accountSubmit");
+const accountTitle = document.getElementById("accountTitle");
+const accountSubtitle = document.getElementById("accountSubtitle");
+const accountSwitch = document.getElementById("accountSwitch");
+const switchAccountMode = document.getElementById("switchAccountMode");
+const accountStatus = document.getElementById("accountStatus");
+const accountStatusText = document.getElementById("accountStatusText");
+let accountMode = "login";
+let requestedSection = "chat";
+let currentAccount = localStorage.getItem("nora_current_account") || "";
+const ACCOUNT_STORAGE_KEY = "nora_local_accounts_v1";
+
+function readAccounts(){
+  try { return JSON.parse(localStorage.getItem(ACCOUNT_STORAGE_KEY) || "{}"); }
+  catch { return {}; }
+}
+function updateAccountStatus(){
+  accountStatus.hidden = !currentAccount;
+  accountStatusText.textContent = currentAccount ? `signed in as ${currentAccount}` : "";
+}
+function openAccountGate(section){
+  requestedSection = section;
+  accountModal.hidden = false;
+  accountMessage.textContent = "";
+  accountUsername.value = "";
+  accountPassword.value = "";
+  accountConfirm.value = "";
+  setAccountMode("login");
+  setTimeout(() => accountUsername.focus(), 40);
+}
+function closeAccountGate(){ accountModal.hidden = true; }
+function setAccountMode(mode){
+  accountMode = mode;
+  const creating = mode === "signup";
+  accountTitle.textContent = creating ? "create your nora account" : "welcome back";
+  accountSubtitle.textContent = creating ? "Create an account to unlock chat and songs." : "Sign in to continue to chat or songs.";
+  confirmPasswordWrap.hidden = !creating;
+  accountConfirm.required = creating;
+  accountSubmit.textContent = creating ? "create account" : "sign in";
+  accountPassword.autocomplete = creating ? "new-password" : "current-password";
+  accountSwitch.innerHTML = creating ? 'already have an account? <button id="switchAccountMode" type="button">sign in</button>' : 'new to nora? <button id="switchAccountMode" type="button">create an account</button>';
+  document.getElementById("switchAccountMode").addEventListener("click", () => setAccountMode(creating ? "login" : "signup"));
+  accountMessage.textContent = "";
+}
+async function passwordDigest(password, salt){
+  const bytes = new TextEncoder().encode(`${salt}:${password}`);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2,"0")).join("");
+}
+function makeSalt(){
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return [...bytes].map(byte => byte.toString(16).padStart(2,"0")).join("");
+}
+accountForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const username = accountUsername.value.trim();
+  const password = accountPassword.value;
+  if(!/^[a-zA-Z0-9_]{3,24}$/.test(username)){
+    accountMessage.textContent = "Use 3–24 letters, numbers, or underscores for your username.";
+    return;
+  }
+  if(password.length < 8){ accountMessage.textContent = "Your password must be at least 8 characters."; return; }
+  if(!crypto?.subtle){ accountMessage.textContent = "Secure sign-in is unavailable in this browser."; return; }
+  accountSubmit.disabled = true;
+  accountSubmit.textContent = accountMode === "signup" ? "creating..." : "signing in...";
+  try{
+    const accounts = readAccounts();
+    const key = username.toLowerCase();
+    if(accountMode === "signup"){
+      if(accounts[key]){ accountMessage.textContent = "That username is already taken on this browser."; return; }
+      if(password !== accountConfirm.value){ accountMessage.textContent = "Your passwords do not match."; return; }
+      const salt = makeSalt();
+      accounts[key] = { username, salt, passwordHash: await passwordDigest(password, salt) };
+      localStorage.setItem(ACCOUNT_STORAGE_KEY, JSON.stringify(accounts));
+    }else{
+      const account = accounts[key];
+      if(!account || account.passwordHash !== await passwordDigest(password, account.salt)){
+        accountMessage.textContent = "Incorrect username or password.";
+        return;
+      }
+    }
+    currentAccount = username;
+    localStorage.setItem("nora_current_account", username);
+    updateAccountStatus();
+    closeAccountGate();
+    showSection(requestedSection);
+  }catch(error){
+    accountMessage.textContent = "Something went wrong saving your account in this browser.";
+  }finally{
+    accountSubmit.disabled = false;
+    accountSubmit.textContent = accountMode === "signup" ? "create account" : "sign in";
+  }
+});
+document.getElementById("accountClose").addEventListener("click", closeAccountGate);
+accountModal.addEventListener("click", event => { if(event.target === accountModal) closeAccountGate(); });
+document.getElementById("signOutButton").addEventListener("click", () => {
+  currentAccount = "";
+  localStorage.removeItem("nora_current_account");
+  updateAccountStatus();
+  showSection("games");
+});
 gamesTab.addEventListener("click", () => showSection("games"));
-chatTab.addEventListener("click", () => showSection("chat"));
-songsTab.addEventListener("click", () => showSection("songs"));
+chatTab.addEventListener("click", () => currentAccount ? showSection("chat") : openAccountGate("chat"));
+songsTab.addEventListener("click", () => currentAccount ? showSection("songs") : openAccountGate("songs"));
+updateAccountStatus();
 
 const container = document.getElementById("games");
 const noahsEmpty = document.getElementById("noahsEmpty");
@@ -235,26 +392,38 @@ games.forEach(game => {
   container.appendChild(card);
 });
 
-function applyCategory(category) {
-  const noahMode = category === "noah";
+const cardsForFiltering = [...container.querySelectorAll(".game")];
+const gameSearch = document.getElementById("gameSearch");
+const gameSearchStatus = document.getElementById("gameSearchStatus");
+
+function applyFilters() {
+  const category = categorySelect.value;
+  const query = gameSearch.value.trim().toLocaleLowerCase();
+  const searching = query.length > 0;
   let visibleCount = 0;
 
   cardsForFiltering.forEach(card => {
-    const show = category === "all"
-      ? card.dataset.noahGame !== "true"
+    const name = card._gameData.name.toLocaleLowerCase();
+    // A search always checks the complete game library, including every category.
+    const matchesSearch = !searching || name.includes(query);
+    const matchesCategory = searching || category === "all"
+      ? true
       : card.dataset.noahGame === "true";
+    const show = matchesSearch && matchesCategory;
 
     card.hidden = !show;
     if (show) visibleCount++;
   });
 
-  noahsEmpty.style.display = noahMode && visibleCount === 0 ? "block" : "none";
-  categorySelect.value = category;
+  noahsEmpty.style.display = !searching && category === "noah" && visibleCount === 0 ? "block" : "none";
+  gameSearchStatus.textContent = searching
+    ? `${visibleCount} ${visibleCount === 1 ? "game" : "games"} found across all categories`
+    : "";
 }
 
-const cardsForFiltering = [...container.querySelectorAll(".game")];
-categorySelect.addEventListener("change", () => applyCategory(categorySelect.value));
-applyCategory("all");
+categorySelect.addEventListener("change", applyFilters);
+gameSearch.addEventListener("input", applyFilters);
+applyFilters();
 
 // Open games inside this page with an app-style thumbnail launch animation.
 const cards = [...document.querySelectorAll(".game")];
@@ -454,15 +623,15 @@ updateCursorMotion();
 
 <!-- PWA SERVICE WORKER REGISTRATION -->
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .then(registration => {
-        console.log("PWA ready:", registration.scope);
-      })
-      .catch(error => {
-        console.error("PWA registration failed:", error);
-      });
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", async () => {
+    try {
+      const registration = await navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" });
+      registration.update().catch(() => {});
+      console.log("Nora PWA ready:", registration.scope);
+    } catch (error) {
+      console.error("Nora PWA registration failed:", error);
+    }
   });
 }
 </script>
