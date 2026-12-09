@@ -23,6 +23,16 @@ main{max-width:1200px;margin:0 auto;padding:10px 22px 50px}
 .category-picker{display:inline-flex;align-items:center}
 .category-select{width:auto;min-width:0;max-width:190px;padding:3px 5px;border:1px solid #777;border-radius:2px;background:ButtonFace;color:ButtonText;font:13px Arial,Helvetica,sans-serif;cursor:auto}
 .empty-category{display:none;margin:0;padding:16px 0;color:#888;font-size:13px}
+.section-tabs{display:flex;gap:8px;align-items:center;margin:4px 0 20px}.section-tab{appearance:none;border:1px solid #444;border-radius:6px;background:#111;color:#aaa;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}.section-tab.active{background:#fff;color:#000;border-color:#fff}.chat-tab{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}.chat-tab small{font-size:10px;font-weight:400;color:#888;line-height:1.2}.chat-tab.active small{color:#666}.page-section[hidden]{display:none!important}
+/* Chat view expands edge-to-edge inside the page area. */
+body.chat-active main{max-width:none;width:100%;padding:0}
+body.chat-active .section-tabs{margin:4px 22px 14px}
+.chat-section{display:block;margin:0;padding:0;width:100%;height:calc(100dvh - 174px);min-height:420px}
+.chat-frame{display:block;width:100%;height:100%;min-height:0;border:0;border-radius:0;background:#080808}
+@media(max-width:520px){
+  body.chat-active .section-tabs{margin:4px 12px 12px}
+  .chat-section{height:calc(100dvh - 154px);min-height:380px}
+}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
 .game[hidden]{display:none!important}
 .game{position:relative;display:block;overflow:hidden;border-radius:9px;background:#101010;text-decoration:none;cursor:pointer;transform:perspective(850px) translate3d(var(--cursor-x,0px),var(--cursor-y,0px),0) rotateX(var(--cursor-rotate-x,0deg)) rotateY(var(--cursor-rotate-y,0deg));transform-style:preserve-3d;will-change:transform;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,filter .22s ease}
@@ -55,17 +65,24 @@ body.game-is-open{overflow:hidden}
 <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
 <header><img class="logo" src="https://noraproxy.github.io/logo.png" alt="logo"></header>
 <main>
-  <div class="category-bar-wrap">
-    <div class="category-picker">
-      <select class="category-select" id="categorySelect" aria-label="game category">
-        <option value="all">all games</option>
-        <option value="noah">noah's tutoring games</option>
-      </select>
+  <nav class="section-tabs" aria-label="sections">
+    <button class="section-tab active" id="gamesTab" type="button" aria-selected="true">games</button>
+    <button class="section-tab chat-tab" id="chatTab" type="button" aria-selected="false"><span>chat</span><small>with chatrooms, voice and video chat btw</small></button>
+  </nav>
+  <section class="page-section game-category" id="gamesSection" aria-label="games">
+    <div class="category-bar-wrap">
+      <div class="category-picker">
+        <select class="category-select" id="categorySelect" aria-label="game category">
+          <option value="all">all games</option>
+          <option value="noah">noah's tutoring games</option>
+        </select>
+      </div>
     </div>
-  </div>
-  <section class="game-category" aria-label="games">
     <div class="games" id="games"></div>
     <p class="empty-category" id="noahsEmpty">no games have been added to noah's tutoring yet.</p>
+  </section>
+  <section class="page-section chat-section" id="chatSection" aria-label="chat" hidden>
+    <iframe class="chat-frame" src="https://noraproxy.github.io/chatrooms.html" title="chatrooms" loading="eager" allow="camera; microphone; autoplay; fullscreen; display-capture" allowfullscreen></iframe>
   </section>
 </main>
 <div class="game-launcher" id="gameLauncher" aria-hidden="true">
@@ -157,6 +174,23 @@ const games = [
   {"Noah's games": false, "name": "sonic robo blast 2 (v2.2.13, with only lan play)", "image": "https://srb2wp-data.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/srb2-title.png", "link": "https://chromaticpipe.github.io/SRB2-WASM/"}
 ];
 
+const gamesTab = document.getElementById("gamesTab");
+const chatTab = document.getElementById("chatTab");
+const gamesSection = document.getElementById("gamesSection");
+const chatSection = document.getElementById("chatSection");
+function showSection(section) {
+  const showChat = section === "chat";
+  document.body.classList.toggle("chat-active", showChat);
+  gamesSection.hidden = showChat;
+  chatSection.hidden = !showChat;
+  gamesTab.classList.toggle("active", !showChat);
+  chatTab.classList.toggle("active", showChat);
+  gamesTab.setAttribute("aria-selected", String(!showChat));
+  chatTab.setAttribute("aria-selected", String(showChat));
+}
+gamesTab.addEventListener("click", () => showSection("games"));
+chatTab.addEventListener("click", () => showSection("chat"));
+
 const container = document.getElementById("games");
 const noahsEmpty = document.getElementById("noahsEmpty");
 const categorySelect = document.getElementById("categorySelect");
@@ -186,7 +220,7 @@ function applyCategory(category) {
   const noahMode = category === "noah";
   let visibleCount = 0;
   cardsForFiltering.forEach(card => {
-    const show = category === "all" || card.dataset.noahGame === "true";
+    const show = category === "all" ? card.dataset.noahGame !== "true" : card.dataset.noahGame === "true";
     card.hidden = !show;
     if (show) visibleCount++;
   });
