@@ -62,10 +62,13 @@ main{max-width:1200px;margin:0 auto;padding:10px 22px 50px}
 body.game-is-open{overflow:hidden}
 @media(max-width:600px){.game-close{top:12px;right:12px;width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.game-screen,.game-launcher{transition:none}}
+
+
 </style>
 </head>
 <body>
 <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+
 <header><img class="logo" src="https://noraproxy.github.io/logo.png" alt="logo"></header>
 <main>
   <nav class="section-tabs" aria-label="sections">
@@ -438,6 +441,8 @@ window.addEventListener("resize", () => {
 
 updateCursorMotion();
 </script>
+
+
 
 <!-- PWA SERVICE WORKER REGISTRATION -->
 <script>
