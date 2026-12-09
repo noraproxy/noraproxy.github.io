@@ -1,0 +1,780 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:Inter,Arial,sans-serif;user-select:none;-webkit-user-select:none}
+button{font:inherit;cursor:pointer}
+main{max-width:1400px;margin:auto;padding:25px 30px 125px}
+.search{position:sticky;top:0;z-index:5;background:#000;padding:5px 0 18px}
+.search input{width:100%;height:48px;background:#171717;border:1px solid #292929;border-radius:30px;padding:0 20px;color:#fff;font-size:14px;outline:none;transition:.2s}
+.search input:focus{border-color:#fff;background:#171717}
+.search input::placeholder{color:#aaa}
+.song-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.song{position:relative;aspect-ratio:1;min-width:0;overflow:hidden;border-radius:9px;background:#151515;cursor:pointer;transition:transform .2s,border-color .2s;border:1px solid #242424}
+.song:hover{transform:translateY(-3px);border-color:#777}
+.song.playing{border:2px solid #fff}
+.song img{display:block;width:100%;height:100%;object-fit:cover;background:#171717;pointer-events:none;-webkit-user-drag:none}
+.song-info{position:absolute;inset:auto 0 0;padding:38px 12px 13px;background:linear-gradient(transparent,rgba(0,0,0,.94));opacity:0;transition:opacity .2s;min-width:0}
+.song:hover .song-info,.song.playing .song-info{opacity:1}
+.song-name{font-size:14px;font-weight:700;margin-bottom:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
+.song-composer{font-size:11px;color:#ddd;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.song.playing .song-name{color:#fff}
+.row-play{position:absolute;right:10px;bottom:10px;width:35px;height:35px;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:#000;opacity:0;transition:.2s}
+.song:hover .row-play,.song.playing .row-play{opacity:1}
+.row-play:hover{background:#444}
+.row-play svg{width:19px;height:19px}
+#empty{text-align:center;padding:45px;color:#aaa;display:none;font-size:14px}
+
+.player{position:fixed;bottom:0;left:0;width:100%;min-height:91px;background:#000;border-top:1px solid #292929;z-index:10;display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:center;padding:10px 22px;gap:20px}
+.now{display:flex;align-items:center;gap:12px;min-width:0}
+.now img{width:55px;height:55px;border-radius:5px;object-fit:cover;background:#222}
+.now-info{min-width:0}
+.now-info strong{font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.now-info small{font-size:11px;color:#aaa;display:block;margin-top:5px}
+.icon{background:none;border:0;color:#aaa;padding:7px;display:grid;place-items:center;transition:.2s}
+.icon:hover{color:white;transform:scale(1.1)}
+.icon.active{color:#fff}
+.icon svg{width:19px;height:19px}
+.center{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0}
+.controls{display:flex;align-items:center;gap:19px}
+.play{width:37px;height:37px;background:#fff;color:#000;border:0;border-radius:50%;display:grid;place-items:center;transition:.2s}
+.play:hover{transform:scale(1.1)}
+.play svg{width:19px;height:19px}
+.timeline{display:flex;align-items:center;gap:9px;width:100%}
+.time{font-size:10px;color:#aaa;min-width:32px;text-align:center;font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;height:4px;background:#555;border-radius:5px;outline:none;cursor:pointer;flex:1}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:white;opacity:0;transition:.2s}
+input[type=range]:hover::-webkit-slider-thumb{opacity:1}
+input[type=range]{accent-color:#fff}
+input[type=range]:hover{accent-color:#fff}
+.right{display:flex;align-items:center;justify-content:flex-end;gap:9px}
+.volume{width:90px}
+.status{font-size:10px;color:#aaa;text-align:center;height:12px}
+
+.overlay{position:fixed;inset:0;background:#000;z-index:30;display:none}
+.overlay.show{display:flex}
+.fullscreen{flex-direction:column;align-items:center;justify-content:center;padding:30px;background:radial-gradient(ellipse at 50% 20%,#242424,#050505 65%)}
+.close{position:absolute;top:24px;right:25px;width:42px;height:42px;border:0;border-radius:50%;background:#ffffff15;color:white;display:grid;place-items:center;transition:.2s}
+.close:hover{background:#ffffff30;transform:rotate(90deg)}
+.full-cover{width:min(45vh,380px);aspect-ratio:1;object-fit:cover;border-radius:9px;box-shadow:0 25px 80px #0009;animation:appear .5s ease}
+.full-name{font-size:clamp(23px,4vw,38px);font-weight:800;margin:27px 0 8px;text-align:center}
+.full-composer{color:#aaa;font-size:14px}
+.full-controls{display:flex;align-items:center;gap:25px;margin:27px 0 18px}
+.full-controls .play{width:53px;height:53px}
+.full-controls .icon svg{width:23px;height:23px}
+.full-timeline{width:min(480px,90%);display:flex;align-items:center;gap:12px}
+.full-timeline .time{font-size:11px}
+
+.lyrics{background:radial-gradient(ellipse at 50% 50%,#202020,#000 75%);flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center}
+.lyrics-label{position:absolute;top:35px;color:#999;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.lyrics-title{font-size:clamp(22px,4vw,34px);font-weight:800;margin-bottom:35px}
+.lyrics-text{font-size:clamp(21px,4vw,40px);font-weight:700;line-height:1.65;max-width:850px;color:white;overflow-y:auto;max-height:65vh;white-space:pre-wrap;overflow-wrap:anywhere}
+.lyrics-empty{color:#aaa;font-size:16px;font-weight:400}
+
+@keyframes appear{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+
+@media(min-width:701px) and (max-width:1000px){.song-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+@media(max-width:700px){
+ main{padding:15px 12px 130px}
+ .player{grid-template-columns:1fr auto;gap:8px;padding:9px 12px;min-height:120px}
+ .center{grid-column:1/3;grid-row:2;gap:6px}
+ .now img{width:43px;height:43px}
+ .right .volume{display:none}
+ .controls{gap:15px}
+ .song-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .song-info{padding:30px 8px 9px}
+ .song-name{font-size:12px}
+ .song-composer{font-size:10px}
+ .row-play{opacity:1;width:30px;height:30px;right:7px;bottom:7px}
+ .full-cover{width:min(65vw,330px)}
+}
+</style>
+</head>
+<body>
+
+<main>
+ <div class="search">
+  <input id="search" type="search" placeholder="Search songs, composers, artists...">
+ </div>
+ <div class="song-list" id="songList"></div>
+ <div id="empty">No songs found.</div>
+</main>
+
+<audio id="audio" preload="metadata"></audio>
+
+<footer class="player">
+ <div class="now">
+  <img id="cover" src="" alt="">
+  <div class="now-info">
+   <strong id="nowName">Choose a song</strong>
+   <small id="nowComposer">Your music</small>
+  </div>
+  <button class="icon" id="lyricsOpen" title="Fullscreen lyrics">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>
+  </button>
+ </div>
+
+ <div class="center">
+  <div class="controls">
+   <button class="icon" id="shuffle" title="Shuffle">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 14 4 4-4 4M18 2l4 4-4 4M2 18h2.5a6 6 0 0 0 4.2-1.8L18 6M2 6h2.5a6 6 0 0 1 4.2 1.8l1.5 1.5M14 14l4 4"/></svg>
+   </button>
+   <button class="icon" id="previous" title="Previous">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zm13 0v14L9 12z"/></svg>
+   </button>
+   <button class="play" id="play" title="Play">
+    <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>
+   </button>
+   <button class="icon" id="next" title="Next">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg>
+   </button>
+   <button class="icon" id="repeat" title="Repeat">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg>
+   </button>
+  </div>
+  <div class="timeline">
+   <span class="time" id="currentTime">0:00</span>
+   <input type="range" id="seek" min="0" max="1000" value="0">
+   <span class="time" id="totalTime">0:00</span>
+  </div>
+ </div>
+
+ <div class="right">
+  <button class="icon" id="mute" title="Mute">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/></svg>
+  </button>
+  <input class="volume" id="volume" type="range" min="0" max="100" value="70">
+  <button class="icon" id="fullscreenOpen" title="Fullscreen player">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg>
+  </button>
+ </div>
+</footer>
+
+<div class="overlay fullscreen" id="fullscreen">
+ <button class="close" id="closeFull">✕</button>
+ <img class="full-cover" id="fullCover" src="" alt="">
+ <div class="full-name" id="fullName">Choose a song</div>
+ <div class="full-composer" id="fullComposer"></div>
+ <div class="full-controls">
+  <button class="icon" id="fullShuffle">⇄</button>
+  <button class="icon" id="fullPrevious">◀</button>
+  <button class="play" id="fullPlay">
+   <svg id="fullPlayIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>
+  </button>
+  <button class="icon" id="fullNext">▶</button>
+  <button class="icon" id="fullRepeat">↻</button>
+ </div>
+ <div class="full-timeline">
+  <span class="time" id="fullCurrent">0:00</span>
+  <input type="range" id="fullSeek" min="0" max="1000" value="0">
+  <span class="time" id="fullTotal">0:00</span>
+ </div>
+</div>
+
+<div class="overlay lyrics" id="lyrics">
+ <button class="close" id="closeLyrics">✕</button>
+ <div class="lyrics-label">NOW PLAYING</div>
+ <div class="lyrics-title" id="lyricsTitle">Lyrics</div>
+ <div class="lyrics-text" id="lyricsText">
+  <div class="lyrics-empty">Lyrics aren't available for this song.</div>
+ </div>
+</div>
+
+<script>
+const SONGS = [
+{name:"All I need",tagline:"(composed by Monstercat, Slushii, Aviella)",url:"https://proxysuniversity.github.io/untitled-car-project/(composed%20by%20Monstercat,%20Slushii,%20Aviella)%20All%20I%20need.mp3",thumbnail:"https://proxysuniversity.github.io/untitled-car-project/All%20i%20need.png",lyrics:`
+PASTE LYRICS HERE
+`},
+{name:"Blossom Haze, Press Garden Act 2",tagline:"(composed by Tee Lopes)",url:"https://proxysuniversity.github.io/untitled-car-project/(composed%20by%20Tee%20Lopes)%20Blossom%20Haze,%20Press%20Garden%20Act%202.mp3",thumbnail:"https://proxysuniversity.github.io/untitled-car-project/Blossom%20Haze,%20Press%20Garden%20Act%202.png",lyrics:``},
+{name:"Lucid Dreams",tagline:"(composed by Juice WRLD)",url:"https://proxysuniversity.github.io/untitled-car-project/(composed%20by%20Juice%20WRLD)%20Lucid%20Dreams.mp3",thumbnail:"https://proxysuniversity.github.io/untitled-car-project/Lucid%20Dreams.png",lyrics:``},
+{name:"grand piano",tagline:"(composed by nicopatty)",url:"https://proxysuniversity.github.io/untitled-car-project/(composed%20by%20nicopatty)%20grand%20piano.mp3",thumbnail:"https://proxysuniversity.github.io/untitled-car-project/grand%20piano.png",lyrics:``},
+{name:"Late 2",tagline:"(composed by Cayo, Trippie Redd)",url:"https://proxysuniversity.github.io/untitled-car-project/(composed%20by%20Cayo,%20Trippie%20Redd)%20Late%202.mp3",thumbnail:"https://proxysuniversity.github.io/untitled-car-project/Late%202.png",lyrics:`chorus
+Huh, and she like, "Fuck it, it′s too late for this"
+Huh, but it's not late for him
+Shawty, stay away from me
+Huh, since you feel safe with him
+Shawty, yeah, you did me bad
+Huh, but you do good for him
+Throw my heart up in the trash
+Huh, but still, you stood for him
+verse
+Turned too fast, can′t wait much longer
+Huh, majesty, yeah, you my Honor
+Huh, love of my life, but I call her a goner
+Huh, white plug, so I'm callin' him Connor
+Said that it′s over, she sending me under
+I know I′m for you, I got it
+Steel on my dog, I call him Goddard
+One day, woke up and I'm fallin′
+When I asked you what it really was, you said you ain't know
+You said that you hurting me, but you can′t let me go
+I don't want this shit to end, just had to let you know
+I just want my baby back, just want my baby home
+bridge
+Home, want my baby home
+Home, home-home-home
+Home, want my baby home
+Home, want my baby home
+verse
+Huh, I ain′t make her yet, but, yeah, I love my daughter
+Huh, let that nigga try me, I skip by the water
+Every problem that we had, girl, I tried to solve it
+Huh, fuck these people on your dick, girl, you know you poppin'
+I wanna kill him when he wit' her
+Huh, I′m a demon, I′m a real wig splitter
+Huh, Backwoods spark, I'm smokin′ on Swisher
+I ain't tryna fall back in the middle
+I been dancin′, I been singin', I been rappin′ since I was little
+Huh, I'll trade everything that I got, baby (yeah), gotta make it ship
+I'm the big dog, I ain′t ever been in no Goddamn kennel (nah)
+All it take is one call, I′ll have yo' ass in the river (ha)
+Wrist cold, neck cold, snow cone, give yo′ ass the shivers (ha)
+I only hang with the members, all by myself, I don't got contenders
+Smokin′ on 'wood, won′t get no splinter
+I don't even wear no coat in the winter
+I'm hot like hell, I′m raised by the sinners
+We on a yacht, shiver me timbers
+I′m in a 'Rari, the seats is ember
+Left him in the dust, all he see is the fender
+One foot and I crash, defeat the defender
+Can′t do it himself 'cause he a depender
+Read in between lines, like I got a Kindle
+I give ′em a show, I'm on Jimmy Kimmel
+I put down that plan, I gave them the demo
+I was hoping you would get the damn memo
+I′m rich on purpose, no coincidental
+No lie, I'm perfect, on this instrumental
+Tryna rage, I ain't tryna be sentimental
+Hoping that you was tryna suck my pickle (Big 14, know what the fuck goin′ on)
+chorus
+Huh, and she like, "Fuck it, it′s too late for this"
+Huh, but it's not late for him
+Shawty, stay away from me
+Huh, since you feel safe with him
+Shawty, yeah, you did me bad
+Huh, but you do good for him
+Throw my heart up in the trash
+Huh, but still, you stood for him
+outro
+Turned too fast, can′t wait much longer
+Huh, majesty, yeah, you my Honor
+Huh, love of my life, but I call her a goner
+Writer(s): Michael Lamar White Ii, Nick Manson, Justin Tranter, Julia Michaels`},
+{name:"oh yeah",tagline:"(composed by Steve Lacy)",url:"https://proxysuniversity.github.io/untitled-car-project/(composed%20by%20Steve%20Lacy)%20oh%20yeah.mp3",thumbnail:"https://proxysuniversity.github.io/untitled-car-project/Oh%20yeah.png",lyrics:`Come on, come on, come on
+Oh, oh
+Come on, come on, come on
+Oh, oh
+Come on, come on, come on
+Life's a bitch
+And then you live again
+Tragedies and wins
+Breakups with your friends
+Memories of home
+Feels like life is moving on
+I don't wanna lose again
+Please, I beg
+Could my hope be of value?
+Let me out tonight (out, out)
+We're too young to die (out, out)
+Come on, come on, come on (ooh, ooh, ooh, ooh, ooh, ooh, ooh)
+Oh, oh
+Come on, come on, come on (ooh, ooh, ooh, ooh, ooh, ooh, ooh)
+Oh, oh
+Source: LyricFind
+Songwriters: Bret Lunsford /  Britanny Foushee /  Karl Blau /  Matthew Castellanos /  Philip Elverum /  Steve Thomas Lacy-Moya
+Oh Yeah? lyrics © Warner Chappell Music, Inc`},
+{name:"That’s What I Like",tagline:"(composed by Bruno Mars)",url:"https://proxysuniversity.github.io/songs/(composed%20by%20Bruno%20Mars)%20That%E2%80%99s%20What%20I%20Like.mp3",thumbnail:"https://proxysuniversity.github.io/songs/That's%20What%20I%20Like.png",lyrics:``},
+{name:"Ciao!",tagline:"(composed by Bryson Tiller)",url:"https://proxysuniversity.github.io/songs/(composed%20by%20Bryson%20Tiller)%20Ciao!.mp3",thumbnail:"https://proxysuniversity.github.io/songs/Ciao!.png",lyrics:`You got a two-day trial before I take back my time and make you pay
+30-day trial before I make my mind that it's a waste (yeah)
+Trials and tribulations (oh, oh)
+Ciao, ciao, ciao
+Kissin' in Paris, I guess we could do it French (wow)
+Eatin' lo mein, it's chow for now, chow, chow
+She got me wildin' out
+'Rarri, Italia, ciao for now, ciao, ciao
+Mm, mm-mm, mm-hmm
+Yeah, she makin' ass shake
+Breakin' that back 'til her back break
+Wow, yeah, yeah
+Crazy how you managed to make me into a sponsor
+You got me payin' for shit
+You got a two-day trial before I take back my time and make you pay
+30-day trial before I make my mind that it's a waste (yeah)
+Trials and tribulations (oh, oh)
+Ciao, ciao, ciao
+She don't want Hallmark, she want Amex and I'm inclined
+Face card valid, no, I press decline (nah)
+Took a month to make it to my lobby, it can't be prime (nah)
+Return policy, she can't be mine (nah, nah)
+Crazy how you managed to make me into a sponsor
+You got me payin' for shit
+You got a two-day trial before I take back my time and make you pay
+30-day trial before I make my mind that it's a waste (yeah)
+Trials and tribulations (oh, oh)
+Ciao, ciao, ciao
+Source: Musixmatch
+Songwriters: Michael Mule / Isaac De Boni / Leon Thomas / Bryson Tiller / Trocon Markous Roberts / Ernest Eugene Brown Iii / Justin White / Tyler James Bryant / J Lawson / Andre Daleon Powell / Noel Emanuel
+Ciao! lyrics © Sony/atv Tunes Llc, Songtrust Blvd, Sony/atv Ballad, Ultra Empire Music (bmi), These Are Pulse Songs, Honua Music, Eclectic Collective Publishing, Mjm 87 Publishing, House Of Heat Llc, Fnz Publishing, Nofi Worldwide Music, Lawst Music, Smash Digital Publishing, Payday Empire Music`},
+{name:"PLANETA DESCONHECIDO",tagline:"(composed by DJ NK3, THEUZ ZL)",url:"https://proxysuniversity.github.io/songs/(composed%20by%20DJ%20NK3,%20THEUZ%20ZL)%20PLANETA%20DESCONHECIDO.mp3",thumbnail:"https://proxysuniversity.github.io/songs/PLANETA%20DESCONHECIDO.png",lyrics:``},
+{name:"Nonstop",tagline:"(composed by Drake)",url:"https://proxysuniversity.github.io/songs/(composed%20by%20Drake)%20Nonstop.mp3",thumbnail:"https://proxysuniversity.github.io/songs/Nonstop.png",lyrics:`Look, I just flipped the switch (flipped, flipped)
+I don't know nobody else that's doin' this
+Bodies start to drop, ayy, hit the floor
+Now they wanna know me since I hit the top, ayy
+This a Rollie, not a stopwatch, shit don't ever stop
+This the flow that got the block hot, shit got super hot, ayy
+Give me my respect, give me my respect
+I just took it left like I'm ambidex'
+Bitch, I move through London with the euro-step
+Got a sneaker deal and I ain't break a sweat
+Catch me 'cause I'm goin' outta there, I'm gone
+How I go from 6 to 23 like I'm LeBron?
+Servin' up a pack, servin' up a pack
+Niggas pullin' gimmicks 'cause they scared to rap, ayy
+Funny how they shook, ayy, got these niggas shook
+Pullin' back the curtain by myself, take a look, ayy
+I'm a bar spitta, I'm a hard hitta
+Yeah I'm light skinned, but I'm still a dark nigga
+I'm a wig splitta, I'm a tall figure
+I'm a unforgivin' wild-ass dog nigga
+Somethin' wrong with 'em, got 'em all bitter
+I'm a bill printer, I'm a grave digger
+Yeah, I am what I am
+I don't have no time for no misunderstandings again
+My head is spinnin', from smokin' the chicken, the bass is kickin'
+My head is spinnin', from smokin' the chicken, the bass is kickin'
+My head is spinnin', from smokin' the chicken, the bass is kickin'
+My head is spinnin'
+This a Rollie, not a stopwatch, shit don't ever stop
+From smokin' the chicken, the bass is kickin'
+My head is spinnin', from smokin' the chicken, the bass is kickin'
+My head is spinnin', from smokin' the chicken, the bass is kickin'
+My head is spinnin', from smokin' the chicken, the bass is kickin'
+My head is
+Future took the business and ran it for me
+I let Ollie take the owl, told him brand it for me
+I get two million a pop and that's standard for me
+Like I went blind dog, you gotta hand it to me
+(Gotta gimme that shit, dog)
+Prayed, then I prayed again (amen, Lord)
+Had a moment but it came and went
+(They don't love you no more)
+You don't wanna play with him (nah, nah, nah)
+They'll be mournin' you like 8AM (R.I.P.)
+Pinky ring 'til I get a wedding ring (whoa, yeah)
+Love my brothers, cut 'em in on anything (big slice)
+And you know it's King Slime Drizzy, damn (whoa, yeah)
+She just said I'm bae, I hit the thizzle dance (Mac Dre shit)
+Either hand is the upper hand (oh yeah, shit)
+Got a bubba on my other hand (oh yeah, shit, yeah)
+This shit ain't no hunnid bands (nah, nah, nah, nah)
+Palace look like Buckingham
+Bills so big, I call 'em Williams, for real
+Reasons to go crazy, got a trillion for real
+They been tryin' me but I'm resilient for real
+I can't go in public like civilian for real
+And I hardly take offense
+Money for revenge, man, that's hardly an expense
+Al Haymon checks off of all of my events
+I like all the profit, man, I hardly do percents (I don't do that shit)
+A big part of me resents
+Niggas that I knew from when I started in this shit
+They see what I got and, man, it's hard to be content
+Fuck what they got goin' on, I gotta represent (ayy)
+My head is spinnin', from smokin' the chicken, the bass is kickin'
+My head is spinnin', from smokin' the chicken, the bass is kickin'
+My head is spinnin', from smokin' the chicken, the bass is kickin'
+My head is spinnin'
+This a Rollie, not a stopwatch, shit don't ever stop
+From smokin' the chicken, the bass is kickin'
+My head is spinnin', from smokin' the chicken, the bass is kickin'
+My head is spinnin', from smokin' the chicken, the bass is kickin'
+My head is spinnin'
+This the flow that got the block hot, shit got super hot
+Source: LyricFind
+Songwriters: Aubrey Graham / Brytavious Chambers / Ernest Wilson / Hayward Ivy / Sakata Kareem Oatis
+Nonstop lyrics © Great South Bay Music Group Inc, Payday Music Publishing, Sony/ATV Music Publishing LLC, Universal Music Publishing Group, Warner Chappell Music, Inc`},
+{name:"All My Life",tagline:"(composed by Lil Durk, J. Cole)",url:"https://proxysuniversity.github.io/songs/(composed%20by%20Lil%20Durk,%20J.%20Cole)%20All%20My%20Life.mp3",thumbnail:"https://proxysuniversity.github.io/songs/All%20My%20Life.png",lyrics:`Durkio told me he been on some positive shit, yeah, yeah
+Lately, I just wanna show up and body some shit, yeah, yeah
+Always been a lil' mathematician, lately it's cash I'm gettin'
+Got me losin' count of these bags, I've been movin' too fast
+Hard times don't last, 'member when cops harrassed
+Talkin' out my ass, boy, you ain't shit but a bitch with a badge
+All my life (all my life)
+They been tryin' to keep me down (they been tryin' to keep me down)
+All this time (all this time)
+Never thought I would make it out (never thought I'd make it out)
+They couldn't break me, they couldn't break me (no, no)
+They couldn't take me, they couldn't take me (no)
+All my life (all my life)
+They been tryin' to keep me down (they been tryin' to keep me down)
+I decided I had to finish, but the media called me a menace
+I done sat with the mayor and politicians, I'm tryna change the image
+You can't blame my past no more, I come from the trenches
+Some said I'd never be a superstar, but I know I'm different (no, no, no)
+I'm The Voice, but the system ain't give me a choice
+Know some people that's still on deploy
+I know a felon who tryna get FOID
+Child support your only support
+For a visit, I'm goin' through courts
+Went to jail, they was chainin' me up
+And you know that I'm famous as fuck
+See how you gon' joke about stimulus?
+But they really had came in the clutch
+I know some kids wanna hurt they self
+Stop tryna take drugs, I refer to myself
+Tryna better myself, tryna better my health but
+All my life (all my life)
+They been tryin' to keep me down (they been tryin' to keep me down)
+All this time (all this time)
+Never thought I would make it out (never thought I'd make it out)
+They couldn't break me, they couldn't break me (no, no)
+They couldn't take me, they couldn't take me (no)
+All my life (all my life)
+They been tryin' to keep me down (they been tryin' to keep me down) (yeah)
+First-generation ghetto nigga
+Cole world, hello niggas
+Made it out the city with my head on straight
+Niggas keep shootin' up the lead out
+Young Jordan Peele, gotta get out
+'Cause the shit that I spit out
+Is a cheat code like I'm facin' a RICO, how a nigga put a hit out
+And another one, and, and another one
+I got like a hundred of 'em
+'Bout to lap niggas so they think they ahead of me, but I'm really in front of them
+Now some of them fumblin' they bags
+Fuckin' up the little crumbs that they had
+A reminder to humble yourself, this shit could be gone in an instant
+Me, I'm runnin' long distance
+All pistons firin'
+I be stuck between maybe retirin'
+And feelin' like I'm just not hittin' my prime
+These days seein' rappers be dyin'
+Way before they even gettin' they shine
+I never even heard of lil' buddy
+'Til somebody murdered lil' buddy
+Now I'm on the phone, searchin' lil' buddy name
+Got to playin' his tunes, all day in my room
+Thinkin', "Damn, this shit wicked, to get they names buzzin'
+Some niggas just gotta go lay in a tomb"
+And media thirsty for clicks, I got a new rule
+If you ain't never posted a rapper when he was alive
+You can't post about him after he get hit
+It's simple, it's the principle
+On any tempo, I'm invincible
+Don't even rap, I just vent to you
+I rather that than an interview
+Most days
+Fuck 'em all like I'm goin' through a ho phase
+Young nigga shoot out the whip like road rage
+I pray all of my dawgs stay so paid
+And the only thing that kill 'em is old age
+All my life (all my life)
+They been tryin' to keep me down (they been tryin' to keep me down)
+All this time (all this time)
+Never thought I would make it out (never thought I'd make it out)
+They couldn't break me, they couldn't break me (no, no)
+They couldn't take me, they couldn't take me (no)
+All my life (all my life)
+They been tryin' to keep me down (they been tryin' to keep me down)
+Source: LyricFind
+Songwriters: Durk D. Banks / Gamal Lewis / Jermaine Cole / Lukasz Gottwald / Rocco Valdes / Ryan Ogren / Theron Makiel Thomas
+All My Life lyrics © Sony/ATV Music Publishing LLC, Universal Music Publishing Group`},
+{name:"Alone",tagline:"(composed by Marshmello)",url:"https://proxysuniversity.github.io/songs/(composed%20by%20Marshmello)%20Alone.mp3",thumbnail:"https://proxysuniversity.github.io/songs/Alone.png",lyrics:``},
+{name:"Great Gatsby",tagline:"(composed by Rod Wave)",url:"https://proxysuniversity.github.io/songs/(composed%20by%20Rod%20Wave)%20Great%20Gatsby.mp3",thumbnail:"https://proxysuniversity.github.io/songs/Great%20Gatsby.png",lyrics:`I tell myself, "It'll be alright"
+Now it's 3:00 a.m. and I still got no reply
+But I spend my nights alone
+(Trill got that juice, nigga)
+By myself, just another lonely day
+Do I need help, because this ache won't go away?
+These shadows on my wall, my only curtain call
+The crowd goes silent now
+Waiting for you
+Where you at right now? Let me pull up and let's talk about it
+I finally got some time alone and I thought about it
+I swear to God your love is war, it's so much I can take
+I been thuggin' for so long, bae, give me a break
+Late nights, I reminisce about you, it's hard to forget about you
+I swear I can't live with you, but I can't live without you
+Jump off a plane on an island, and I'm here without you
+Ain't left my hotel in three days, I feel sick without you
+Sick without you
+My stomach do this turning, I feel sick without you
+My closest friend, my worst enemy
+I'm not okay when we apart, but I pretend to be, I
+I threw the party of the century
+And people came over, no one left sober
+And it was all for you
+It was all for you
+I been under this rock for so long, don't let the world in
+Close the door, don't let the world in
+Let's go in hidin' again
+Rekindle our flame and light my fire again
+Oh, come light my fire again
+I threw the party of the century
+And people came over, no one left sober
+And it was all for you
+It was all for you
+I threw the party of the century
+And people came over, no one left sober
+And it was all for you
+It was all for you
+Source: Musixmatch
+Songwriters: Thomas Horton / Rodarius Green / Joseph Boyden / Elijah Mcdonald / Georgia Rose Boyden / Antonio Ari Ramos / Felix Govaerts
+Great Gatsby lyrics © Sony/atv Songs Llc, These Are Songs Of Pulse, Beatstars Publishing Worldwide, Winners Circle Worldwide Publishing, Tntxd Publishing, Trillgotjuice Publishing, Ayoflex Publishing`},
+{name:"Tombstone",tagline:"(composed by Rod Wave)",url:"https://proxysuniversity.github.io/songs/(composed%20by%20Rod%20Wave)%20Tombstone.mp3",thumbnail:"https://proxysuniversity.github.io/songs/Tombstone.png",lyrics:`When this shit over, it's over
+I don't know what's after or, you know?
+I keep my gun in my drawers, ducking the sad news (oh yeah)
+My phone say seven missed calls, I know it's bad news
+This life had left me so scarred, I'm knowing that's true
+Remember times got so hard, I got it tattooed (so hard)
+I ain't did no shows but made some bread (yeah)
+I gotta keep the family fed (yeah, yeah)
+Look, just talked to pops about the feds
+I ain't gon' lie, he had me scared, uh
+I feel 'em coming, nigga (yeah)
+I'll keep on running, nigga (yeah)
+If we go down bad, keep it a hundred, nigga
+My girl all in my ear screaming, "spend some time"
+I promise I'll be here when I can get some time
+Right now, I got to get what's mine (for sure)
+I'll be thuggin' 'til the end of time
+And fuck these niggas 'cause they lame
+Since they love saying my name
+Make sure you write the truest in the motherfuckin' game
+On my tombstone when they bury me
+By the river, they will carry me
+Finally, I'll be resting in peace
+Finally, finally
+I'll get to fly away, somewhere, someday
+Fuck these niggas 'cause they lame
+Since they love saying my name (yeah)
+Make sure you write the truest in the game
+On my tombstone when they bury me (yeah)
+By the river, they will carry me (yeah)
+Finally, I'll be resting in peace (oh yeah)
+Finally, finally, yeah, yeah, yeah, yeah
+Finally, finally
+(Everybody think they know but fuck it, I sleep on the floor)
+Yeah, yeah, yeah, yeah
+(This shit comes with a lot, it's a lot of pressure, I'm a young nigga though)
+Yeah, yeah, yeah, yeah
+On my tombstone when they bury me (believe that, man, I'm a hustler)
+Yeah, yeah, yeah, yeah, on my tombstone when they bury me, yeah oh
+Yeah, yeah, yeah, yeah, yeah finally I'll be resting in peace
+Finally, finally, on my tombstone when they bury me (yeah, yeah, yeah, yeah)
+By the river, they will carry me (yeah, yeah, yeah, yeah)
+I'll be resting in peace
+Finally, finally, yeah (yeah, yeah, yeah, yeah)
+Yeah, yeah, yeah, yeah
+Source: LyricFind
+Songwriters: Eric Foley / Jaidyn Hullum / Jaylon Howard / Rod Green
+Tombstone lyrics © Create Music, Lush Music LLC, Sony/ATV Music Publishing LLC, Universal Music Publishing Group, Warner Chappell Music, Inc`},
+{name:"Lose Control (Live)",tagline:"(composed by Teddy Swims)",url:"https://proxysuniversity.github.io/songs/(composed%20by%20Teddy%20Swims)%20Lose%20Control%20(Live).mp3",thumbnail:"https://proxysuniversity.github.io/songs/Lose%20Control%20(Live).png",lyrics:``},
+{name:"TURBULENCE",tagline:"(composed by boggio, nicopatty)",url:"https://proxysuniversity.github.io/songs/(composed%20by%20boggio,%20nicopatty)%20TURBULENCE.mp3",thumbnail:"https://proxysuniversity.github.io/songs/TURBULENCE.png",lyrics:``},
+{name:"nico's nextbots ost - shop",tagline:"(composed by nicopatty)",url:"https://proxysuniversity.github.io/songs/(composed%20by%20nicopatty)%20nico's%20nextbots%20ost%20-%20shop.mp3",thumbnail:"https://proxysuniversity.github.io/songs/nico's%20nextbots%20ost%20-%20shop.png",lyrics:``},
+{name:"safe room",tagline:"(composed by nicopatty)",url:"https://proxysuniversity.github.io/songs/(composed%20by%20nicopatty)%20safe%20room.mp3",thumbnail:"https://proxysuniversity.github.io/songs/safe%20room.png",lyrics:``},
+{name:"stepback",tagline:"(composed by nicopatty)",url:"https://proxysuniversity.github.io/songs/(composed%20by%20nicopatty)%20stepback.mp3",thumbnail:"https://proxysuniversity.github.io/songs/stepback.png",lyrics:`[Chorus: nicopatty]
+You need to take a step back
+On some fake shit, yeah you know I'm not like tha-a-a-at
+Keep your eyes on the track
+Got her in the whip and we fuckin' in the back
+Yeah, I prefer to be alone
+Hard for me to trust anyone, I'm on my own
+Yuh, actin' like you always know
+I can see right through your stunt, like are you dumb?
+You need to take a step back
+On some fake shit, yeah you know I'm not like tha-a-a-at
+Keep your eyes on the track
+Got her in the whip and we fuckin' in the back
+Yeah, I prefer to be alone
+Hard for me to trust anyone, I'm on my own
+Yuh, actin' you always know
+I can see right through your stunt, like are you dumb?
+
+[Verse: deet]
+I-I-I don't wanna try no more
+Givin' up now, yeah I'm rollin' on the floor
+I-I-I don't wanna try no mo-o-ore
+Givin' up now, yeah I'm rollin' on the floo-o-or
+Treat me like a bad guy, no you got it backwards
+Try to get in my head, you ain't got the password
+All you do is call me ignorant
+When I get my money, fuck sharin' it
+I-I-I don't wanna try no more
+Givin' up now, yeah I'm rollin' on the floor
+I-I-I don't wanna try no mo-o-ore
+Givin' up now, yeah I'm rollin' on the floo-o-or
+Yeah, it’s me and shawty in the two-door
+You know that it's moving to the dancefloor
+Driving so fast, now we got five stars
+I'm so done, think I might restart`},
+{name:"BREAKNECK BROADCAST",tagline:"(composed by vallasite.ogg)",url:"https://proxysuniversity.github.io/songs/(composed%20by%20vallasite.ogg)%20BREAKNECK%20BROADCAST.mp3",thumbnail:"https://proxysuniversity.github.io/songs/BREAKNECK%20BROADCAST.png",lyrics:``}
+];
+
+const $=id=>document.getElementById(id);
+const audio=$("audio");
+let current=-1,shuffle=false,repeat=0;
+
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function time(n){return Number.isFinite(n)?Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0"):"0:00";}
+
+function render(){
+ const q=$("search").value.toLowerCase().trim();
+ const found=SONGS.map((song,i)=>({song,i})).filter(x=>
+  (x.song.name+" "+x.song.tagline+" "+x.song.url).toLowerCase().includes(q)
+ );
+ $("songList").innerHTML=found.map(({song,i})=>`
+  <div class="song ${i===current?"playing":""}" data-index="${i}">
+   <img src="${safe(song.thumbnail)}" loading="lazy" alt="">
+   <div class="song-info">
+    <div class="song-name">${safe(song.name)}</div>
+    <div class="song-composer">${safe(song.tagline)}</div>
+   </div>
+   <button class="row-play" aria-label="Play song">
+    <svg viewBox="0 0 24 24" fill="currentColor">${i===current&&!audio.paused?'<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>':'<path d="M7 4v16l13-8z"/>'}</svg>
+   </button>
+  </div>
+ `).join("");
+ $("empty").style.display=found.length?"none":"block";
+}
+
+function icons(){
+ const playing=!audio.paused;
+ $("playIcon").innerHTML=playing?'<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>':'<path d="M7 4v16l13-8z"/>';
+ $("fullPlayIcon").innerHTML=$("playIcon").innerHTML;
+ render();
+}
+
+function updateSong(){
+ const s=SONGS[current];
+ if(!s)return;
+ $("cover").src=s.thumbnail;
+ $("nowName").textContent=s.name;
+ $("nowComposer").textContent=s.tagline;
+ $("fullCover").src=s.thumbnail;
+ $("fullName").textContent=s.name;
+ $("fullComposer").textContent=s.tagline;
+ $("lyricsTitle").textContent=s.name;
+ $("lyricsText").textContent=s.lyrics?.trim()||"Lyrics aren’t available for this song yet.";
+}
+
+function playSong(i){
+ current=i;
+ audio.pause();
+ audio.src=SONGS[i].url;
+ audio.load();
+ updateSong();
+ audio.play().catch(()=>{});
+ icons();
+}
+
+function toggle(){
+ if(current===-1){playSong(0);return;}
+ if(audio.paused)audio.play().catch(()=>{});
+ else audio.pause();
+}
+function next(){
+ if(current<0)return playSong(0);
+ let i;
+ if(shuffle){i=Math.floor(Math.random()*SONGS.length);if(SONGS.length>1&&i===current)i=(i+1)%SONGS.length;}
+ else i=(current+1)%SONGS.length;
+ playSong(i);
+}
+function previous(){
+ if(current<0)return;
+ if(audio.currentTime>3){audio.currentTime=0;return;}
+ playSong((current-1+SONGS.length)%SONGS.length);
+}
+function shuffleToggle(){
+ shuffle=!shuffle;
+ $("shuffle").classList.toggle("active",shuffle);
+ $("fullShuffle").classList.toggle("active",shuffle);
+}
+function repeatToggle(){
+ repeat=(repeat+1)%3;
+ $("repeat").classList.toggle("active",repeat!==0);
+ $("fullRepeat").classList.toggle("active",repeat!==0);
+ $("fullRepeat").textContent=repeat===2?"↻¹":"↻";
+}
+
+$("songList").addEventListener("click",e=>{
+ const row=e.target.closest(".song");
+ if(row)playSong(Number(row.dataset.index));
+});
+$("search").addEventListener("input",render);
+$("play").onclick=$("fullPlay").onclick=toggle;
+$("next").onclick=$("fullNext").onclick=next;
+$("previous").onclick=$("fullPrevious").onclick=previous;
+$("shuffle").onclick=$("fullShuffle").onclick=shuffleToggle;
+$("repeat").onclick=$("fullRepeat").onclick=repeatToggle;
+
+audio.volume=.7;
+$("volume").oninput=e=>audio.volume=Number(e.target.value)/100;
+$("mute").onclick=()=>{
+ audio.muted=!audio.muted;
+ $("mute").classList.toggle("active",audio.muted);
+};
+
+function seek(value){
+ if(audio.duration)audio.currentTime=audio.duration*Number(value)/1000;
+}
+$("seek").oninput=e=>seek(e.target.value);
+$("fullSeek").oninput=e=>seek(e.target.value);
+
+audio.addEventListener("timeupdate",()=>{
+ const duration=audio.duration||0;
+ const currentTime=audio.currentTime||0;
+ const value=duration?currentTime/duration*1000:0;
+ $("seek").value=$("fullSeek").value=value;
+ $("currentTime").textContent=$("fullCurrent").textContent=time(currentTime);
+ $("totalTime").textContent=$("fullTotal").textContent=time(duration);
+});
+audio.addEventListener("play",icons);
+audio.addEventListener("pause",icons);
+audio.addEventListener("ended",()=>{
+ if(repeat===2){audio.currentTime=0;audio.play().catch(()=>{});}
+ else if(repeat===1){audio.currentTime=0;audio.play().catch(()=>{});}
+ else next();
+});
+
+$("fullscreenOpen").onclick=()=>{
+ if(current<0)return;
+ $("fullscreen").classList.add("show");
+};
+$("closeFull").onclick=()=>$("fullscreen").classList.remove("show");
+
+$("lyricsOpen").onclick=()=>{
+ if(current<0)return;
+ $("lyrics").classList.add("show");
+};
+$("closeLyrics").onclick=()=>$("lyrics").classList.remove("show");
+
+document.addEventListener("keydown",e=>{
+ if(e.code==="Escape"){
+  $("fullscreen").classList.remove("show");
+  $("lyrics").classList.remove("show");
+ }
+ if(e.code==="Space"&&!e.target.matches("input")){
+  e.preventDefault();toggle();
+ }
+ if(e.code==="ArrowRight"&&!e.target.matches("input")&&current>=0)audio.currentTime=Math.min(audio.currentTime+5,audio.duration||0);
+ if(e.code==="ArrowLeft"&&!e.target.matches("input")&&current>=0)audio.currentTime=Math.max(0,audio.currentTime-5);
+});
+
+// Keep album artwork from opening browser image menus or dragging.
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('dblclick',e=>e.preventDefault());
+
+render();
+</script>
+</body>
+</html>
