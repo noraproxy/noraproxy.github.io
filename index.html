@@ -18,6 +18,9 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 
 <style>
+/* keep all displayed website text lowercase */
+body{ text-transform: lowercase; }
+input,textarea,select,button{ text-transform: lowercase; }
 *{box-sizing:border-box}
 body{margin:0;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif;cursor:none} body *{cursor:none!important}
 /* Custom monochrome cursor and fading trail */
@@ -72,9 +75,18 @@ body.game-is-open{overflow:hidden}
 
 
 /* Local Nora account gate for chat and songs */
-.account-status{margin-left:auto;display:flex;align-items:center;gap:10px;color:#aaa;font-size:12px;min-width:0}.account-status[hidden]{display:none!important}
-.account-status button{border:1px solid #444;border-radius:6px;background:#111;color:#fff;padding:7px 10px;font:inherit;cursor:pointer}
+.account-status{margin-left:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#aaa;font-size:12px;min-width:0}.account-status[hidden]{display:none!important}.account-status-info{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
+.account-status button{border:1px solid #444;border-radius:6px;background:#111;color:#fff;padding:7px 10px;font:inherit;cursor:pointer}.account-status button[hidden]{display:none!important}.account-status #viewWebsiteIP{font-size:11px;padding:6px 9px;color:#ddd}
 .account-modal[hidden]{display:none!important}
+
+.website-info-modal[hidden]{display:none!important}
+.website-info-modal{position:fixed;inset:0;z-index:2500;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.86);backdrop-filter:blur(12px)}
+.website-info-card{width:min(760px,100%);max-height:min(88vh,900px);overflow:auto;position:relative;padding:24px;border:1px solid #444;border-radius:14px;background:#080808;color:#fff;box-shadow:0 24px 90px rgba(0,0,0,.7)}
+.website-info-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}.website-info-head h2{margin:0 0 6px;font-size:24px}.website-info-head p{margin:0;color:#999;font-size:13px;line-height:1.5}
+.website-info-close{flex:0 0 auto;border:1px solid #444;border-radius:7px;background:#111;color:#fff;padding:7px 11px;font:inherit}
+.website-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.website-info-block{min-width:0;border:1px solid #292929;border-radius:9px;padding:14px;background:#0d0d0d}.website-info-block h3{margin:0 0 10px;font-size:14px}.website-info-block p,.website-info-block li{color:#bbb;font-size:12px;line-height:1.6;overflow-wrap:anywhere}.website-info-block p{margin:5px 0}.website-info-block ul{margin:0;padding-left:18px}.website-info-value{color:#fff!important}.website-info-wide{grid-column:1/-1}.website-info-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.website-info-actions button{border:1px solid #444;border-radius:6px;background:#111;color:#fff;padding:8px 11px;font:inherit;font-size:12px}
+@media(max-width:560px){.website-info-card{padding:17px}.website-info-grid{grid-template-columns:1fr}.website-info-wide{grid-column:auto}.website-info-head h2{font-size:21px}}
 .account-modal{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.84);backdrop-filter:blur(12px)}
 .account-card{position:relative;width:min(420px,100%);padding:30px;border:1px solid #444;border-radius:14px;background:#080808;box-shadow:0 24px 90px rgba(0,0,0,.7);color:#fff}
 .account-card h2{margin:0 0 8px;font-size:25px;letter-spacing:-.5px}
@@ -90,10 +102,30 @@ body.game-is-open{overflow:hidden}
 .account-message{min-height:18px;margin:0;color:#ffb4b4;font-size:12px;line-height:1.4}
 @media(max-width:520px){.section-tabs{flex-wrap:wrap}.account-status{width:100%;margin:4px 0 0}.account-card{padding:25px 20px}}
 
+
+/* Rainbow screen-edge indicator while Nora is actively listening */
+#speechListeningGlow{position:fixed;inset:0;z-index:2800;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease;background:linear-gradient(90deg,#ff1744,#ff9100,#ffee00,#00e676,#00e5ff,#2979ff,#d500f9,#ff1744) top/100% 7px no-repeat,linear-gradient(90deg,#ff1744,#ff9100,#ffee00,#00e676,#00e5ff,#2979ff,#d500f9,#ff1744) bottom/100% 7px no-repeat,linear-gradient(180deg,#ff1744,#ff9100,#ffee00,#00e676,#00e5ff,#2979ff,#d500f9,#ff1744) left/7px 100% no-repeat,linear-gradient(180deg,#ff1744,#ff9100,#ffee00,#00e676,#00e5ff,#2979ff,#d500f9,#ff1744) right/7px 100% no-repeat;filter:drop-shadow(0 0 5px rgba(255,0,200,.6));animation:noraRainbowHue 3s linear infinite}
+body.nora-heard #speechListeningGlow{opacity:1;visibility:visible}
+/* Rainbow cursor appears only after Nora recognizes the wake phrase */
+body.nora-heard .custom-cursor{width:26.4px;height:26.4px;border:3px solid transparent;background:linear-gradient(#050505,#050505) padding-box,conic-gradient(#ff1744,#ff9100,#ffee00,#00e676,#00e5ff,#2979ff,#d500f9,#ff1744) border-box;box-shadow:0 0 0 2px #000,0 0 15px rgba(255,0,200,.55)}
+body.nora-heard .custom-cursor:after{background:conic-gradient(#ff1744,#ff9100,#ffee00,#00e676,#00e5ff,#2979ff,#d500f9,#ff1744)}
+@keyframes noraRainbowHue{to{filter:hue-rotate(360deg) drop-shadow(0 0 7px rgba(255,0,200,.7))}}
+@media(prefers-reduced-motion:reduce){#speechListeningGlow{animation:none}}
+/* Nora Speech Recognition */
+.speech-section{padding:18px 22px 32px;max-width:900px;margin:0 auto}.speech-panel{border:1px solid #333;border-radius:12px;background:#080808;padding:22px}.speech-panel h2{margin:0 0 8px;font-size:24px}.speech-intro{margin:0 0 18px;color:#aaa;font-size:13px;line-height:1.6}.speech-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.speech-button{border:1px solid #555;border-radius:7px;background:#151515;color:#fff;padding:11px 15px;font:inherit;font-size:13px}.speech-button.primary{background:#fff;color:#000;border-color:#fff}.speech-state{margin:15px 0 0;padding:12px;border:1px solid #292929;border-radius:7px;background:#101010;color:#ddd;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.speech-commands{margin:18px 0 0;padding-left:20px;color:#bbb;font-size:13px;line-height:1.8}.speech-note{margin:14px 0 0;color:#777;font-size:12px;line-height:1.5}
+/* keep all visible site text lowercase */
+body{ text-transform:lowercase; }
+/* Animated rainbow outline on the top navigation "nora speech recognition" tab only */
+#speechTab,#speechTab.active{border:2px solid transparent!important;border-radius:7px;background:linear-gradient(#111,#111) padding-box,linear-gradient(90deg,#ff1744,#ff9100,#ffee00,#00e676,#00e5ff,#2979ff,#d500f9,#ff1744) border-box!important;background-size:auto,300% 300%!important;color:#ddd!important;animation:speechRainbowBorder 3s linear infinite!important;box-shadow:none!important;text-transform:lowercase!important;}
+@keyframes speechRainbowBorder{0%{background-position:0 0,0% 50%;filter:hue-rotate(0deg)}50%{background-position:0 0,100% 50%;filter:hue-rotate(180deg)}100%{background-position:0 0,0% 50%;filter:hue-rotate(360deg)}}
+/* Keep all displayed website text lowercase, including dynamically updated labels. */
+body,body button,body input,body select,body textarea{ text-transform:lowercase; }
+@media(max-width:520px){.speech-section{padding:12px}.speech-panel{padding:17px}}
 </style>
 </head>
 <body>
 <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+<div id="speechListeningGlow" aria-hidden="true"></div>
 
 <header><img class="logo" src="https://noraproxy.github.io/logo.png" alt="logo"></header>
 <main>
@@ -101,7 +133,8 @@ body.game-is-open{overflow:hidden}
     <button class="section-tab active" id="gamesTab" type="button" aria-selected="true">games</button>
     <button class="section-tab chat-tab" id="chatTab" type="button" aria-selected="false"><span>chat</span><small>with chatrooms, voice and video chat btw</small></button>
     <button class="section-tab" id="songsTab" type="button" aria-selected="false">songs</button>
-    <div class="account-status" id="accountStatus" hidden><span id="accountStatusText"></span><button id="signOutButton" type="button">sign out</button></div>
+    <button class="section-tab" id="speechTab" type="button" aria-selected="false">Nora Speech Recgonition</button>
+    <div class="account-status" id="accountStatus" hidden><div class="account-status-info"><span id="accountStatusText"></span><button id="viewWebsiteIP" type="button" hidden>website info & changes</button></div><button id="signOutButton" type="button">lock</button></div>
   </nav>
   <section class="page-section game-category" id="gamesSection" aria-label="games">
     <div class="category-bar-wrap">
@@ -125,6 +158,29 @@ body.game-is-open{overflow:hidden}
   <section class="page-section embed-section" id="songsSection" aria-label="songs" hidden>
     <iframe class="embed-frame" src="https://noraproxy.github.io/songs.html" title="songs" loading="lazy" allow="autoplay; fullscreen"></iframe>
   </section>
+  <section class="page-section speech-section" id="speechSection" aria-label="Nora Speech Recgonition" hidden>
+    <div class="speech-panel">
+      <h2>Nora Speech Recgonition</h2>
+      <p class="speech-intro">Turn voice commands on or off. Say <strong>“Hey, Nora”</strong> and a command in the same sentence, or say the wake phrase first and your command next. Nora can speak her responses aloud. Your browser will ask for microphone permission.</p>
+      <div class="speech-controls">
+        <button class="speech-button primary" id="speechToggle" type="button">turn on speech recognition</button>
+        <button class="speech-button" id="speechTest" type="button">test microphone support</button>
+      </div>
+      <p class="speech-state" id="speechStatus" role="status" aria-live="polite">Speech recognition is off.</p>
+      <ul class="speech-commands">
+        <li>“Hey, Nora, go to songs”</li>
+        <li>“Hey, Nora, open games and songs for me”</li>
+        <li>“Hey, Nora, close songs” or “Hey, Nora, close games”</li>
+        <li>“Hey, Nora, go to games”</li>
+        <li>“Hey, Nora, go to chat”</li>
+        <li>“Hey, Nora, open game Basket Random” (say any listed game name)</li>
+        <li>“Hey, Nora, search for Sonic”</li>
+        <li>“Hey, Nora, close this game”</li>
+        <li>“Hey, Nora, stop listening”</li>
+      </ul>
+      <p class="speech-note">Voice recognition requires a supported browser, an internet connection in many browsers, and microphone permission. For safety, Nora only acts on commands that start with “Hey, Nora.” A browser may block closing its own tab; you can always close it normally.</p>
+    </div>
+  </section>
 </main>
 
 <div class="account-modal" id="accountModal" hidden>
@@ -140,6 +196,20 @@ body.game-is-open{overflow:hidden}
       <button class="account-primary" id="accountSubmit" type="submit">sign in</button>
     </form>
     <p class="account-switch" id="accountSwitch">new to nora? <button id="switchAccountMode" type="button">create an account</button></p>
+  </section>
+</div>
+
+<div class="website-info-modal" id="websiteInfoModal" hidden>
+  <section class="website-info-card" role="dialog" aria-modal="true" aria-labelledby="websiteInfoTitle">
+    <div class="website-info-head"><div><h2 id="websiteInfoTitle">Nora — website info & changes</h2><p>Public technical details, features, and the recorded changes made to this version.</p></div><button class="website-info-close" id="websiteInfoClose" type="button">close ×</button></div>
+    <div class="website-info-grid">
+      <section class="website-info-block"><h3>Website details</h3><p>Title: <span class="website-info-value" id="infoTitle">Nora</span></p><p>Current URL: <span class="website-info-value" id="infoUrl">Loading…</span></p><p>Hostname: <span class="website-info-value" id="infoHost">Loading…</span></p><p>Protocol: <span class="website-info-value" id="infoProtocol">Loading…</span></p><p>Page language: <span class="website-info-value" id="infoLanguage">Loading…</span></p><p>Connection: <span class="website-info-value" id="infoConnection">Checking…</span></p></section>
+      <section class="website-info-block"><h3>IP address / hosting</h3><p>IPv4: <span class="website-info-value" id="infoIPv4">Looking up…</span></p><p>IPv6: <span class="website-info-value" id="infoIPv6">Looking up…</span></p><p>Hosting: <span class="website-info-value">GitHub Pages (based on the Nora hostname)</span></p><p>Note: IP addresses can change or be shared by multiple hosted sites.</p><button class="website-info-actions" id="refreshWebsiteInfo" type="button">refresh IP lookup</button></section>
+      <section class="website-info-block"><h3>Features in this version</h3><ul><li>Games browser with search and category filtering.</li><li>“nora games” excludes games marked for Noah's tutoring.</li><li>“noah's tutoring games” shows that category.</li><li>Chat and songs open in embedded pages.</li><li>Press D to unlock chat and songs without signing in.</li><li>Website IP and technical details are available from this panel.</li><li>Dark interface with custom cursor effects and game-launch overlay.</li><li>Nora Speech Recgonition with a wake phrase and voice commands for navigation, game launching, searching, and stopping listening.</li></ul></section>
+      <section class="website-info-block"><h3>Browser / display details</h3><p>Browser user agent: <span class="website-info-value" id="infoBrowser">Loading…</span></p><p>Screen size: <span class="website-info-value" id="infoScreen">Loading…</span></p><p>Viewport size: <span class="website-info-value" id="infoViewport">Loading…</span></p><p>Timezone: <span class="website-info-value" id="infoTimezone">Loading…</span></p><p>Games listed: <span class="website-info-value" id="infoGameCount">Loading…</span></p></section>
+      <section class="website-info-block website-info-wide"><h3>Changes recorded</h3><ul><li>Added keyboard shortcut D to unlock the website without requiring account login.</li><li>Added an unlocked-status area with an information button beneath the “website unlocked” text.</li><li>Expanded the button from an IP-only alert into this full website-information panel.</li><li>Added live DNS lookup for the site's current hostname instead of hardcoding a single IP address.</li><li>Kept the game categories named “nora games” and “noah's tutoring games.”</li><li>Kept searching limited to the selected category.</li><li>Added a Nora Speech Recgonition section with an on/off toggle, microphone support check, “Hey, Nora” wake phrase, navigation commands, game launching, game search, and stop-listening command.</li><li>Added animated rainbow screen edges that appear while Nora Speech Recgonition is actively listening and disappear when listening is turned off.</li></ul><p>These are the changes known from this editing session; this page does not automatically contain a full Git/GitHub commit history.</p></section>
+      <section class="website-info-block website-info-wide"><h3>What this page cannot reveal</h3><p>It cannot expose private server files, private account data, the physical location of a server, or a complete edit history unless that information is published or provided by the hosting service. The browser can show public page details and DNS results only.</p></section>
+    </div>
   </section>
 </div>
 
@@ -241,16 +311,20 @@ const games = [
 const gamesTab = document.getElementById("gamesTab");
 const chatTab = document.getElementById("chatTab");
 const songsTab = document.getElementById("songsTab");
+const speechTab = document.getElementById("speechTab");
+const speechSection = document.getElementById("speechSection");
 const gamesSection = document.getElementById("gamesSection");
 const chatSection = document.getElementById("chatSection");
 const songsSection = document.getElementById("songsSection");
 
 function showSection(section) {
-  gamesSection.hidden = section !== "games";
-  chatSection.hidden = section !== "chat";
-  songsSection.hidden = section !== "songs";
-  [[gamesTab,"games"],[chatTab,"chat"],[songsTab,"songs"]].forEach(([tab,name]) => {
-    const active = section === name;
+  const visible = new Set(Array.isArray(section) ? section : [section]);
+  gamesSection.hidden = !visible.has("games");
+  chatSection.hidden = !visible.has("chat");
+  songsSection.hidden = !visible.has("songs");
+  speechSection.hidden = !visible.has("speech");
+  [[gamesTab,"games"],[chatTab,"chat"],[songsTab,"songs"],[speechTab,"speech"]].forEach(([tab,name]) => {
+    const active = visible.has(name);
     tab.classList.toggle("active", active);
     tab.setAttribute("aria-selected", String(active));
   });
@@ -273,6 +347,7 @@ const accountStatusText = document.getElementById("accountStatusText");
 let accountMode = "login";
 let requestedSection = "chat";
 let currentAccount = localStorage.getItem("nora_current_account") || "";
+let dUnlocked = sessionStorage.getItem("nora_d_unlocked") === "true";
 const ACCOUNT_STORAGE_KEY = "nora_local_accounts_v1";
 
 function readAccounts(){
@@ -280,8 +355,17 @@ function readAccounts(){
   catch { return {}; }
 }
 function updateAccountStatus(){
-  accountStatus.hidden = !currentAccount;
-  accountStatusText.textContent = currentAccount ? `signed in as ${currentAccount}` : "";
+  accountStatus.hidden = !(currentAccount || dUnlocked);
+  accountStatusText.textContent = currentAccount ? `signed in as ${currentAccount}` : (dUnlocked ? "website unlocked" : "");
+  document.getElementById("signOutButton").textContent = dUnlocked && !currentAccount ? "lock" : "sign out";
+  document.getElementById("viewWebsiteIP").hidden = !(dUnlocked && !currentAccount);
+}
+function hasAccess(){ return Boolean(currentAccount || dUnlocked); }
+function unlockWithD(){
+  dUnlocked = true;
+  sessionStorage.setItem("nora_d_unlocked", "true");
+  closeAccountGate();
+  updateAccountStatus();
 }
 function openAccountGate(section){
   requestedSection = section;
@@ -358,15 +442,67 @@ accountForm.addEventListener("submit", async event => {
 });
 document.getElementById("accountClose").addEventListener("click", closeAccountGate);
 accountModal.addEventListener("click", event => { if(event.target === accountModal) closeAccountGate(); });
+const websiteInfoModal = document.getElementById("websiteInfoModal");
+function closeWebsiteInfo(){ websiteInfoModal.hidden = true; }
+function fillWebsiteInfo(){
+  document.getElementById("infoTitle").textContent = document.title || "(untitled)";
+  document.getElementById("infoUrl").textContent = location.href;
+  document.getElementById("infoHost").textContent = location.hostname || "(local file)";
+  document.getElementById("infoProtocol").textContent = location.protocol;
+  document.getElementById("infoLanguage").textContent = document.documentElement.lang || "not specified";
+  document.getElementById("infoConnection").textContent = navigator.onLine ? "online" : "offline";
+  document.getElementById("infoBrowser").textContent = navigator.userAgent;
+  document.getElementById("infoScreen").textContent = `${screen.width} × ${screen.height}`;
+  document.getElementById("infoViewport").textContent = `${innerWidth} × ${innerHeight}`;
+  try { document.getElementById("infoTimezone").textContent = Intl.DateTimeFormat().resolvedOptions().timeZone; }
+  catch { document.getElementById("infoTimezone").textContent = "unavailable"; }
+  document.getElementById("infoGameCount").textContent = String(document.querySelectorAll("#games .game").length || games.length);
+}
+async function lookupWebsiteIPs(){
+  const host = location.hostname;
+  const ipv4 = document.getElementById("infoIPv4");
+  const ipv6 = document.getElementById("infoIPv6");
+  ipv4.textContent = "Looking up…"; ipv6.textContent = "Looking up…";
+  if(!host || host === "localhost") { ipv4.textContent = "Not available for this local page"; ipv6.textContent = "Not available for this local page"; return; }
+  const lookup = async type => {
+    const response = await fetch(`https://dns.google/resolve?name=${encodeURIComponent(host)}&type=${type}`, {cache:"no-store"});
+    if(!response.ok) throw new Error("DNS lookup failed");
+    const data = await response.json();
+    return [...new Set((data.Answer || []).filter(row => row.type === (type === "A" ? 1 : 28)).map(row => row.data))];
+  };
+  const results = await Promise.allSettled([lookup("A"), lookup("AAAA")]);
+  ipv4.textContent = results[0].status === "fulfilled" ? (results[0].value.join(", ") || "No IPv4 records returned") : "Lookup failed — try refresh";
+  ipv6.textContent = results[1].status === "fulfilled" ? (results[1].value.join(", ") || "No IPv6 records returned") : "Lookup failed — try refresh";
+}
+async function openWebsiteInfo(){
+  fillWebsiteInfo();
+  websiteInfoModal.hidden = false;
+  await lookupWebsiteIPs();
+}
+document.getElementById("viewWebsiteIP").addEventListener("click", openWebsiteInfo);
+document.getElementById("refreshWebsiteInfo").addEventListener("click", lookupWebsiteIPs);
+document.getElementById("websiteInfoClose").addEventListener("click", closeWebsiteInfo);
+websiteInfoModal.addEventListener("click", event => { if(event.target === websiteInfoModal) closeWebsiteInfo(); });
+document.addEventListener("keydown", event => { if(event.key === "Escape" && !websiteInfoModal.hidden) closeWebsiteInfo(); });
+
 document.getElementById("signOutButton").addEventListener("click", () => {
   currentAccount = "";
+  dUnlocked = false;
   localStorage.removeItem("nora_current_account");
+  sessionStorage.removeItem("nora_d_unlocked");
   updateAccountStatus();
   showSection("games");
 });
+document.addEventListener("keydown", event => {
+  if (event.key.toLowerCase() !== "d" || event.ctrlKey || event.altKey || event.metaKey) return;
+  const target = event.target;
+  if (target && (target.matches("input, textarea, select") || target.isContentEditable)) return;
+  if (!hasAccess()) unlockWithD();
+});
 gamesTab.addEventListener("click", () => showSection("games"));
-chatTab.addEventListener("click", () => currentAccount ? showSection("chat") : openAccountGate("chat"));
-songsTab.addEventListener("click", () => currentAccount ? showSection("songs") : openAccountGate("songs"));
+chatTab.addEventListener("click", () => hasAccess() ? showSection("chat") : openAccountGate("chat"));
+songsTab.addEventListener("click", () => hasAccess() ? showSection("songs") : openAccountGate("songs"));
+speechTab.addEventListener("click", () => showSection("speech"));
 updateAccountStatus();
 
 const container = document.getElementById("games");
@@ -504,6 +640,235 @@ cards.forEach(card => {
 });
 
 closeGameButton.addEventListener("click", closeGame);
+
+// Voice control: only execute commands after the wake phrase “Hey, Nora”.
+const speechToggle = document.getElementById("speechToggle");
+const speechTest = document.getElementById("speechTest");
+const speechStatus = document.getElementById("speechStatus");
+const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+let speechRecognition = null;
+let speechEnabled = false;
+let speechRestartRequested = false;
+let lastVoiceCommand = "";
+let wakePhraseArmed = false;
+let wakePhraseTimer = null;
+let noraVisualTimer = null;
+function showNoraHeardVisual(duration = 1800){
+  document.body.classList.add("nora-heard");
+  if(noraVisualTimer) window.clearTimeout(noraVisualTimer);
+  noraVisualTimer = window.setTimeout(() => {
+    document.body.classList.remove("nora-heard");
+    noraVisualTimer = null;
+  }, duration);
+}
+function hideNoraHeardVisual(){
+  if(noraVisualTimer) window.clearTimeout(noraVisualTimer);
+  noraVisualTimer = null;
+  document.body.classList.remove("nora-heard");
+}
+
+function noraSpeak(message){
+  if (!("speechSynthesis" in window) || !message) return;
+  try {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(String(message).replace(/[“”]/g, "").toLowerCase());
+    utterance.lang = "en-US";
+    utterance.rate = 1;
+    utterance.pitch = 1;
+    window.speechSynthesis.speak(utterance);
+  } catch {}
+}
+function setSpeechStatus(message){
+  speechStatus.textContent = String(message).toLowerCase();
+  // Nora only speaks two phrases: the wake response and successful-command confirmation.
+  if (speechEnabled && /^command completed:/i.test(String(message))) noraSpeak("done");
+}
+function normalizeVoiceText(text){
+  return text.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9: ]/g, " ").replace(/\s+/g, " ").trim();
+}
+function stopSpeechRecognition(message = "Speech recognition is off."){
+  speechEnabled = false;
+  speechRestartRequested = false;
+  hideNoraHeardVisual();
+  document.body.classList.remove("speech-listening");
+  hideNoraHeardVisual();
+  if(speechRecognition){
+    try { speechRecognition.stop(); } catch {}
+  }
+  speechToggle.textContent = "turn on speech recognition";
+  speechToggle.classList.add("primary");
+  setSpeechStatus(message);
+}
+function findGameByVoiceName(query){
+  const cleaned = normalizeVoiceText(query).replace(/^(game|the game) /, "").trim();
+  if(!cleaned) return null;
+  const exact = games.find(game => normalizeVoiceText(game.name) === cleaned);
+  if(exact) return exact;
+  return games.find(game => {
+    const name = normalizeVoiceText(game.name);
+    return name.includes(cleaned) || cleaned.includes(name);
+  }) || null;
+}
+function executeVoiceCommand(rawCommand){
+  const command = normalizeVoiceText(rawCommand).replace(/^(please|can you) /, "").trim();
+  if(!command) { setSpeechStatus("I heard “Hey, Nora,” but didn't hear a command."); return; }
+  lastVoiceCommand = command;
+  if (/^(open|show|go to|bring up) (the )?(games and songs|songs and games)( tab| tabs| section| sections)?( for me)?$/.test(command) || /^(open|show) both games and songs( for me)?$/.test(command)) {
+    if (!hasAccess()) unlockWithD();
+    showSection(["games", "songs"]);
+    setSpeechStatus("command completed: opened games and songs together.");
+    return;
+  }
+  if (/^(close|hide|dismiss) (the )?games?( tab| section)?$/.test(command)) {
+    const keepSongs = !songsSection.hidden;
+    if (keepSongs) showSection(["songs"]);
+    else showSection(["songs"]);
+    setSpeechStatus(keepSongs ? "command completed: closed games and kept songs open." : "command completed: games closed. songs are now open.");
+    return;
+  }
+  if (/^(close|hide|dismiss) (the )?songs?( tab| section)?$/.test(command)) {
+    const keepGames = !gamesSection.hidden;
+    showSection(["games"]);
+    setSpeechStatus(keepGames ? "command completed: closed songs and kept games open." : "command completed: songs closed. games are now open.");
+    return;
+  }
+  if(/^(stop listening|turn off speech recognition|turn speech recognition off|disable speech recognition)$/.test(command)){
+    stopSpeechRecognition("Speech recognition turned off by voice command.");
+    return;
+  }
+  if(/^(go to |open )?(songs|song|music)$/.test(command) || /^(go to|open|switch to) songs$/.test(command)){
+    if(!hasAccess()) unlockWithD();
+    showSection("songs"); setSpeechStatus("Command completed: opened songs."); return;
+  }
+  if(/^(go to |open |show )?(games|game library|game list)$/.test(command)){
+    showSection("games"); setSpeechStatus("Command completed: opened games."); return;
+  }
+  if(/^(go to |open |show )?(chat|chatrooms|chat rooms)$/.test(command)){
+    if(!hasAccess()) unlockWithD();
+    showSection("chat"); setSpeechStatus("Command completed: opened chat."); return;
+  }
+  if(/^(close|exit) (this )?(game|the game)$/.test(command) || command === "close game"){
+    if(launcher.classList.contains("open")){ closeGame(); setSpeechStatus("Command completed: closed the game."); }
+    else setSpeechStatus("No game is open right now.");
+    return;
+  }
+  if(/^(close|exit) (this )?(app|website|tab)$/.test(command) || command === "close this app"){
+    if(launcher.classList.contains("open")){ closeGame(); setSpeechStatus("Closed the open game. Browsers usually block websites from closing their own tab."); }
+    else {
+      setSpeechStatus("Trying to close Nora. If the browser blocks this, close the tab normally.");
+      try { window.close(); } catch {}
+    }
+    return;
+  }
+  const searchMatch = command.match(/^(?:search for|find) (.+)$/);
+  if(searchMatch){
+    showSection("games");
+    const searchInput = document.getElementById("gameSearch");
+    searchInput.value = searchMatch[1];
+    searchInput.dispatchEvent(new Event("input", {bubbles:true}));
+    setSpeechStatus(`Command completed: searching games for “${searchMatch[1]}”.`);
+    return;
+  }
+  let gameQuery = command.replace(/^(?:open|launch|play) (?:the )?(?:game )?/, "").trim();
+  if(gameQuery && /^(open|launch|play) /.test(command)){
+    const game = findGameByVoiceName(gameQuery);
+    if(game){
+      showSection("games");
+      categorySelect.value = game["Noah's tutoring games"] ? "noah" : "nora";
+      categorySelect.dispatchEvent(new Event("change", {bubbles:true}));
+      const searchInput = document.getElementById("gameSearch");
+      searchInput.value = "";
+      searchInput.dispatchEvent(new Event("input", {bubbles:true}));
+      const card = [...document.querySelectorAll("#games .game")].find(item => item._gameData === game);
+      if(card){ openGame(game, card); setSpeechStatus(`Command completed: opening ${game.name}.`); }
+      else setSpeechStatus(`I found ${game.name}, but couldn't open its game tile.`);
+      return;
+    }
+  }
+  setSpeechStatus(`I heard “Hey, Nora, ${rawCommand},” but I don't recognize that command. Try “go to songs,” “go to chat,” “open game Basket Random,” or “search for Sonic.”`);
+}
+function handleRecognizedSpeech(text){
+  const normalized = normalizeVoiceText(text);
+  const wakeMatch = normalized.match(/\bhey nora\b[, ]*(.*)$/);
+  if(wakeMatch){
+    const commandAfterWake = (wakeMatch[1] || "").trim();
+    if(commandAfterWake){
+      wakePhraseArmed = false;
+      if(wakePhraseTimer) window.clearTimeout(wakePhraseTimer);
+      showNoraHeardVisual(1800);
+      executeVoiceCommand(commandAfterWake);
+    }
+    else {
+      wakePhraseArmed = true;
+      showNoraHeardVisual(30000);
+      if(wakePhraseTimer) window.clearTimeout(wakePhraseTimer);
+      wakePhraseTimer = null;
+      noraSpeak("what do you want");
+      setSpeechStatus("what do you want");
+    }
+    return;
+  }
+  if(wakePhraseArmed){
+    wakePhraseArmed = false;
+    if(wakePhraseTimer) window.clearTimeout(wakePhraseTimer);
+    showNoraHeardVisual(1800);
+    executeVoiceCommand(normalized);
+  }
+}
+function startSpeechRecognition(){
+  if(!SpeechRecognitionAPI){
+    setSpeechStatus("Speech recognition isn't supported in this browser. Try the latest Chrome and open Nora over HTTPS.");
+    return;
+  }
+  if(speechEnabled) return;
+  speechEnabled = true;
+  speechRestartRequested = true;
+  speechRecognition = new SpeechRecognitionAPI();
+  speechRecognition.lang = "en-US";
+  speechRecognition.continuous = true;
+  speechRecognition.interimResults = false;
+  speechRecognition.maxAlternatives = 1;
+  speechRecognition.onstart = () => {
+    document.body.classList.remove("speech-listening");
+    hideNoraHeardVisual();
+    setSpeechStatus("Listening for “Hey, Nora”… You can say “Hey, Nora, go to songs.” Rainbow effects appear only after Nora hears the wake phrase.");
+  };
+  speechRecognition.onresult = event => {
+    for(let i = event.resultIndex; i < event.results.length; i++){
+      if(event.results[i].isFinal) handleRecognizedSpeech(event.results[i][0].transcript);
+    }
+  };
+  speechRecognition.onerror = event => {
+    if(event.error === "not-allowed" || event.error === "service-not-allowed"){
+      stopSpeechRecognition("Microphone permission was denied. Allow microphone access in your browser settings, then turn speech recognition on again.");
+    } else if(event.error === "no-speech"){
+      hideNoraHeardVisual();
+      setSpeechStatus("Still on — listening for “Hey, Nora”…");
+    } else {
+      setSpeechStatus(`Speech recognition issue: ${event.error}. If it stopped, turn it on again.`);
+    }
+  };
+  speechRecognition.onend = () => {
+    if(speechEnabled && speechRestartRequested){
+      window.setTimeout(() => {
+        if(!speechEnabled || !speechRestartRequested) return;
+        try { speechRecognition.start(); } catch {}
+      }, 350);
+    } else if(!speechEnabled){
+      speechToggle.textContent = "turn on speech recognition";
+      speechToggle.classList.add("primary");
+    }
+  };
+  speechToggle.textContent = "turn off speech recognition";
+  speechToggle.classList.remove("primary");
+  try { speechRecognition.start(); }
+  catch(error){ stopSpeechRecognition(`Couldn't start microphone listening: ${error.message || error}`); }
+}
+speechToggle.addEventListener("click", () => speechEnabled ? stopSpeechRecognition() : startSpeechRecognition());
+speechTest.addEventListener("click", () => {
+  if(!SpeechRecognitionAPI) setSpeechStatus("This browser doesn't provide the Web Speech Recognition API. Try Chrome on the published HTTPS site.");
+  else setSpeechStatus("Speech recognition is supported here. Press “turn on speech recognition” and allow microphone access when prompted.");
+});
 
 document.addEventListener("keydown", event => {
   if (!launcher.classList.contains("open")) return;
