@@ -107,7 +107,7 @@ body.game-is-open{overflow:hidden}
     <div class="category-bar-wrap">
       <div class="category-picker">
         <select class="category-select" id="categorySelect" aria-label="game category">
-          <option value="all">all games</option>
+          <option value="nora">nora games</option>
           <option value="noah">noah's tutoring games</option>
         </select>
       </div>
@@ -117,7 +117,7 @@ body.game-is-open{overflow:hidden}
     </div>
     <p class="game-search-status" id="gameSearchStatus" aria-live="polite"></p>
     <div class="games" id="games"></div>
-    <p class="empty-category" id="noahsEmpty">no games have been added to noah's tutoring yet.</p>
+    <p class="empty-category" id="noahsEmpty">no games have been added to noah's tutoring games yet.</p>
   </section>
   <section class="page-section embed-section" id="chatSection" aria-label="chat" hidden>
     <iframe class="embed-frame" src="https://noraproxy.github.io/chatrooms.html" title="chatrooms" loading="lazy" allow="autoplay; microphone; camera; fullscreen; clipboard-read; clipboard-write"></iframe>
@@ -151,91 +151,91 @@ body.game-is-open{overflow:hidden}
 </div>
 <script>
 const games = [
-  {"Noah's games": false, "name": "basket random", "image": "https://imgs.crazygames.com/basket-random_16x9/20240617090207/basket-random_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop", "link": "https://proxysuniversity.github.io/games/basket-random.html"},
-  {"Noah's games": false, "name": "basketball stars", "image": "https://imgs.crazygames.com/games/basketball-stars-2019/cover-1583231506155.png?metadata=none&quality=100&width=1200&height=630&fit=crop", "link": "https://proxysuniversity.github.io/games/basketball-stars.html"},
-  {"Noah's games": false, "name": "fruit ninja", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTr2CiSaQTrHj-AmK2KbwScUzH7QgtAnHo_cEXZu7Bxr81x0UjDYTkyLeA&s=10", "link": "https://proxysuniversity.github.io/games/fruit-ninja.html"},
-  {"Noah's games": false, "name": "pico's school", "image": "https://i.redd.it/3ookbllnq66g1.jpg", "link": "https://proxysuniversity.github.io/games/picos-school.html"},
-  {"Noah's games": false, "name": "ragdoll archers", "image": "https://imgs.crazygames.com/ragdoll-archers_16x9/20250926080758/ragdoll-archers_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop", "link": "https://proxysuniversity.github.io/games/ragdoll-archers.htm"},
-  {"Noah's games": false, "name": "candy crush", "image": "https://images5.alphacoders.com/855/thumb-1920-855983.jpg", "link": "https://proxysuniversity.github.io/games/candy-crush.html"},
-  {"Noah's games": false, "name": "death run 3d", "image": "https://zapgames.io/cache/data/image/game/death-run-3d-f546x307.webp", "link": "https://proxysuniversity.github.io/games/death-run-3D.html"},
-  {"Noah's games": false, "name": "happy wheels", "image": "https://cdn.wallpapersafari.com/6/53/D7tQyp.png", "link": "https://proxysuniversity.github.io/games/happy-wheels.html"},
-  {"Noah's games": false, "name": "slope", "image": "https://image.combat-online.net/images/slop.webp", "link": "https://proxysuniversity.github.io/games/slope.html"},
-  {"Noah's games": false, "name": "space waves", "image": "https://i.ytimg.com/vi/0L885f9nUI8/maxresdefault.jpg", "link": "https://proxysuniversity.github.io/games/space-waves.html"},
-  {"Noah's games": false, "name": "get on top", "image": "https://melonplaygroundgame.org/data/image/game/get-on-top.jpg", "link": "https://proxysuniversity.github.io/games/get-on-top.html"},
-  {"Noah's games": false, "name": "google dinosaur game", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRajet-a2Q2TUfwpMDkWq3AmTqnVpGcTbu7QIK7b1cRWue4kzTGXlFi77gx&s=10", "link": "https://proxysuniversity.github.io/games/google-dino.html"},
-  {"Noah's games": false, "name": "tag", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRV0xge2VDjDmx4-naAGuRESi0j5okkaWMFXMD8kjEixGIIV09dhclzxNo&s=10", "link": "https://proxysuniversity.github.io/games/tag.html"},
-  {"Noah's games": false, "name": "melon playground", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKEHhe-9Vor2krkpW7TYOyNgdbtXZWw3XTZIitukBSwg&s=10", "link": "https://proxysuniversity.github.io/games/melon-playground.html"},
-  {"Noah's games": false, "name": "drive mad", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZ6LOU6_Y9TcwdgnxOT_EnbOqUZCJWYxN_7jXlU-cwQENMEzaB78NgvNE&s=10", "link": "https://proxysuniversity.github.io/games/drive-mad.htm"},
-  {"Noah's games": false, "name": "chess", "image": "https://upload.wikimedia.org/wikipedia/commons/1/14/A_game_of_chess.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original", "link": "https://proxysuniversity.github.io/games/chess.html"},
-  {"Noah's games": false, "name": "bad time simulator", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcGB_gTaGs4TcPczLv7_uVcby0SH58ugbJ6j84QUnrdw&s", "link": "https://proxysuniversity.github.io/games/bad-time-simulator"},
-  {"Noah's games": false, "name": "jetpack joyride", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYp_dYozmwwqCrkrpapn-A_k41EM1UTUTttod-T8HQTqgclViak0B7EZYU&s=10", "link": "https://proxysuniversity.github.io/games/jetpack-joyride.html"},
-  {"Noah's games": false, "name": "crossy road", "image": "https://www.gamespot.com/wp-content/uploads/original/280/2802776/2765270-crossyroad.jpg", "link": "https://proxysuniversity.github.io/games/crossy-road.htm"},
-  {"Noah's games": false, "name": "hole.io", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMlW3suWkaBR1W6CeL5HulyhTesVP2V4SHNeyRfjro2A&s", "link": "https://proxysuniversity.github.io/games/hole-io.html"},
-  {"Noah's games": false, "name": "madness: project nexus", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxCcoeF3-DXH_ZAmhOwp-LaEEF4Iij-1tszWcbh7OcWzcirZtgEewXMt8&s=10", "link": "https://proxysuniversity.github.io/games/madness-project-nexus.html"},
-  {"Noah's games": false, "name": "slope (2 player)", "image": "https://slope-1.io/data/image/game/slope-2-player/slope-2-player.png", "link": "https://proxysuniversity.github.io/games/slope-2-player.html"},
-  {"Noah's games": false, "name": "stick fighter", "image": "https://stickfighter.io/images/stick-fighter.jpg", "link": "https://proxysuniversity.github.io/games/stick-fighter.html"},
-  {"Noah's games": false, "name": "plants vs zombies", "image": "https://static0.srcdn.com/wordpress/wp-content/uploads/2017/11/Plants-vs-Zombies-Logo.jpg?w=1200&h=675&fit=crop", "link": "https://proxysuniversity.github.io/games/plants-vs-zombies.html"},
-  {"Noah's games": false, "name": "football legends", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQQ2z1Uu97JUPXXDsWqPFjaC4-Yv5B4L4DX6hKeYDpyb1Mtj_9lNkiq-E&s=10", "link": "https://proxysuniversity.github.io/games/football-legends.html"},
-  {"Noah's games": false, "name": "rooftop snipers", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShgx9Qdcjg31MGwZordSKwyqw5zhOHYChdJ7OprX3tcsM4aRunyIn_x4qn&s=10", "link": "https://proxysuniversity.github.io/games/rooftop-snipers.htm"},
-  {"Noah's games": false, "name": "brotato", "image": "https://images6.alphacoders.com/135/1358945.png", "link": "https://bluegamemc.github.io/BrotatoWeb/"},
-  {"Noah's games": false, "name": "boxing random", "image": "https://imgs.crazygames.com/games/boxing-random/cover-1622139160089.jpeg?metadata=none&quality=100&width=1200&height=630&fit=crop", "link": "https://proxysuniversity.github.io/games/boxing-random.htm"},
-  {"Noah's games": false, "name": "soccer random", "image": "https://dino-chrome.com/soccer-random-game/4.jpg", "link": "https://proxysuniversity.github.io/games/soccer-random.htm"},
-  {"Noah's games": false, "name": "volley random", "image": "https://images.sftcdn.net/images/t_app-cover-s,f_auto/p/75c22f11-deaf-4726-a0eb-1ce5c8490f8f/4140613165/volley-random-screenshot.webp", "link": "https://proxysuniversity.github.io/games/volley-random.html"},
-  {"Noah's games": false, "name": "run", "image": "https://preview.redd.it/pc-2005-2010-flash-game-like-run-sets-in-space-v0-ikzm5620elod1.jpeg?auto=webp&s=cbc476d4e533fc93ca1c59091d2b3b789ddc8710", "link": "https://proxysuniversity.github.io/games/run.html"},
-  {"Noah's games": false, "name": "red ball 4 (volume 1)", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyEhrjdA4OmkBoBTjCNH_0LpIWvHDIneUJsbAng1XKIMtWzY2z0a90AIQ&s=10", "link": "https://proxysuniversity.github.io/games/red-ball-4-vol-1.html"},
-  {"Noah's games": false, "name": "world hardest game", "image": "https://www.coolmathgames.com/sites/default/files/WorldsHardestGame_OG-logo.jpg", "link": "https://proxysuniversity.github.io/games/worlds-hardest-game.html"},
-  {"Noah's games": false, "name": "basket bros", "image": "https://imgs.crazygames.com/basketbros_16x9/20251107022434/basketbros_16x9-cover?metadata=none&quality=60&height=5638", "link": "https://proxysuniversity.github.io/games/basket-bros.html"},
-  {"Noah's games": false, "name": "retro bowl", "image": "https://coolgamesfree.org/data/image/game/retro-bowl-game-avata-at-coolgamesfree.org.jpg", "link": "https://proxysuniversity.github.io/games/retro-bowl.html"},
-  {"Noah's games": false, "name": "getaway shootout", "image": "https://www.drifted.com/wp-content/uploads/2023/05/getaway-shootout-570-featured_16_9.jpg", "link": "https://bro-two.vercel.app/"},
-  {"Noah's games": false, "name": "sonic mania plus", "image": "https://assetsio.gnwcdn.com/dhbsh_xuyaazdmr.jpg?width=1600&height=900&fit=crop&quality=100&format=png&enable=upscale&auto=webp", "link": "https://vinmannie.github.io/SonicManiaWeb/RSDKv5.html"},
-  {"Noah's games": false, "name": "sonic robo blast 2 (v2.2.4)", "image": "https://srb2wp-data.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/srb2-title.png", "link": "https://vinmannie.github.io/srb2web/"},
-  {"Noah's games": false, "name": "five nights at freddy's", "image": "https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/fnaf1_cover.png", "link": "https://sussygamedeveloper.github.io/FNAF1/"},
-  {"Noah's games": false, "name": "five nights at freddy's 2", "image": "https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/fnaf2_cover.png", "link": "https://sussygamedeveloper.github.io/FNAF2/"},
-  {"Noah's games": false, "name": "five nights at freddy's ultimate custom night", "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/871720/header.jpg?t=1568143255", "link": "https://sussygamedeveloper.github.io/UCN-HTML5/"},
-  {"Noah's games": false, "name": "five nights at freddy's sister location", "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/506610/capsule_616x353.jpg?t=1579635985", "link": "https://catgenix22.github.io/FNAFSLcat.github.io/"},
-  {"Noah's games": false, "name": "karate bros", "image": "https://lgames.littlegames.io/bgames/game_image/1764960928karate-bros.png", "link": "https://proxysuniversity.github.io/games/karate-bros.html"},
-  {"Noah's games": false, "name": "stickman hook", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOh630CkB9hcGtvg2UzaoHWwBUnL5GhZ0e9BTuBaP0V8BFOPMVm8wFLKk&s=10", "link": "https://proxysuniversity.github.io/games/stickman-hook.html"},
-  {"Noah's games": false, "name": "soccer bros", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQu5P_GRj2hHvqfDxBpXbCPganehAGjrn2vtXbDm_iaEA&s", "link": "https://proxysuniversity.github.io/games/soccer-bros.html"},
-  {"Noah's games": false, "name": "baseball bros", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxoDS7IsOMnhLgmNJtiC5Wx9VjOvz9INT8bTL_ciflKPNQP1TwxXSnGWNo&s=10", "link": "https://proxysuniversity.github.io/games/baseball-bros.html"},
-  {"Noah's games": false, "name": "wrestle bros", "image": "https://imgs.crazygames.com/wrestle-bros_16x9/20250320082313/wrestle-bros_16x9-cover?metadata=none&quality=60&height=5802", "link": "https://proxysuniversity.github.io/games/wrestle-bros.html"},
-  {"Noah's games": false, "name": "football bros", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyS5GjO6AtZaveU7JvX0kwkqDdsdJjMfdg1GmaTJzhDPvU6eaSQd3CWXSm&s=10", "link": "https://proxysuniversity.github.io/games/football-bros.html"},
-  {"Noah's games": false, "name": "ping pong chaos", "image": "https://imgs.crazygames.com/ping-pong-chaos_16x9/20250414075429/ping-pong-chaos_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop", "link": "https://proxysuniversity.github.io/games/ping-pong-chaos.html"},
-  {"Noah's games": false, "name": "stack", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFGGnjPc2HLdWKnKmPAYUUgeLMeDaWJAk6WjnGWXXAQWNMLB5IyxaUjeU&s=10", "link": "https://proxysuniversity.github.io/games/stack.html"},
-  {"Noah's games": false, "name": "3d free kick", "image": "https://imgs.crazygames.com/games/free-kick-classic/cover_16x9-1732743773302.png?metadata=none&quality=60&height=5736", "link": "https://proxysuniversity.github.io/games/3d-free-kick.html"},
-  {"Noah's games": false, "name": "dreadhead parkour", "image": "https://i.ytimg.com/vi/_bxWHYcv4UA/maxresdefault.jpg", "link": "https://proxysuniversity.github.io/games/dreadhead-parkour.htm"},
-  {"Noah's games": false, "name": "friday night funkin' vs whitty", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRC3zkyAVtD-3qrAmD2bW__77CfJeSLBoIB_7nwEPYB9BzUdpBaSAJt9Nh2&s=10", "link": "https://juicekidd.github.io/funkin/whitty/index.html"},
-  {"Noah's games": false, "name": "friday night funkin' vs hex", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnyYPCaiv67x37cVPp40JwfjAu5PR458zs1D4lncIdOxEGFCVAXifry4w&s=10", "link": "https://vackyton.github.io/snipersite/hex/index.html"},
-  {"Noah's games": false, "name": "friday night funkin' vs impostor (version 3)", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoBMov8D1rSgdYvcWL_wEtlPK7RMz1uUJv8fMwMdheFg5kKO-92ccC9fek&s=10", "link": "https://twastinfg.github.io/FNF-Online-23/impostor-v3/"},
-  {"Noah's games": false, "name": "friday night funkin' (mobile)", "image": "https://external-preview.redd.it/by-the-way-friday-night-funkin-has-a-kickstarter-now-the-v0-RDylzmdyJWz9ylxIBF3VqJQMKTZYklSIiULSntgHyms.png?width=640&crop=smart&auto=webp&s=472ddca27bfd2fd35fe985b93ff6d9082846bb22", "link": "https://luckydog7.github.io/funkinmobile/game/index.html"},
-  {"Noah's games": false, "name": "minecraft", "image": "https://i.redd.it/cr3lvy59zu3d1.png", "link": "https://proxysuniversity.github.io/games/Eaglercraft_1.5.2_.html"},
-  {"Noah's games": false, "name": "friday night funkin' vs matt (wii funkin')", "image": "https://i.ytimg.com/vi/-PwWVpfLZ6A/maxresdefault.jpg", "link": "https://xlegends.github.io/moosyu.github.io/fnf/matt/index.html"},
-  {"Noah's games": true, "name": "backrooms", "image": "https://esyverse.com/wp-content/uploads/2023/03/Backrooms_Banner_Google_Play.png", "link": "https://proxysuniversity.github.io/games/backrooms.html"},
-  {"Noah's games": true, "name": "rocket goal", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRDgDoW5QX_Q8mU8HuQ7tThOA1j3b5YNns0W2dLWblD_fTnsM8LV_4Hg&s=10", "link": "https://proxysuniversity.github.io/games/rocket_goal_io_clean.html"},
-  {"Noah's games": false, "name": "friday night funkin' vs sonic.exe", "image": "https://i.ytimg.com/vi/Dh8SWAv2B8U/maxresdefault.jpg", "link": "https://proxysuniversity.github.io/games/fnf_sonic_exe_clean.html"},
-  {"Noah's games": true, "name": "friday night funkin' indie cross", "image": "https://m.gjcdn.net/game-thumbnail/500/643540-hhy5kikq-v4.webp", "link": "https://proxysuniversity.github.io/games/fnf_indie_cross_clean.html"},
-  {"Noah's games": true, "name": "friday night funkin' shucks", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbi0gdMV466atXi4LlvTPFL6hBmMsmYXze308QbJoUJw&s=10", "link": "https://proxysuniversity.github.io/games/fnf_vs_shucks_v2_clean.html"},
-  {"Noah's games": true, "name": "friday night funkin' mario madness", "image": "https://proxysuniversity.github.io/aaron-carters-arcade/MMV2_Thumbnail.png", "link": "https://proxysuniversity.github.io/games/fnf_mario_madness_clean.html"},
-  {"Noah's games": true, "name": "smash karts", "image": "https://imgs.crazygames.com/smash-karts_16x9/20261106171644/smash-karts_16x9-cover.png?metadata=none&quality=60&height=7672", "link": "https://proxysuniversity.github.io/games/smashy_kart_clean.html"},
-  {"Noah's games": true, "name": "drift hunters", "image": "https://imgs.crazygames.com/games/drift-hunters/cover-1656950639575.png?metadata=none&quality=100&width=1200&height=630&fit=crop", "link": "https://proxysuniversity.github.io/games/drift_hunters_clean.html"},
-  {"Noah's games": true, "name": "hill climb racing lite", "image": "https://fingersoft.com/app/uploads/2025/03/hcrlite_1920x1080-1024x576.jpg", "link": "https://proxysuniversity.github.io/games/hill-climb-racing-lite.html"},
-  {"Noah's games": false, "name": "don't splash", "image": "https://proxysuniversity.github.io/games/Screenshot%202026-11-13%207.10.58%20PM.png", "link": "https://proxysuniversity.github.io/games/don't-splash.html"},
-  {"Noah's games": true, "name": "friday night funkin' b-sides", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXEseUZTR3z4RxREH3lKFw2yglidTUN-nLVt9guIz6Sg&s=10", "link": "https://proxysuniversity.github.io/games/clean_fnf_b_side.html"},
-  {"Noah's games": true, "name": "running fred", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWl7sRnstFi10J4FdU9g9jawgUHa0gz7b1Xr5SNB-YMtf4LMvEKloqB9rU&s=10", "link": "https://proxysuniversity.github.io/games/clean_running_fred.html"},
-  {"Noah's games": true, "name": "beatblock", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzUiFxHR13UTs_-k1dEP5GMYb8GfJDys4RT9iXD7ohTw&s=10", "link": "https://proxysuniversity.github.io/games/beatblock.html"},
-  {"Noah's games": true, "name": "granny 2", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdJOf7igPbOPQIaF0M3NX2QQgJJNR6BsZAe41cW0XYEw&s=10", "link": "https://proxysuniversity.github.io/games/granny_2.html"},
-  {"Noah's games": true, "name": "slendytubbies 2", "image": "https://m.media-amazon.com/images/M/MV5BNmQ3YzUxYjYtODcwMS00YzRmLTgyNzItZDFmMWVlNDQxOTk4XkEyXkFqcGc@._V1_.jpg", "link": "https://proxysuniversity.github.io/games/slendytubbies_2.html"},
-  {"Noah's games": true, "name": "super liquid soccer", "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1705130/capsule_616x353.jpg?t=1671169997", "link": "https://proxysuniversity.github.io/games/super_liquid_soccer.html"},
-  {"Noah's games": false, "name": "sonic the hedgehog", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCXi0QdteLyi9jEo6REpvMlKGVYWr3pFIB68qH5jsNVUzkD8agzsAla8qp&s=10", "link": "https://vinmannie.github.io/Sonic-1-WASM/"},
-  {"Noah's games": true, "name": "sonic the hedgehog 2", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8ploC2J8NLGaivXYFocGsXGni2-VtunMa2VoO8ruAfQ&s=10", "link": "https://proxysuniversity.github.io/games/sonic_the_hedgehog_2%20.html"},
-  {"Noah's games": true, "name": "sonic the hedgehog 3", "image": "https://i.ytimg.com/vi/iPTkYHybRQ8/maxresdefault.jpg", "link": "https://proxysuniversity.github.io/games/sonic_the_hedgehog_3.html"},
-  {"Noah's games": false, "name": "sonic the hedgehog 4: episode 4", "image": "https://www.segabits.com/wp-content/uploads/2010/10/sonic-4-episode-1-screenshot1.jpg", "link": "https://wamwoowam.co.uk/sonic4/"},
-  {"Noah's games": false, "name": "sonic robo blast 2 (v2.2.13, with only lan play)", "image": "https://srb2wp-data.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/srb2-title.png", "link": "https://chromaticpipe.github.io/SRB2-WASM/"},
-  {"Noah's games": true, "name": "cheese rolling", "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3809440/efad0cc7f89c9205e838c1390d3da9193d5c8538/capsule_616x353.jpg?t=1778068202", "link": "https://noraproxy.github.io/rinkadink/cheeseroll_no_watermark.html"},
-  {"Noah's games": true, "name": "grand theft auto: vice city", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9ccjj2d9nTTq6kRQ1xlskbG01ARE8YkP5mOvwuOHbjhozIYLANj1FLrY&s=10", "link": "https://noraproxy.github.io/rinkadink/grand_thef_auto_vice_city_no_watermark.html"},
-  {"Noah's games": true, "name": "hobo", "image": "https://picon.ngfiles.com/467000/flash_467050_card.png?f1643384748", "link": "https://noraproxy.github.io/rinkadink/hobo_1_no_watermark.html"},
-  {"Noah's games": true, "name": "grand theft auto 3", "image": "https://i.ytimg.com/vi/i22CWt-UwP8/maxresdefault.jpg", "link": "https://noraproxy.github.io/rinkadink/nora_grand_theft_auto_3_no_watermark.html"},
-  {"Noah's games": true, "name": "overburden", "image": "https://img.itch.zone/aW1nLzI2MDEwMDA0LnBuZw==/508x254%23b/YkKiI8.png", "link": "https://noraproxy.github.io/rinkadink/nora_overburden_no_watermark.html"},
-  {"Noah's games": true, "name": "your only move is hustle", "image": "https://nhsbuffalobuzz.org/wp-content/uploads/2024/01/YOMI-Hustle.jpg", "link": "https://noraproxy.github.io/rinkadink/nora_your_only_move_is_hustle_no_watermark.html"}
+  {"Noah's tutoring games": false, "name": "basket random", "image": "https://imgs.crazygames.com/basket-random_16x9/20240617090207/basket-random_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop", "link": "https://proxysuniversity.github.io/games/basket-random.html"},
+  {"Noah's tutoring games": false, "name": "basketball stars", "image": "https://imgs.crazygames.com/games/basketball-stars-2019/cover-1583231506155.png?metadata=none&quality=100&width=1200&height=630&fit=crop", "link": "https://proxysuniversity.github.io/games/basketball-stars.html"},
+  {"Noah's tutoring games": false, "name": "fruit ninja", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTr2CiSaQTrHj-AmK2KbwScUzH7QgtAnHo_cEXZu7Bxr81x0UjDYTkyLeA&s=10", "link": "https://proxysuniversity.github.io/games/fruit-ninja.html"},
+  {"Noah's tutoring games": false, "name": "pico's school", "image": "https://i.redd.it/3ookbllnq66g1.jpg", "link": "https://proxysuniversity.github.io/games/picos-school.html"},
+  {"Noah's tutoring games": false, "name": "ragdoll archers", "image": "https://imgs.crazygames.com/ragdoll-archers_16x9/20250926080758/ragdoll-archers_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop", "link": "https://proxysuniversity.github.io/games/ragdoll-archers.htm"},
+  {"Noah's tutoring games": false, "name": "candy crush", "image": "https://images5.alphacoders.com/855/thumb-1920-855983.jpg", "link": "https://proxysuniversity.github.io/games/candy-crush.html"},
+  {"Noah's tutoring games": false, "name": "death run 3d", "image": "https://zapgames.io/cache/data/image/game/death-run-3d-f546x307.webp", "link": "https://proxysuniversity.github.io/games/death-run-3D.html"},
+  {"Noah's tutoring games": false, "name": "happy wheels", "image": "https://cdn.wallpapersafari.com/6/53/D7tQyp.png", "link": "https://proxysuniversity.github.io/games/happy-wheels.html"},
+  {"Noah's tutoring games": false, "name": "slope", "image": "https://image.combat-online.net/images/slop.webp", "link": "https://proxysuniversity.github.io/games/slope.html"},
+  {"Noah's tutoring games": false, "name": "space waves", "image": "https://i.ytimg.com/vi/0L885f9nUI8/maxresdefault.jpg", "link": "https://proxysuniversity.github.io/games/space-waves.html"},
+  {"Noah's tutoring games": false, "name": "get on top", "image": "https://melonplaygroundgame.org/data/image/game/get-on-top.jpg", "link": "https://proxysuniversity.github.io/games/get-on-top.html"},
+  {"Noah's tutoring games": false, "name": "google dinosaur game", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRajet-a2Q2TUfwpMDkWq3AmTqnVpGcTbu7QIK7b1cRWue4kzTGXlFi77gx&s=10", "link": "https://proxysuniversity.github.io/games/google-dino.html"},
+  {"Noah's tutoring games": false, "name": "tag", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRV0xge2VDjDmx4-naAGuRESi0j5okkaWMFXMD8kjEixGIIV09dhclzxNo&s=10", "link": "https://proxysuniversity.github.io/games/tag.html"},
+  {"Noah's tutoring games": false, "name": "melon playground", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKEHhe-9Vor2krkpW7TYOyNgdbtXZWw3XTZIitukBSwg&s=10", "link": "https://proxysuniversity.github.io/games/melon-playground.html"},
+  {"Noah's tutoring games": false, "name": "drive mad", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZ6LOU6_Y9TcwdgnxOT_EnbOqUZCJWYxN_7jXlU-cwQENMEzaB78NgvNE&s=10", "link": "https://proxysuniversity.github.io/games/drive-mad.htm"},
+  {"Noah's tutoring games": false, "name": "chess", "image": "https://upload.wikimedia.org/wikipedia/commons/1/14/A_game_of_chess.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original", "link": "https://proxysuniversity.github.io/games/chess.html"},
+  {"Noah's tutoring games": false, "name": "bad time simulator", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcGB_gTaGs4TcPczLv7_uVcby0SH58ugbJ6j84QUnrdw&s", "link": "https://proxysuniversity.github.io/games/bad-time-simulator"},
+  {"Noah's tutoring games": false, "name": "jetpack joyride", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYp_dYozmwwqCrkrpapn-A_k41EM1UTUTttod-T8HQTqgclViak0B7EZYU&s=10", "link": "https://proxysuniversity.github.io/games/jetpack-joyride.html"},
+  {"Noah's tutoring games": false, "name": "crossy road", "image": "https://www.gamespot.com/wp-content/uploads/original/280/2802776/2765270-crossyroad.jpg", "link": "https://proxysuniversity.github.io/games/crossy-road.htm"},
+  {"Noah's tutoring games": false, "name": "hole.io", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMlW3suWkaBR1W6CeL5HulyhTesVP2V4SHNeyRfjro2A&s", "link": "https://proxysuniversity.github.io/games/hole-io.html"},
+  {"Noah's tutoring games": false, "name": "madness: project nexus", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxCcoeF3-DXH_ZAmhOwp-LaEEF4Iij-1tszWcbh7OcWzcirZtgEewXMt8&s=10", "link": "https://proxysuniversity.github.io/games/madness-project-nexus.html"},
+  {"Noah's tutoring games": false, "name": "slope (2 player)", "image": "https://slope-1.io/data/image/game/slope-2-player/slope-2-player.png", "link": "https://proxysuniversity.github.io/games/slope-2-player.html"},
+  {"Noah's tutoring games": false, "name": "stick fighter", "image": "https://stickfighter.io/images/stick-fighter.jpg", "link": "https://proxysuniversity.github.io/games/stick-fighter.html"},
+  {"Noah's tutoring games": false, "name": "plants vs zombies", "image": "https://static0.srcdn.com/wordpress/wp-content/uploads/2017/11/Plants-vs-Zombies-Logo.jpg?w=1200&h=675&fit=crop", "link": "https://proxysuniversity.github.io/games/plants-vs-zombies.html"},
+  {"Noah's tutoring games": false, "name": "football legends", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQQ2z1Uu97JUPXXDsWqPFjaC4-Yv5B4L4DX6hKeYDpyb1Mtj_9lNkiq-E&s=10", "link": "https://proxysuniversity.github.io/games/football-legends.html"},
+  {"Noah's tutoring games": false, "name": "rooftop snipers", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShgx9Qdcjg31MGwZordSKwyqw5zhOHYChdJ7OprX3tcsM4aRunyIn_x4qn&s=10", "link": "https://proxysuniversity.github.io/games/rooftop-snipers.htm"},
+  {"Noah's tutoring games": false, "name": "brotato", "image": "https://images6.alphacoders.com/135/1358945.png", "link": "https://bluegamemc.github.io/BrotatoWeb/"},
+  {"Noah's tutoring games": false, "name": "boxing random", "image": "https://imgs.crazygames.com/games/boxing-random/cover-1622139160089.jpeg?metadata=none&quality=100&width=1200&height=630&fit=crop", "link": "https://proxysuniversity.github.io/games/boxing-random.htm"},
+  {"Noah's tutoring games": false, "name": "soccer random", "image": "https://dino-chrome.com/soccer-random-game/4.jpg", "link": "https://proxysuniversity.github.io/games/soccer-random.htm"},
+  {"Noah's tutoring games": false, "name": "volley random", "image": "https://images.sftcdn.net/images/t_app-cover-s,f_auto/p/75c22f11-deaf-4726-a0eb-1ce5c8490f8f/4140613165/volley-random-screenshot.webp", "link": "https://proxysuniversity.github.io/games/volley-random.html"},
+  {"Noah's tutoring games": false, "name": "run", "image": "https://preview.redd.it/pc-2005-2010-flash-game-like-run-sets-in-space-v0-ikzm5620elod1.jpeg?auto=webp&s=cbc476d4e533fc93ca1c59091d2b3b789ddc8710", "link": "https://proxysuniversity.github.io/games/run.html"},
+  {"Noah's tutoring games": false, "name": "red ball 4 (volume 1)", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyEhrjdA4OmkBoBTjCNH_0LpIWvHDIneUJsbAng1XKIMtWzY2z0a90AIQ&s=10", "link": "https://proxysuniversity.github.io/games/red-ball-4-vol-1.html"},
+  {"Noah's tutoring games": false, "name": "world hardest game", "image": "https://www.coolmathgames.com/sites/default/files/WorldsHardestGame_OG-logo.jpg", "link": "https://proxysuniversity.github.io/games/worlds-hardest-game.html"},
+  {"Noah's tutoring games": false, "name": "basket bros", "image": "https://imgs.crazygames.com/basketbros_16x9/20251107022434/basketbros_16x9-cover?metadata=none&quality=60&height=5638", "link": "https://proxysuniversity.github.io/games/basket-bros.html"},
+  {"Noah's tutoring games": false, "name": "retro bowl", "image": "https://coolgamesfree.org/data/image/game/retro-bowl-game-avata-at-coolgamesfree.org.jpg", "link": "https://proxysuniversity.github.io/games/retro-bowl.html"},
+  {"Noah's tutoring games": false, "name": "getaway shootout", "image": "https://www.drifted.com/wp-content/uploads/2023/05/getaway-shootout-570-featured_16_9.jpg", "link": "https://bro-two.vercel.app/"},
+  {"Noah's tutoring games": false, "name": "sonic mania plus", "image": "https://assetsio.gnwcdn.com/dhbsh_xuyaazdmr.jpg?width=1600&height=900&fit=crop&quality=100&format=png&enable=upscale&auto=webp", "link": "https://vinmannie.github.io/SonicManiaWeb/RSDKv5.html"},
+  {"Noah's tutoring games": false, "name": "sonic robo blast 2 (v2.2.4)", "image": "https://srb2wp-data.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/srb2-title.png", "link": "https://vinmannie.github.io/srb2web/"},
+  {"Noah's tutoring games": false, "name": "five nights at freddy's", "image": "https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/fnaf1_cover.png", "link": "https://sussygamedeveloper.github.io/FNAF1/"},
+  {"Noah's tutoring games": false, "name": "five nights at freddy's 2", "image": "https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/fnaf2_cover.png", "link": "https://sussygamedeveloper.github.io/FNAF2/"},
+  {"Noah's tutoring games": false, "name": "five nights at freddy's ultimate custom night", "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/871720/header.jpg?t=1568143255", "link": "https://sussygamedeveloper.github.io/UCN-HTML5/"},
+  {"Noah's tutoring games": false, "name": "five nights at freddy's sister location", "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/506610/capsule_616x353.jpg?t=1579635985", "link": "https://catgenix22.github.io/FNAFSLcat.github.io/"},
+  {"Noah's tutoring games": false, "name": "karate bros", "image": "https://lgames.littlegames.io/bgames/game_image/1764960928karate-bros.png", "link": "https://proxysuniversity.github.io/games/karate-bros.html"},
+  {"Noah's tutoring games": false, "name": "stickman hook", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOh630CkB9hcGtvg2UzaoHWwBUnL5GhZ0e9BTuBaP0V8BFOPMVm8wFLKk&s=10", "link": "https://proxysuniversity.github.io/games/stickman-hook.html"},
+  {"Noah's tutoring games": false, "name": "soccer bros", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQu5P_GRj2hHvqfDxBpXbCPganehAGjrn2vtXbDm_iaEA&s", "link": "https://proxysuniversity.github.io/games/soccer-bros.html"},
+  {"Noah's tutoring games": false, "name": "baseball bros", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxoDS7IsOMnhLgmNJtiC5Wx9VjOvz9INT8bTL_ciflKPNQP1TwxXSnGWNo&s=10", "link": "https://proxysuniversity.github.io/games/baseball-bros.html"},
+  {"Noah's tutoring games": false, "name": "wrestle bros", "image": "https://imgs.crazygames.com/wrestle-bros_16x9/20250320082313/wrestle-bros_16x9-cover?metadata=none&quality=60&height=5802", "link": "https://proxysuniversity.github.io/games/wrestle-bros.html"},
+  {"Noah's tutoring games": false, "name": "football bros", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyS5GjO6AtZaveU7JvX0kwkqDdsdJjMfdg1GmaTJzhDPvU6eaSQd3CWXSm&s=10", "link": "https://proxysuniversity.github.io/games/football-bros.html"},
+  {"Noah's tutoring games": false, "name": "ping pong chaos", "image": "https://imgs.crazygames.com/ping-pong-chaos_16x9/20250414075429/ping-pong-chaos_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop", "link": "https://proxysuniversity.github.io/games/ping-pong-chaos.html"},
+  {"Noah's tutoring games": false, "name": "stack", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFGGnjPc2HLdWKnKmPAYUUgeLMeDaWJAk6WjnGWXXAQWNMLB5IyxaUjeU&s=10", "link": "https://proxysuniversity.github.io/games/stack.html"},
+  {"Noah's tutoring games": false, "name": "3d free kick", "image": "https://imgs.crazygames.com/games/free-kick-classic/cover_16x9-1732743773302.png?metadata=none&quality=60&height=5736", "link": "https://proxysuniversity.github.io/games/3d-free-kick.html"},
+  {"Noah's tutoring games": false, "name": "dreadhead parkour", "image": "https://i.ytimg.com/vi/_bxWHYcv4UA/maxresdefault.jpg", "link": "https://proxysuniversity.github.io/games/dreadhead-parkour.htm"},
+  {"Noah's tutoring games": false, "name": "friday night funkin' vs whitty", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRC3zkyAVtD-3qrAmD2bW__77CfJeSLBoIB_7nwEPYB9BzUdpBaSAJt9Nh2&s=10", "link": "https://juicekidd.github.io/funkin/whitty/index.html"},
+  {"Noah's tutoring games": false, "name": "friday night funkin' vs hex", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnyYPCaiv67x37cVPp40JwfjAu5PR458zs1D4lncIdOxEGFCVAXifry4w&s=10", "link": "https://vackyton.github.io/snipersite/hex/index.html"},
+  {"Noah's tutoring games": false, "name": "friday night funkin' vs impostor (version 3)", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoBMov8D1rSgdYvcWL_wEtlPK7RMz1uUJv8fMwMdheFg5kKO-92ccC9fek&s=10", "link": "https://twastinfg.github.io/FNF-Online-23/impostor-v3/"},
+  {"Noah's tutoring games": false, "name": "friday night funkin' (mobile)", "image": "https://external-preview.redd.it/by-the-way-friday-night-funkin-has-a-kickstarter-now-the-v0-RDylzmdyJWz9ylxIBF3VqJQMKTZYklSIiULSntgHyms.png?width=640&crop=smart&auto=webp&s=472ddca27bfd2fd35fe985b93ff6d9082846bb22", "link": "https://luckydog7.github.io/funkinmobile/game/index.html"},
+  {"Noah's tutoring games": false, "name": "minecraft", "image": "https://i.redd.it/cr3lvy59zu3d1.png", "link": "https://proxysuniversity.github.io/games/Eaglercraft_1.5.2_.html"},
+  {"Noah's tutoring games": false, "name": "friday night funkin' vs matt (wii funkin')", "image": "https://i.ytimg.com/vi/-PwWVpfLZ6A/maxresdefault.jpg", "link": "https://xlegends.github.io/moosyu.github.io/fnf/matt/index.html"},
+  {"Noah's tutoring games": true, "name": "backrooms", "image": "https://esyverse.com/wp-content/uploads/2023/03/Backrooms_Banner_Google_Play.png", "link": "https://proxysuniversity.github.io/games/backrooms.html"},
+  {"Noah's tutoring games": true, "name": "rocket goal", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRDgDoW5QX_Q8mU8HuQ7tThOA1j3b5YNns0W2dLWblD_fTnsM8LV_4Hg&s=10", "link": "https://proxysuniversity.github.io/games/rocket_goal_io_clean.html"},
+  {"Noah's tutoring games": false, "name": "friday night funkin' vs sonic.exe", "image": "https://i.ytimg.com/vi/Dh8SWAv2B8U/maxresdefault.jpg", "link": "https://proxysuniversity.github.io/games/fnf_sonic_exe_clean.html"},
+  {"Noah's tutoring games": true, "name": "friday night funkin' indie cross", "image": "https://m.gjcdn.net/game-thumbnail/500/643540-hhy5kikq-v4.webp", "link": "https://proxysuniversity.github.io/games/fnf_indie_cross_clean.html"},
+  {"Noah's tutoring games": true, "name": "friday night funkin' shucks", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbi0gdMV466atXi4LlvTPFL6hBmMsmYXze308QbJoUJw&s=10", "link": "https://proxysuniversity.github.io/games/fnf_vs_shucks_v2_clean.html"},
+  {"Noah's tutoring games": true, "name": "friday night funkin' mario madness", "image": "https://proxysuniversity.github.io/aaron-carters-arcade/MMV2_Thumbnail.png", "link": "https://proxysuniversity.github.io/games/fnf_mario_madness_clean.html"},
+  {"Noah's tutoring games": true, "name": "smash karts", "image": "https://imgs.crazygames.com/smash-karts_16x9/20261106171644/smash-karts_16x9-cover.png?metadata=none&quality=60&height=7672", "link": "https://proxysuniversity.github.io/games/smashy_kart_clean.html"},
+  {"Noah's tutoring games": true, "name": "drift hunters", "image": "https://imgs.crazygames.com/games/drift-hunters/cover-1656950639575.png?metadata=none&quality=100&width=1200&height=630&fit=crop", "link": "https://proxysuniversity.github.io/games/drift_hunters_clean.html"},
+  {"Noah's tutoring games": true, "name": "hill climb racing lite", "image": "https://fingersoft.com/app/uploads/2025/03/hcrlite_1920x1080-1024x576.jpg", "link": "https://proxysuniversity.github.io/games/hill-climb-racing-lite.html"},
+  {"Noah's tutoring games": false, "name": "don't splash", "image": "https://proxysuniversity.github.io/games/Screenshot%202026-11-13%207.10.58%20PM.png", "link": "https://proxysuniversity.github.io/games/don't-splash.html"},
+  {"Noah's tutoring games": true, "name": "friday night funkin' b-sides", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXEseUZTR3z4RxREH3lKFw2yglidTUN-nLVt9guIz6Sg&s=10", "link": "https://proxysuniversity.github.io/games/clean_fnf_b_side.html"},
+  {"Noah's tutoring games": true, "name": "running fred", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWl7sRnstFi10J4FdU9g9jawgUHa0gz7b1Xr5SNB-YMtf4LMvEKloqB9rU&s=10", "link": "https://proxysuniversity.github.io/games/clean_running_fred.html"},
+  {"Noah's tutoring games": true, "name": "beatblock", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzUiFxHR13UTs_-k1dEP5GMYb8GfJDys4RT9iXD7ohTw&s=10", "link": "https://proxysuniversity.github.io/games/beatblock.html"},
+  {"Noah's tutoring games": true, "name": "granny 2", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdJOf7igPbOPQIaF0M3NX2QQgJJNR6BsZAe41cW0XYEw&s=10", "link": "https://proxysuniversity.github.io/games/granny_2.html"},
+  {"Noah's tutoring games": true, "name": "slendytubbies 2", "image": "https://m.media-amazon.com/images/M/MV5BNmQ3YzUxYjYtODcwMS00YzRmLTgyNzItZDFmMWVlNDQxOTk4XkEyXkFqcGc@._V1_.jpg", "link": "https://proxysuniversity.github.io/games/slendytubbies_2.html"},
+  {"Noah's tutoring games": true, "name": "super liquid soccer", "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1705130/capsule_616x353.jpg?t=1671169997", "link": "https://proxysuniversity.github.io/games/super_liquid_soccer.html"},
+  {"Noah's tutoring games": false, "name": "sonic the hedgehog", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCXi0QdteLyi9jEo6REpvMlKGVYWr3pFIB68qH5jsNVUzkD8agzsAla8qp&s=10", "link": "https://vinmannie.github.io/Sonic-1-WASM/"},
+  {"Noah's tutoring games": true, "name": "sonic the hedgehog 2", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8ploC2J8NLGaivXYFocGsXGni2-VtunMa2VoO8ruAfQ&s=10", "link": "https://proxysuniversity.github.io/games/sonic_the_hedgehog_2%20.html"},
+  {"Noah's tutoring games": true, "name": "sonic the hedgehog 3", "image": "https://i.ytimg.com/vi/iPTkYHybRQ8/maxresdefault.jpg", "link": "https://proxysuniversity.github.io/games/sonic_the_hedgehog_3.html"},
+  {"Noah's tutoring games": false, "name": "sonic the hedgehog 4: episode 4", "image": "https://www.segabits.com/wp-content/uploads/2010/10/sonic-4-episode-1-screenshot1.jpg", "link": "https://wamwoowam.co.uk/sonic4/"},
+  {"Noah's tutoring games": false, "name": "sonic robo blast 2 (v2.2.13, with only lan play)", "image": "https://srb2wp-data.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/srb2-title.png", "link": "https://chromaticpipe.github.io/SRB2-WASM/"},
+  {"Noah's tutoring games": true, "name": "cheese rolling", "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3809440/efad0cc7f89c9205e838c1390d3da9193d5c8538/capsule_616x353.jpg?t=1778068202", "link": "https://noraproxy.github.io/rinkadink/cheeseroll_no_watermark.html"},
+  {"Noah's tutoring games": true, "name": "grand theft auto: vice city", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9ccjj2d9nTTq6kRQ1xlskbG01ARE8YkP5mOvwuOHbjhozIYLANj1FLrY&s=10", "link": "https://noraproxy.github.io/rinkadink/grand_thef_auto_vice_city_no_watermark.html"},
+  {"Noah's tutoring games": true, "name": "hobo", "image": "https://picon.ngfiles.com/467000/flash_467050_card.png?f1643384748", "link": "https://noraproxy.github.io/rinkadink/hobo_1_no_watermark.html"},
+  {"Noah's tutoring games": true, "name": "grand theft auto 3", "image": "https://i.ytimg.com/vi/i22CWt-UwP8/maxresdefault.jpg", "link": "https://noraproxy.github.io/rinkadink/nora_grand_theft_auto_3_no_watermark.html"},
+  {"Noah's tutoring games": true, "name": "overburden", "image": "https://img.itch.zone/aW1nLzI2MDEwMDA0LnBuZw==/508x254%23b/YkKiI8.png", "link": "https://noraproxy.github.io/rinkadink/nora_overburden_no_watermark.html"},
+  {"Noah's tutoring games": true, "name": "your only move is hustle", "image": "https://nhsbuffalobuzz.org/wp-content/uploads/2024/01/YOMI-Hustle.jpg", "link": "https://noraproxy.github.io/rinkadink/nora_your_only_move_is_hustle_no_watermark.html"}
 ];
 
 const gamesTab = document.getElementById("gamesTab");
@@ -394,7 +394,7 @@ games.forEach(game => {
   info.append(title);
   card.setAttribute("aria-label", game.name);
   card.append(image, info);
-  card.dataset.noahGame = game["Noah's games"] === true ? "true" : "false";
+  card.dataset.noahGame = game["Noah's tutoring games"] === true ? "true" : "false";
   container.appendChild(card);
 });
 
@@ -410,20 +410,19 @@ function applyFilters() {
 
   cardsForFiltering.forEach(card => {
     const name = card._gameData.name.toLocaleLowerCase();
-    // A search always checks the complete game library, including every category.
     const matchesSearch = !searching || name.includes(query);
-    const matchesCategory = searching || category === "all"
-      ? true
-      : card.dataset.noahGame === "true";
+    // Nora Games contains every game except the ones marked as Noah's tutoring games.
+    const isNoahsGame = card.dataset.noahGame === "true";
+    const matchesCategory = category === "noah" ? isNoahsGame : !isNoahsGame;
     const show = matchesSearch && matchesCategory;
 
     card.hidden = !show;
     if (show) visibleCount++;
   });
 
-  noahsEmpty.style.display = !searching && category === "noah" && visibleCount === 0 ? "block" : "none";
+  noahsEmpty.style.display = category === "noah" && visibleCount === 0 ? "block" : "none";
   gameSearchStatus.textContent = searching
-    ? `${visibleCount} ${visibleCount === 1 ? "game" : "games"} found across all categories`
+    ? `${visibleCount} ${visibleCount === 1 ? "game" : "games"} found in ${category === "noah" ? "Noah’s tutoring games" : "Nora games"}`
     : "";
 }
 
