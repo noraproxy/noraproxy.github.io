@@ -188,6 +188,38 @@ body.native-cursor .custom-cursor,body.native-cursor .cursor-trail{display:none!
 @media(max-width:520px){#noraLogoIntro{padding-top:24px}#noraLogoIntro img{max-width:min(460px,94vw);max-height:68vh}}
 @media(prefers-reduced-motion:reduce){#noraLogoIntro img{animation:none}#noraLogoIntro{transition:none}}
 
+
+/* Avengers: Doomsday watch event — simple, clean menu */
+.movie-tile.doomsday-feature{grid-column:span 2;width:100%;aspect-ratio:16/9;z-index:3;outline:0;box-shadow:none}
+.movie-tile.doomsday-feature .movie-tile-info{opacity:0;transform:translateY(4px);background:linear-gradient(0deg,rgba(0,0,0,.78),transparent 85%);padding:14px}
+.movie-tile.doomsday-feature:hover .movie-tile-info,.movie-tile.doomsday-feature:focus-visible .movie-tile-info{opacity:1;transform:translateY(0)}
+.movie-tile.doomsday-feature .movie-tile-info strong{font-size:clamp(16px,1.7vw,24px)}
+.movie-tile.doomsday-feature .movie-tile-info span{font-size:12px;color:#ddd}
+.doomsday-modal[hidden]{display:none!important}
+.doomsday-modal{position:fixed;inset:0;z-index:2200;background:rgba(0,0,0,.94);display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow:auto}
+.doomsday-panel{width:min(1000px,100%);background:transparent;border:0;border-radius:0;padding:0 0 24px;position:relative;color:#fff}
+.doomsday-header{position:relative;display:flex;align-items:center;min-height:150px;margin:0 0 18px;overflow:hidden;background:#080808}
+.doomsday-header:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.2));pointer-events:none}
+.doomsday-hero{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 35%;opacity:.6;border-radius:0}
+.doomsday-heading{position:relative;z-index:1;padding:24px;max-width:600px}
+.doomsday-heading:before{content:"MARVEL WATCH EVENT";display:block;color:#aaa;font-size:10px;font-weight:700;letter-spacing:.12em;margin-bottom:8px}
+.doomsday-heading h2{margin:0 0 7px;text-transform:uppercase;font-size:clamp(24px,4vw,40px);line-height:1.05;font-weight:800}
+.doomsday-heading p{color:#ddd;font-size:13px;line-height:1.5;margin:0;max-width:440px}
+.doomsday-close{position:absolute;right:12px;top:12px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:23px;z-index:5;cursor:pointer}
+.doomsday-close:hover{background:#333}
+.doomsday-event-note{margin:0 0 22px;padding:10px 0;border-bottom:1px solid #333;color:#ccc;font-size:12px;line-height:1.5}
+.doomsday-list-title{font-size:17px;font-weight:700;margin:0 0 4px}
+.doomsday-list-title:after{content:none}
+.doomsday-list{display:flex;flex-direction:row;gap:12px;overflow-x:auto;overflow-y:hidden;padding:12px 0 10px;scroll-snap-type:x mandatory;align-items:flex-start;scrollbar-color:#555 transparent;scrollbar-width:thin}
+.doomsday-item{display:flex;flex:0 0 150px;flex-direction:column;gap:7px;align-items:stretch;width:150px;padding:0 0 4px;border:0;border-radius:0;background:transparent;color:#fff;text-align:left;scroll-snap-align:start;cursor:pointer;position:relative}
+.doomsday-item:after{content:none}
+.doomsday-item img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:0;background:transparent;transition:opacity .15s}
+.doomsday-item:hover img,.doomsday-item:focus-visible img{opacity:.8}
+.doomsday-item-copy{opacity:0;transform:translateY(3px);transition:opacity .15s ease,transform .15s ease}.doomsday-item:hover .doomsday-item-copy,.doomsday-item:focus-visible .doomsday-item-copy{opacity:1;transform:none}.doomsday-item strong{display:block;font-size:12px;line-height:1.35;margin-bottom:4px}.doomsday-item small{color:#999;font-size:10px;line-height:1.4}
+.doomsday-footnote{font-size:11px;color:#777;margin:12px 0 0;line-height:1.5}
+@media(hover:none){.doomsday-item-copy{opacity:1;transform:none}}
+@media(max-width:600px){.movie-tile.doomsday-feature{grid-column:span 2;width:100%}.doomsday-modal{padding:10px}.doomsday-header{min-height:170px}.doomsday-heading{padding:18px 48px 18px 16px}.doomsday-heading h2{font-size:27px}.doomsday-item{flex-basis:130px;width:130px}.doomsday-close{right:8px;top:8px;width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.doomsday-item img,.doomsday-item-copy{transition:none}}
 </style>
 </head>
 <body>
@@ -331,6 +363,25 @@ body.native-cursor .custom-cursor,body.native-cursor .cursor-trail{display:none!
     <button class="game-close" id="closeGame" type="button" aria-label="close game">×</button>
   </div>
 </div>
+
+<div class="doomsday-modal" id="doomsdayModal" hidden>
+  <section class="doomsday-panel" role="dialog" aria-modal="true" aria-labelledby="doomsdayTitle">
+    <button class="doomsday-close" id="doomsdayClose" type="button" aria-label="close">×</button>
+    <div class="doomsday-header">
+      <img class="doomsday-hero" src="https://cdn.marvel.com/content/1x/countdown_to_doomsday_card.webp" alt="countdown to doomsday thumbnail">
+      <div class="doomsday-heading">
+        <h2 id="doomsdayTitle">countdown to doomsday</h2>
+        <p>get ready for avengers: doomsday with this marvel movie watch list.</p>
+      </div>
+    </div>
+    <p class="doomsday-event-note">Watch Event ending on December 23th, Source: Disney+</p>
+    <h3 class="doomsday-list-title">marvel movies to watch first</h3>
+    <div class="doomsday-list" id="doomsdayMovieList"></div>
+    <p class="doomsday-footnote">select a title to open it in Nora's built-in player. playback availability depends on the selected source.</p>
+  </section>
+</div>
+<audio id="doomsdayMusic" preload="none" loop src="https://noraproxy.github.io/Alan%20Silvestri%20-%20The%20Avengers%20(From%20The%20Avengers%20).mp3"></audio>
+
 <script src="https://unpkg.com/movie-art"></script>
 <script>
 const games = [
@@ -744,6 +795,9 @@ const movies = [
   {title:"black panther",id:284054,type:"movie",collection:"marvel collection",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzM8QcwGnOJ_KCR2PZbWglaiaGf1vZNhv6zSSIcL5Ais-AT5ACNI4Kclk&s=10"},
   {title:"deadpool",id:293668,type:"movie",collection:"superhero collection",image:"https://static1.squarespace.com/static/5a7dcf69d7bdce185884a6b5/5a7de915e22c88b9eb3f9bea/5af5ba0388251bace4ea249d/1560274152740/Deadpool+banner.jpg?format=1500w"},
   {title:"deadpool & wolverine",id:533535,type:"movie",collection:"superhero collection",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMkPgacnumvSez7LU2jeSGQCovK0YsFVFJ360Q3b9SqJZlcutD7Ih4VUVB&s=10"},
+  {title:"captain america: civil war",id:271110,type:"movie",collection:"marvel collection",image:"https://image.tmdb.org/t/p/w1280/rAGiXaUfPzY7CDEyNKUofk3Kw2e.jpg",description:"Captain America and Iron Man clash over the future of the Avengers."},
+  {title:"dune",id:438631,type:"movie",collection:"sci-fi collection",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFygE8a3Vz4uvFpmlLAFR73YHvOzwH3QKimtKjT01oyw&s=10",description:"Paul Atreides travels to the dangerous desert planet Arrakis."},
+  {title:"dune: part two",id:693134,type:"movie",collection:"sci-fi collection",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjMgClBrXx9cV5LkcPIuZZ8xJoVt7X5KUBwVkkgUKXvZr5_tdvGzNEGEI&s=10",description:"Paul unites with the Fremen as the struggle for Arrakis continues."},
   // animation collection
   // action and adventure
   {title:"the minecraft movie",id:950387,type:"movie",collection:"action & adventure",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYrIfANrIQyoCpfGGRTvneop5s3hEKXq0giQvBZHYMLSXWFgESkHNRyz8&s=10"},
@@ -779,6 +833,31 @@ function renderMovies(){
   movieGrid.replaceChildren();
   const visibleMovies = movies.filter(movie => !movie.hide && movie.title && Number.isInteger(movie.id));
   const matching = visibleMovies.filter(movie => `${movie.title} ${movie.type||""} ${movie.description||""}`.toLowerCase().includes(query));
+  const doomsdayMatches = !query || "countdown to doomsday avengers doomsday marvel watch event disney plus".includes(query) || query.split(/\\s+/).every(term => "countdown to doomsday avengers doomsday marvel watch event disney plus".includes(term));
+  if (doomsdayMatches) {
+    const featured = document.createElement("button");
+    featured.type = "button";
+    featured.className = "movie-tile doomsday-feature";
+    featured.id = "doomsdayFeatureTile";
+    featured.setAttribute("aria-label", "open countdown to doomsday watch event");
+    const featuredImage = document.createElement("img");
+    featuredImage.src = "https://cdn.marvel.com/content/1x/countdown_to_doomsday_card.webp";
+    featuredImage.alt = "countdown to doomsday";
+    featuredImage.loading = "eager";
+    featuredImage.onerror = () => { featuredImage.onerror = null; featuredImage.src = "https://placehold.co/640x360/111111/ffffff?text=Countdown+to+Doomsday"; };
+    featured.appendChild(featuredImage);
+    const featuredInfo = document.createElement("div");
+    featuredInfo.className = "movie-tile-info";
+    const featuredTitle = document.createElement("strong");
+    featuredTitle.textContent = "countdown to doomsday";
+    featuredInfo.appendChild(featuredTitle);
+    const featuredSub = document.createElement("span");
+    featuredSub.textContent = "marvel watch event · tap to open the watch list";
+    featuredInfo.appendChild(featuredSub);
+    featured.appendChild(featuredInfo);
+    featured.addEventListener("click", openDoomsdayEvent);
+    movieGrid.appendChild(featured);
+  }
   matching.forEach(movie => {
     const tile = document.createElement("button");
     tile.type = "button";
@@ -818,11 +897,88 @@ function renderMovies(){
     });
     movieGrid.appendChild(tile);
   });
-  movieEmpty.hidden = matching.length > 0;
+  const hasFeatured = !!movieGrid.querySelector(".doomsday-feature");
+  movieEmpty.hidden = matching.length > 0 || hasFeatured;
   movieEmpty.querySelector("strong").textContent = query ? "no titles found" : "library unavailable";
   movieEmpty.querySelector("p").textContent = query ? "try a different title." : "the library could not be displayed.";
-  movieCount.textContent = query ? `${matching.length} ${matching.length===1?"title":"titles"} found` : `${visibleMovies.length} titles and shows`;
+  movieCount.textContent = query ? `${matching.length + (hasFeatured?1:0)} ${(matching.length + (hasFeatured?1:0))===1?"title":"titles"} found` : `${visibleMovies.length + 1} titles and shows`;
 }
+const doomsdayModal = document.getElementById("doomsdayModal");
+const doomsdayMovieList = document.getElementById("doomsdayMovieList");
+const doomsdayMusic = document.getElementById("doomsdayMusic");
+// DOOMSDAY WATCH-LIST THUMBNAILS: edit each image URL here.
+const doomsdayRelatedTitles = [
+  {title:"X-Men",id:36657,type:"movie",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz7Y-qY99vknb1OsoLKjSj3ygWZ66DzrTJ9ORIwJnVDA&s=10"},
+  {title:"X2",id:36658,type:"movie",image:"https://lumiere-a.akamaihd.net/v1/images/image_0f350195.jpeg?region=0,0,1024,441&width=960"},
+  {title:"Captain America: The First Avenger",id:1771,type:"movie",image:"https://image.tmdb.org/t/p/w500/vSNxAJTlD0r02V9sPYpOjqDZXUK.jpg"},
+  {title:"Captain America: Civil War",id:271110,type:"movie",image:"https://image.tmdb.org/t/p/w500/rAGiXaUfPzY7CDEyNKUofk3Kw2e.jpg"},
+  {title:"The Avengers",id:24428,type:"movie",image:"https://image.tmdb.org/t/p/w500/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg"},
+  {title:"Avengers: Infinity War",id:299536,type:"movie",image:"https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg"},
+  {title:"Avengers: Endgame",id:299534,type:"movie",image:"https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg"},
+  {title:"Loki",id:84958,type:"tv",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQ0sjI1xbD0eGTt4MYk9ng2-ExVtfCeOFVcB2o7duhhA&s=10"},
+  {title:"shang-chi and the legend of the ten rings",id:566525,type:"movie",image:"https://tribaltribune.org/wp-content/uploads/2021/10/shang-chi-poster.jpg"},
+  {title:"Spider-Man: No Way Home",id:634649,type:"movie",image:"https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg"},
+  {title:"Black Panther: Wakanda Forever",id:505642,type:"movie",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-0ZqX8sA7K8rgA397I55dlfwMVfLTOIPqC1J5N07YWw&s=10"},
+  {title:"Captain America: Brave New World",id:822119,type:"movie",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3qZBpy07RK4QIDNiaEsCVauxPL0-RtOo5Q-5qjLRAnvzDZS68uEqYPzg&s=10"},
+  {title:"Deadpool & Wolverine",id:533535,type:"movie",image:"https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg"},
+  {title:"Doctor Strange in the Multiverse of Madness",id:453395,type:"movie",image:"https://m.media-amazon.com/images/S/pv-target-images/a75ce14beee6899bab1f465bbb75a22796b911741166a91107f0a13cf464ca06._UR1920,1080_.jpg"},
+  {title:"Thunderbolts",id:986056,type:"movie",image:"https://bleedingcool.com/wp-content/uploads/2025/04/Thunderbolts_IMAX_SpecialScreening_Digital_KA_v2_Lg-2000x1125.jpg"},
+  {title:"The Fantastic Four: First Steps",id:617126,type:"movie",image:"https://www.superherohype.com/wp-content/uploads/sites/4/2025/07/Fantastic-Four-First-Steps-Teaser-Poster.jpg?w=1024"}
+];
+function openDoomsdayEvent(){
+  doomsdayModal.hidden = false;
+  document.body.classList.add("game-is-open");
+  doomsdayMusic.currentTime = 0;
+  const musicPromise = doomsdayMusic.play();
+  if (musicPromise && typeof musicPromise.catch === "function") musicPromise.catch(()=>{});
+  doomsdayMovieList.replaceChildren();
+  doomsdayRelatedTitles.forEach(entry => {
+    const movie = movies.find(item => item.id === entry.id && item.type === entry.type) || {
+      title: entry.title.toLowerCase(), id: entry.id, type: entry.type,
+      image: entry.image || "", description: "part of the Marvel watch event list."
+    };
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "doomsday-item";
+    item.setAttribute("aria-label", `open ${entry.title}`);
+    const img = document.createElement("img");
+    img.src = movie.image || entry.image || `https://placehold.co/640x360/111111/ffffff?text=${encodeURIComponent(entry.title)}`;
+    img.alt = entry.title;
+    img.loading = "lazy";
+    img.onerror = () => {
+      if (entry.image && img.src !== entry.image) { img.src = entry.image; return; }
+      img.onerror = null;
+      img.src = `https://placehold.co/640x360/111111/ffffff?text=${encodeURIComponent(entry.title)}`;
+    };
+    const copy = document.createElement("div");
+    copy.className = "doomsday-item-copy";
+    const title = document.createElement("strong");
+    title.textContent = entry.title;
+    const desc = document.createElement("small");
+    desc.textContent = movie.description || "part of the Marvel watch event list.";
+    copy.append(title, desc);
+    item.append(img, copy);
+    item.addEventListener("click", () => {
+      closeDoomsdayEvent();
+      if (entry.type === "tv") {
+        openTVPicker(movie, movieGrid.querySelector(".movie-tile") || null);
+        return;
+      }
+      const tile = [...movieGrid.querySelectorAll(".movie-tile")].find(node => Number(node.dataset.tmdbId) === entry.id);
+      const playbackUrl = `${BINGE_MOVIE_BASE}${entry.id}${BINGE_SOURCE}`;
+      openMovie({...movie, title: entry.title.toLowerCase(), link: playbackUrl}, tile || null);
+    });
+    doomsdayMovieList.appendChild(item);
+  });
+}
+function closeDoomsdayEvent(){
+  doomsdayModal.hidden = true;
+  document.body.classList.remove("game-is-open");
+  doomsdayMusic.pause();
+  doomsdayMusic.currentTime = 0;
+}
+document.getElementById("doomsdayClose").addEventListener("click", closeDoomsdayEvent);
+doomsdayModal.addEventListener("click", event => { if (event.target === doomsdayModal) closeDoomsdayEvent(); });
 const tvPicker = document.getElementById("tvPicker");
 const tvSeasonSelect = document.getElementById("tvSeasonSelect");
 const tvEpisodeSelect = document.getElementById("tvEpisodeSelect");
@@ -1048,6 +1204,7 @@ function openMovie(movie, tile) {
 }
 
 function closeGame() {
+  if (doomsdayMusic) { doomsdayMusic.pause(); doomsdayMusic.currentTime = 0; }
   launcher.classList.remove("open");
   launcher.setAttribute("aria-hidden", "true");
   document.body.classList.remove("game-is-open");
@@ -1074,7 +1231,7 @@ cards.forEach(card => {
 });
 
 closeGameButton.addEventListener("click", closeGame);
-document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!tvPicker.hidden){tvPicker.hidden=true;document.body.classList.remove("game-is-open");}});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!doomsdayModal.hidden){closeDoomsdayEvent();return;}if(event.key==="Escape"&&!tvPicker.hidden){tvPicker.hidden=true;document.body.classList.remove("game-is-open");}});
 
 // Voice control: only execute commands after the wake phrase “Hey, Nora”.
 const speechToggle = document.getElementById("speechToggle");
