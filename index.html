@@ -13,8 +13,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-original.png">
-<link rel="shortcut icon" type="image/png" href="./icon-original.png">
+<link rel="icon" type="image/png" href="https://noraproxy.github.io/falvicon.png">
+<link rel="shortcut icon" type="image/png" href="https://noraproxy.github.io/falvicon.png">
 <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
 <meta name="application-name" content="Nora">
 <meta name="msapplication-TileColor" content="#000000">
@@ -27,10 +27,10 @@
 body{ text-transform: lowercase; }
 input,textarea,select,button{ text-transform: lowercase; }
 *{box-sizing:border-box}
-body{margin:0;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif;cursor:none} body *{cursor:none!important}
+body{margin:0;background:var(--site-background,#000);color:#fff;font-family:var(--site-font,Arial),Helvetica,sans-serif;cursor:none} body *{cursor:none!important}
 /* Custom monochrome cursor and fading trail */
 .custom-cursor{position:fixed;left:0;top:0;width:22px;height:22px;border:2px solid #fff;border-radius:50%;background:#050505;box-shadow:0 0 0 2px #000,0 0 12px rgba(255,255,255,.28);pointer-events:none;z-index:3000;transform:translate(-50%,-50%);will-change:transform;transition:width .12s,height .12s,background .12s}
-.custom-cursor:after{content:"";position:absolute;width:6px;height:6px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#fff}
+.custom-cursor:after{content:"";position:absolute;width:6px;height:6px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:var(--cursor-color,#fff)}
 .custom-cursor.down{width:17px;height:17px;background:#fff}.custom-cursor.down:after{background:#000}
 .cursor-trail{position:fixed;left:0;top:0;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:2999;transform:translate(-50%,-50%);animation:trailFade .48s ease-out forwards}
 .cursor-trail.white{background:#fff;border:1px solid #000;box-shadow:0 0 0 1px #fff}.cursor-trail.black{background:#050505;border:1px solid #fff;box-shadow:0 0 0 1px #000}
@@ -79,6 +79,9 @@ body.game-is-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.game-screen,.game-launcher{transition:none}}
 
 
+/* Compact TV season / episode picker */
+.tv-picker[hidden]{display:none!important}.tv-picker{position:fixed;inset:0;z-index:1500;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.78);backdrop-filter:blur(10px)}.tv-picker-card{width:min(570px,100%);max-height:min(84vh,760px);overflow:auto;background:#090909;border:1px solid #333;border-radius:12px;box-shadow:0 20px 70px #000;padding:16px}.tv-picker-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.tv-picker-poster{width:76px;height:108px;object-fit:cover;border-radius:6px;background:#171717}.tv-picker-heading{min-width:0;flex:1}.tv-picker-heading h2{font-size:18px;margin:0 0 6px}.tv-picker-heading p{font-size:12px;color:#999;margin:0;line-height:1.4}.tv-picker-close{border:1px solid #444;background:#151515;color:#fff;border-radius:7px;padding:7px 10px;font-size:18px}.tv-picker-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tv-picker-controls label{display:grid;gap:6px;color:#aaa;font-size:11px}.tv-picker-controls select{width:100%;min-width:0;background:#111;color:#fff;border:1px solid #393939;border-radius:6px;padding:10px;font:inherit;font-size:13px}.tv-episode-list{display:grid;gap:8px;max-height:36vh;overflow:auto;margin-top:12px}.tv-episode-option{display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:center;text-align:left;width:100%;padding:7px;border:1px solid #282828;border-radius:8px;background:#101010;color:#fff}.tv-episode-option.active{border-color:#fff;background:#1a1a1a}.tv-episode-option img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:5px;background:#222}.tv-episode-option strong{display:block;font-size:12px;margin-bottom:5px}.tv-episode-option small{display:block;color:#999;font-size:11px;line-height:1.4}.tv-picker-play{width:100%;margin-top:12px;padding:12px;border:0;border-radius:7px;background:#fff;color:#000;font-weight:800}.tv-picker-status{color:#999;font-size:11px;line-height:1.5;margin:10px 0 0}.tv-picker-card button,.tv-picker-card select{cursor:pointer!important}@media(max-width:420px){.tv-picker-controls{grid-template-columns:1fr}.tv-episode-option{grid-template-columns:92px 1fr}.tv-episode-option img{width:92px}}
+
 /* Local Nora account gate for chat and songs */
 .account-status{margin-left:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#aaa;font-size:12px;min-width:0}.account-status[hidden]{display:none!important}.account-status-info{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
 .account-status button{border:1px solid #444;border-radius:6px;background:#111;color:#fff;padding:7px 10px;font:inherit;cursor:pointer}.account-status button[hidden]{display:none!important}.account-status #viewWebsiteIP{font-size:11px;padding:6px 9px;color:#ddd}
@@ -125,7 +128,66 @@ body{ text-transform:lowercase; }
 @keyframes speechRainbowBorder{0%{background-position:0 0,0% 50%;filter:hue-rotate(0deg)}50%{background-position:0 0,100% 50%;filter:hue-rotate(180deg)}100%{background-position:0 0,0% 50%;filter:hue-rotate(360deg)}}
 /* Keep all displayed website text lowercase, including dynamically updated labels. */
 body,body button,body input,body select,body textarea{ text-transform:lowercase; }
+:root{--site-background:#000;--site-accent:#fff;--site-font:Arial}
+body .section-tab.active,body .speech-button.primary{border-color:var(--site-accent)!important}
+body .section-tab.active{background:var(--site-accent)!important;color:var(--site-background)!important}
+body button:focus-visible,body input:focus-visible,body select:focus-visible,body textarea:focus-visible{outline-color:var(--site-accent)}
+body .game-search:focus{border-color:var(--site-accent)}
 @media(max-width:520px){.speech-section{padding:12px}.speech-panel{padding:17px}}
+/* movies section */
+.movie-section{padding:18px 22px 32px;min-height:calc(100vh - 90px);background-color:#000;background-image:url("https://happyvideo.co.uk/wp-content/uploads/2021/06/Animated-GIF-downsized_large.gif");background-position:center center;background-repeat:no-repeat;background-size:cover;background-attachment:fixed;}
+.movie-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 18px}
+.movie-search{width:min(520px,100%);height:42px;padding:0 14px;border:1px solid #444;border-radius:7px;outline:none;background:#090909;color:#fff;font:14px Arial,Helvetica,sans-serif}
+.movie-search:focus{border-color:var(--site-accent,#fff)}
+.movie-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;align-items:start;width:100%}
+.movie-tile{position:relative;display:block;overflow:hidden;aspect-ratio:16 / 9;width:100%;border:0;border-radius:9px;background:#101010;color:#fff;text-align:left;padding:0;cursor:pointer;min-width:0;transform:perspective(850px) translate3d(var(--cursor-x,0px),var(--cursor-y,0px),0) rotateX(var(--cursor-rotate-x,0deg)) rotateY(var(--cursor-rotate-y,0deg));transform-style:preserve-3d;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,filter .22s ease}
+.movie-tile:hover,.movie-tile:focus-visible{transform:perspective(850px) translate3d(var(--cursor-x,0px),calc(var(--cursor-y,0px) - 6px),0) rotateX(var(--cursor-rotate-x,0deg)) rotateY(var(--cursor-rotate-y,0deg)) scale(1.025);box-shadow:0 12px 28px rgba(255,255,255,.13);filter:brightness(1.12)}
+.movie-tile img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;aspect-ratio:16 / 9;object-fit:cover;object-position:center;background:#090909;transition:transform .35s ease,filter .22s ease}
+.movie-tile:hover img,.movie-tile:focus-visible img{transform:scale(1.06);filter:brightness(.48)}
+ .movie-tile-info{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;padding:16px;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,0) 68%);color:#fff;opacity:0;transform:translateY(5px);transition:opacity .2s ease,transform .2s ease;pointer-events:none}.movie-tile-info strong{max-width:94%;font-size:clamp(13px,1.15vw,18px);font-weight:700;line-height:1.15;letter-spacing:0;text-transform:none;text-shadow:0 1px 3px #000}.movie-tile-info span{opacity:1;transition:opacity .2s ease}.movie-tile:hover .movie-tile-info,.movie-tile:focus-visible .movie-tile-info{opacity:1;transform:translateY(0)}.movie-tile:hover .movie-tile-info span,.movie-tile:focus-visible .movie-tile-info span{opacity:1}
+@media(hover:none){.movie-tile-info{opacity:0;transform:translateY(5px);padding:10px}.movie-tile-info strong{font-size:13px}.movie-tile:active .movie-tile-info,.movie-tile:focus-visible .movie-tile-info{opacity:1;transform:none}.movie-tile img{filter:none}}
+.movie-empty{border:1px dashed rgba(255,255,255,.25);border-radius:10px;padding:32px 18px;text-align:center;color:#bbb;max-width:760px;background:rgba(0,0,0,.78);backdrop-filter:blur(6px)}.movie-empty strong{display:block;color:#eee;font-size:17px;margin-bottom:8px}.movie-empty p{font-size:13px;line-height:1.6;margin:0}
+.movie-count{color:#888;font-size:12px;min-height:16px;margin:0 0 12px}
+@media(max-width:700px){.movie-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:420px){.movie-section{padding:14px 12px 24px;background-attachment:fixed}.movie-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+
+/* settings icon and preferences panel */
+#settingsButton{position:relative;flex:0 0 36px;width:36px;height:36px;padding:0;border:0;background:transparent;display:grid;place-items:center;cursor:pointer!important;align-self:center;margin-left:auto;margin-right:0}
+#settingsButton img{width:100%;height:100%;object-fit:contain;transform:rotate(0deg)}
+@keyframes settingsIconSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+#settingsButton:hover img{animation:settingsIconSpin .55s ease-in-out 1}
+#settingsButton:focus-visible img{animation:settingsIconSpin .55s ease-in-out 1}
+#settingsButton:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:5px}
+#settingsModal[hidden]{display:none!important}
+#settingsModal{position:fixed;inset:0;z-index:2700;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.78);backdrop-filter:blur(12px)}
+.settings-card{width:min(620px,100%);max-height:88vh;overflow:auto;background:#080808;border:1px solid #383838;border-radius:14px;padding:22px;box-shadow:0 20px 80px #000}
+.settings-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.settings-head h2{margin:0;font-size:23px}
+.settings-close,.settings-action{background:#151515;color:#fff;border:1px solid #444;border-radius:7px;padding:9px 12px;font:inherit}
+.settings-variant-button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left}.settings-variant-button small{display:block;color:#999;font-size:11px;font-weight:400;line-height:1.25;text-transform:none}
+.settings-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #242424}
+.settings-row>div{flex:1;min-width:0}.settings-row strong{display:block;font-size:14px;margin-bottom:5px}.settings-row p{margin:0;color:#999;font-size:12px;line-height:1.5}
+.settings-row input[type=checkbox]{width:18px;height:18px;accent-color:#fff;flex:0 0 auto}
+.settings-row input[type=text],.settings-row input[type=url],.settings-row input[type=color],.settings-row select{max-width:100%;background:#111;color:#fff;border:1px solid #444;border-radius:6px;padding:9px;font:inherit}
+.settings-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.settings-tools input[type=url]{flex:1;min-width:180px}
+.settings-status{color:#aaa;font-size:12px;min-height:16px;margin:12px 0 0}
+body.native-cursor,body.native-cursor *{cursor:auto!important}
+body.native-cursor .custom-cursor,body.native-cursor .cursor-trail{display:none!important}
+.custom-cursor.image-cursor{border:0!important;background-color:transparent!important;box-shadow:none!important;border-radius:0!important;object-fit:contain;width:32px;height:32px}
+.custom-cursor.image-cursor:after{display:none}
+@media(max-width:520px){#settingsButton{width:32px;height:32px;flex-basis:32px;margin-left:auto;margin-right:0}.settings-card{padding:16px}.settings-row{gap:10px}}
+
+
+/* Full-section black intro: hides the entire Watch section content while the larger logo appears. */
+.movie-section{position:relative;isolation:isolate}
+#noraLogoIntro{position:absolute;inset:0;z-index:100;display:flex;align-items:flex-start;justify-content:center;box-sizing:border-box;padding:clamp(24px,5vh,52px) 16px 20px;width:100%;min-height:100%;height:100%;background:#000;opacity:0;visibility:hidden;pointer-events:none;overflow:hidden;transition:opacity .45s ease,visibility .45s ease}
+#noraLogoIntro img{display:block;width:auto;height:auto;max-width:min(620px,92vw);max-height:76vh;object-fit:contain;animation:noraIntroZoom 1.2s cubic-bezier(.2,.75,.25,1) both}
+#noraLogoIntro.is-showing{opacity:1;visibility:visible;pointer-events:none}
+#noraLogoIntro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes noraIntroZoom{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+@media(max-width:520px){#noraLogoIntro{padding-top:24px}#noraLogoIntro img{max-width:min(460px,94vw);max-height:68vh}}
+@media(prefers-reduced-motion:reduce){#noraLogoIntro img{animation:none}#noraLogoIntro{transition:none}}
+
 </style>
 </head>
 <body>
@@ -138,8 +200,10 @@ body,body button,body input,body select,body textarea{ text-transform:lowercase;
     <button class="section-tab active" id="gamesTab" type="button" aria-selected="true">games</button>
     <button class="section-tab chat-tab" id="chatTab" type="button" aria-selected="false"><span>chat</span><small>with chatrooms, voice and video chat btw</small></button>
     <button class="section-tab" id="songsTab" type="button" aria-selected="false">songs</button>
+    <button class="section-tab" id="moviesTab" type="button" aria-selected="false">watch</button>
     <button class="section-tab" id="speechTab" type="button" aria-selected="false">Nora Speech Recgonition</button>
     <div class="account-status" id="accountStatus" hidden><div class="account-status-info"><span id="accountStatusText"></span><button id="viewWebsiteIP" type="button" hidden>website info & changes</button></div><button id="signOutButton" type="button">lock</button></div>
+    <button id="settingsButton" type="button" aria-label="settings" title="settings"><img src="https://noraproxy.github.io/settingsicon.png" alt=""></button>
   </nav>
   <section class="page-section game-category" id="gamesSection" aria-label="games">
     <div class="category-bar-wrap">
@@ -163,6 +227,13 @@ body,body button,body input,body select,body textarea{ text-transform:lowercase;
   <section class="page-section embed-section" id="songsSection" aria-label="songs" hidden>
     <iframe class="embed-frame" src="https://noraproxy.github.io/songs.html" title="songs" loading="lazy" allow="autoplay; fullscreen"></iframe>
   </section>
+  <section class="page-section movie-section" id="moviesSection" aria-label="watch" hidden>
+    <div id="noraLogoIntro" aria-hidden="true"><img src="https://noraproxy.github.io/Screenshot%202026-12-12%205.31.07%20PM.png" alt=""></div>
+    <div class="movie-toolbar"><input class="movie-search" id="movieSearch" type="search" placeholder="search watch..." aria-label="search watch... (works better with nora's speech recognition)" autocomplete="off"></div>
+    <p class="movie-count" id="movieCount" aria-live="polite"></p>
+    <div class="movie-grid" id="movieGrid"></div>
+    <div class="movie-empty" id="movieEmpty"><strong>loading your movie library</strong><p>movies will appear here.</p></div>
+  </section>
   <section class="page-section speech-section" id="speechSection" aria-label="Nora Speech Recgonition" hidden>
     <div class="speech-panel">
       <h2>Nora Speech Recgonition</h2>
@@ -180,6 +251,8 @@ body,body button,body input,body select,body textarea{ text-transform:lowercase;
         <li>“Hey, Nora, go to chat”</li>
         <li>“Hey, Nora, open game Basket Random” (say any listed game name)</li>
         <li>“Hey, Nora, search for Sonic”</li>
+        <li>“Hey, Nora, play Super Mario Bros. Movie”</li>
+        <li>“Hey, Nora, play The Mentalist episode 4 season 7”</li>
         <li>“Hey, Nora, close this game”</li>
         <li>“Hey, Nora, stop listening”</li>
       </ul>
@@ -187,6 +260,29 @@ body,body button,body input,body select,body textarea{ text-transform:lowercase;
     </div>
   </section>
 </main>
+
+
+<div id="settingsModal" hidden>
+  <section class="settings-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="settings-head"><h2 id="settingsTitle">settings</h2><button class="settings-close" id="settingsClose" type="button">close ×</button></div>
+    <div class="settings-row"><div><strong>enable website's cursor</strong><p>turn this off to use your normal system cursor.</p></div><input id="settingCursorEnabled" type="checkbox" checked aria-label="enable website cursor"></div>
+    <div class="settings-row"><div><strong>cursor image url or upload</strong><p>use an image instead of the circle cursor. leave blank to use the default website cursor.</p><div class="settings-tools"><input id="settingCursorUrl" type="url" placeholder="https://example.com/cursor.png"><button class="settings-action" id="settingCursorUploadButton" type="button">upload image</button><input id="settingCursorUpload" type="file" accept="image/*" hidden></div></div></div>
+    <div class="settings-row"><div><strong>use custom image cursor</strong><p>turn this off to use the built-in circle cursor, without removing your saved image.</p></div><input id="settingCustomCursorEnabled" type="checkbox" checked aria-label="use custom image cursor"></div>
+    <div class="settings-row"><div><strong>website title</strong><p>change the name shown in the browser tab.</p></div><input id="settingPageTitle" type="text" placeholder="Nora" aria-label="website title"></div>
+    <div class="settings-row"><div><strong>website favicon url or upload</strong><p>use an image as the browser tab icon.</p><div class="settings-tools"><input id="settingFaviconUrl" type="url" placeholder="https://example.com/icon.png"><button class="settings-action" id="settingFaviconUploadButton" type="button">upload favicon</button><input id="settingFaviconUpload" type="file" accept="image/*" hidden></div></div></div>
+    <div class="settings-row"><div><strong>custom website font</strong><p>upload a .woff, .woff2, .ttf, or .otf font file.</p><div class="settings-tools"><button class="settings-action" id="settingFontUploadButton" type="button">upload font</button><button class="settings-action" id="settingFontClearButton" type="button">clear font</button><input id="settingFontUpload" type="file" accept=".woff,.woff2,.ttf,.otf,font/woff,font/woff2,font/ttf,font/otf" hidden></div></div></div>
+    <div class="settings-row"><div><strong>website background color</strong><p>change the main page background.</p></div><input id="settingBackgroundColor" type="color" value="#000000" aria-label="website background color"></div>
+    <div class="settings-row"><div><strong>accent color</strong><p>customize accent text, borders, and selected controls.</p></div><input id="settingAccentColor" type="color" value="#ffffff" aria-label="accent color"></div>
+    <div class="settings-row"><div><strong>cursor color</strong><p>changes the website cursor when using its built-in cursor.</p></div><input id="settingCursorColor" type="color" value="#ffffff" aria-label="cursor color"></div>
+    <div class="settings-row"><div><strong>cursor image size</strong><p>adjust the custom image cursor size.</p></div><input id="settingCursorSize" type="range" min="16" max="96" step="4" value="32" aria-label="cursor image size"></div>
+    <div class="settings-row"><div><strong>cursor trail</strong><p>show or hide the fading trail behind the cursor.</p></div><input id="settingCursorTrail" type="checkbox" checked aria-label="cursor trail"></div>
+    <div class="settings-row"><div><strong>enable nora speech recognition</strong><p>allow voice commands such as “hey nora, open games” or “go to songs”. microphone permission may be required.</p></div><input id="settingSpeechEnabled" type="checkbox" aria-label="enable nora speech recognition"></div>
+    <div class="settings-row"><div><strong>enable nora narrator</strong><p>read game names and button labels aloud when you hover over them.</p></div><input id="settingNarratorEnabled" type="checkbox" aria-label="enable nora narrator"></div>
+    <div class="settings-row"><div><strong>open the website in different variants</strong><p>open Nora in a blob tab, a plain about:blank tab, or an about:blank tab with the campus-student image disguise. the disguise activates only in its own tab when you press space.</p><div class="settings-tools"><button class="settings-action" id="openBlobVariant" type="button">open blob tab</button><button class="settings-action" id="openBlankVariant" type="button">open about:blank</button><button class="settings-action settings-variant-button" id="openDisguiseVariant" type="button"><span>about:Blank disguise</span><small>press space to activate the disguise</small></button><button class="settings-action settings-variant-button" id="openQuotedBlankVariant" type="button"><span>about:"BLANK"</span><small>(there's no falvicon or a title so volia)</small></button></div></div></div>
+    <div class="settings-row"><div><strong>restore to default</strong><p>reset every setting to the original Nora defaults, including uploaded cursor images, favicon, and font.</p></div><button class="settings-action" id="restoreDefaultSettings" type="button">restore to default</button></div>
+    <p class="settings-status" id="settingsStatus" role="status"></p>
+  </section>
+</div>
 
 <div class="account-modal" id="accountModal" hidden>
   <section class="account-card" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
@@ -210,7 +306,7 @@ body,body button,body input,body select,body textarea{ text-transform:lowercase;
     <div class="website-info-grid">
       <section class="website-info-block"><h3>Website details</h3><p>Title: <span class="website-info-value" id="infoTitle">Nora</span></p><p>Current URL: <span class="website-info-value" id="infoUrl">Loading…</span></p><p>Hostname: <span class="website-info-value" id="infoHost">Loading…</span></p><p>Protocol: <span class="website-info-value" id="infoProtocol">Loading…</span></p><p>Page language: <span class="website-info-value" id="infoLanguage">Loading…</span></p><p>Connection: <span class="website-info-value" id="infoConnection">Checking…</span></p></section>
       <section class="website-info-block"><h3>IP address / hosting</h3><p>IPv4: <span class="website-info-value" id="infoIPv4">Looking up…</span></p><p>IPv6: <span class="website-info-value" id="infoIPv6">Looking up…</span></p><p>Hosting: <span class="website-info-value">GitHub Pages (based on the Nora hostname)</span></p><p>Note: IP addresses can change or be shared by multiple hosted sites.</p><button class="website-info-actions" id="refreshWebsiteInfo" type="button">refresh IP lookup</button></section>
-      <section class="website-info-block"><h3>Features in this version</h3><ul><li>Games browser with search and category filtering.</li><li>“nora games” excludes games marked for Noah's tutoring.</li><li>“noah's tutoring games” shows that category.</li><li>Chat and songs open in embedded pages.</li><li>Press D to unlock chat and songs without signing in.</li><li>Website IP and technical details are available from this panel.</li><li>Dark interface with custom cursor effects and game-launch overlay.</li><li>Nora Speech Recgonition with a wake phrase and voice commands for navigation, game launching, searching, and stopping listening.</li></ul></section>
+      <section class="website-info-block"><h3>Features in this version</h3><ul><li>Games browser with search and category filtering.</li><li>“nora games” excludes games marked for Noah's tutoring.</li><li>“noah's tutoring games” shows that category.</li><li>Chat and songs open in embedded pages.</li><li>Watch section with searchable movies and TV shows.</li><li>Press D to unlock chat and songs without signing in.</li><li>Website IP and technical details are available from this panel.</li><li>Dark interface with custom cursor effects and game-launch overlay.</li><li>Nora Speech Recgonition with a wake phrase and voice commands for navigation, game launching, searching, and stopping listening.</li></ul></section>
       <section class="website-info-block"><h3>Browser / display details</h3><p>Browser user agent: <span class="website-info-value" id="infoBrowser">Loading…</span></p><p>Screen size: <span class="website-info-value" id="infoScreen">Loading…</span></p><p>Viewport size: <span class="website-info-value" id="infoViewport">Loading…</span></p><p>Timezone: <span class="website-info-value" id="infoTimezone">Loading…</span></p><p>Games listed: <span class="website-info-value" id="infoGameCount">Loading…</span></p></section>
       <section class="website-info-block website-info-wide"><h3>Changes recorded</h3><ul><li>Added keyboard shortcut D to unlock the website without requiring account login.</li><li>Added an unlocked-status area with an information button beneath the “website unlocked” text.</li><li>Expanded the button from an IP-only alert into this full website-information panel.</li><li>Added live DNS lookup for the site's current hostname instead of hardcoding a single IP address.</li><li>Kept the game categories named “nora games” and “noah's tutoring games.”</li><li>Kept searching limited to the selected category.</li><li>Added a Nora Speech Recgonition section with an on/off toggle, microphone support check, “Hey, Nora” wake phrase, navigation commands, game launching, game search, and stop-listening command.</li><li>Added animated rainbow screen edges that appear while Nora Speech Recgonition is actively listening and disappear when listening is turned off.</li></ul><p>These are the changes known from this editing session; this page does not automatically contain a full Git/GitHub commit history.</p></section>
       <section class="website-info-block website-info-wide"><h3>What this page cannot reveal</h3><p>It cannot expose private server files, private account data, the physical location of a server, or a complete edit history unless that information is published or provided by the hosting service. The browser can show public page details and DNS results only.</p></section>
@@ -218,12 +314,24 @@ body,body button,body input,body select,body textarea{ text-transform:lowercase;
   </section>
 </div>
 
+<div class="tv-picker" id="tvPicker" hidden>
+  <section class="tv-picker-card" role="dialog" aria-modal="true" aria-label="choose a TV episode">
+    <div class="tv-picker-head"><img class="tv-picker-poster" id="tvPickerPoster" src="" alt=""><div class="tv-picker-heading"><h2 id="tvPickerTitle">choose an episode</h2><p id="tvPickerDescription">select a season, then choose an episode to watch.</p></div><button class="tv-picker-close" id="tvPickerClose" type="button" aria-label="close">×</button></div>
+    <div class="tv-picker-controls"><label>season<select id="tvSeasonSelect"></select></label><label>episode<select id="tvEpisodeSelect"></select></label></div>
+    <div class="tv-episode-list" id="tvEpisodeList"></div>
+    <button class="tv-picker-play" id="tvPickerPlay" type="button">play episode</button>
+    <p class="tv-picker-status" id="tvPickerStatus" role="status">episode titles, descriptions, and thumbnails load from TVmaze or TMDB.</p>
+    <p class="tv-picker-status">episode metadata credited to <a href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer" style="color:#ddd;text-decoration:underline">TVmaze</a>.</p>
+  </section>
+</div>
+
 <div class="game-launcher" id="gameLauncher" aria-hidden="true">
   <div class="game-screen">
-    <iframe id="gameFrame" title="game" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write" allowfullscreen></iframe>
+    <iframe id="gameFrame" title="game or movie player" allow="autoplay; fullscreen; gamepad; encrypted-media; picture-in-picture; clipboard-read; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
     <button class="game-close" id="closeGame" type="button" aria-label="close game">×</button>
   </div>
 </div>
+<script src="https://unpkg.com/movie-art"></script>
 <script>
 const games = [
   {"Noah's tutoring games": false, "name": "basket random", "image": "https://imgs.crazygames.com/basket-random_16x9/20240617090207/basket-random_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop", "link": "https://proxysuniversity.github.io/games/basket-random.html"},
@@ -317,19 +425,46 @@ const games = [
 const gamesTab = document.getElementById("gamesTab");
 const chatTab = document.getElementById("chatTab");
 const songsTab = document.getElementById("songsTab");
+const moviesTab = document.getElementById("moviesTab");
 const speechTab = document.getElementById("speechTab");
 const speechSection = document.getElementById("speechSection");
 const gamesSection = document.getElementById("gamesSection");
 const chatSection = document.getElementById("chatSection");
 const songsSection = document.getElementById("songsSection");
+const moviesSection = document.getElementById("moviesSection");
+
+let moviesSectionWasVisible = false;
+const noraLogoIntro = document.getElementById("noraLogoIntro");
+let noraIntroTimer = 0;
+function playMoviesIntro() {
+  if (!noraLogoIntro) return;
+  window.clearTimeout(noraIntroTimer);
+  noraLogoIntro.classList.remove("is-leaving", "is-showing");
+  // Restart the zoom animation whenever the Watch section is opened.
+  const logo = noraLogoIntro.querySelector("img");
+  if (logo) { logo.style.animation = "none"; void logo.offsetWidth; logo.style.animation = ""; }
+  noraLogoIntro.setAttribute("aria-hidden", "false");
+  noraLogoIntro.classList.add("is-showing");
+  noraIntroTimer = window.setTimeout(() => {
+    noraLogoIntro.classList.add("is-leaving");
+    noraIntroTimer = window.setTimeout(() => {
+      noraLogoIntro.classList.remove("is-showing", "is-leaving");
+      noraLogoIntro.setAttribute("aria-hidden", "true");
+    }, 700);
+  }, 2100);
+}
 
 function showSection(section) {
   const visible = new Set(Array.isArray(section) ? section : [section]);
+  const moviesNowVisible = visible.has("movies");
+  if (moviesNowVisible && !moviesSectionWasVisible) playMoviesIntro();
+  moviesSectionWasVisible = moviesNowVisible;
   gamesSection.hidden = !visible.has("games");
   chatSection.hidden = !visible.has("chat");
   songsSection.hidden = !visible.has("songs");
+  moviesSection.hidden = !visible.has("movies");
   speechSection.hidden = !visible.has("speech");
-  [[gamesTab,"games"],[chatTab,"chat"],[songsTab,"songs"],[speechTab,"speech"]].forEach(([tab,name]) => {
+  [[gamesTab,"games"],[chatTab,"chat"],[songsTab,"songs"],[moviesTab,"movies"],[speechTab,"speech"]].forEach(([tab,name]) => {
     const active = visible.has(name);
     tab.classList.toggle("active", active);
     tab.setAttribute("aria-selected", String(active));
@@ -508,6 +643,7 @@ document.addEventListener("keydown", event => {
 gamesTab.addEventListener("click", () => showSection("games"));
 chatTab.addEventListener("click", () => hasAccess() ? showSection("chat") : openAccountGate("chat"));
 songsTab.addEventListener("click", () => hasAccess() ? showSection("songs") : openAccountGate("songs"));
+moviesTab.addEventListener("click", () => showSection("movies"));
 speechTab.addEventListener("click", () => showSection("speech"));
 updateAccountStatus();
 
@@ -555,22 +691,271 @@ function applyFilters() {
     const matchesSearch = !searching || name.includes(query);
     // Nora Games contains every game except the ones marked as Noah's tutoring games.
     const isNoahsGame = card.dataset.noahGame === "true";
-    const matchesCategory = category === "noah" ? isNoahsGame : !isNoahsGame;
+    // When searching, search every game across every category, regardless of the selected category.
+    const matchesCategory = searching ? true : (category === "noah" ? isNoahsGame : !isNoahsGame);
     const show = matchesSearch && matchesCategory;
 
     card.hidden = !show;
     if (show) visibleCount++;
   });
 
-  noahsEmpty.style.display = category === "noah" && visibleCount === 0 ? "block" : "none";
+  noahsEmpty.style.display = !searching && category === "noah" && visibleCount === 0 ? "block" : "none";
   gameSearchStatus.textContent = searching
-    ? `${visibleCount} ${visibleCount === 1 ? "game" : "games"} found in ${category === "noah" ? "Noah’s tutoring games" : "Nora games"}`
+    ? `${visibleCount} ${visibleCount === 1 ? "game" : "games"} found across all categories`
     : "";
 }
 
 categorySelect.addEventListener("change", applyFilters);
 gameSearch.addEventListener("input", applyFilters);
 applyFilters();
+
+// TMDB IDs are used by the Binge embed provider. The attribution query is appended to every playback URL.
+const BINGE_MOVIE_BASE = "https://bingeapi.st/embed/movie/";
+const BINGE_TV_TEMPLATE = "https://bingeapi.st/embed/tv/0000";
+const BINGE_SOURCE = "?color=ffffff&bg=ffffff&autonext=0&right_click=0&servers=80,95,87,84,88,94&utm_source=noraproxy.github.io";
+// Optional: a TMDB v3 API key enables real season / episode names, overviews, and still thumbnails.
+// The picker remains usable without a key, but TMDB's API requires one for episode metadata.
+const TMDB_API_KEY = "";
+const movies = [
+  // THUMBNAIL EDITING: change the image URL on any title below.
+  // Example: image:"https://your-site.com/your-thumbnail.jpg"
+  // Use a direct image URL (JPG, PNG, or WebP). The image field controls the visible tile thumbnail.
+  // Recently requested titles — kept first in the Watch library.
+  {title:"spider-man: brand new day",id:969681,type:"movie",collection:"spider-man collection",image:"https://4kwallpapers.com/images/walls/thumbs_2t/26612.jpg",description:"Peter Parker returns as Spider-Man in the next chapter of the Marvel story."},
+  {title:"invincible",id:95557,type:"tv",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVw5xeOZoEejfaQ1AL6azplvH-voPBvxFr4hBTRwD4Jg&s=10",description:"Mark Grayson develops superhero powers and learns what being a hero really means."},
+  // Recently requested titles, kept at the top so they are easy to find.
+  // blockbuster collection
+  {title:"the super mario bros. movie",id:502356,type:"movie",collection:"popular movies",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0K2-pj49Py2Bdc5gXhMYyRe62mnqnQlNUsHVkg26PjVneNSMb1OUszM26&s=10",description:"mario and luigi get pulled into a colorful mushroom kingdom."},
+  {title:"barbie",id:346698,type:"movie",collection:"popular movies",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_55VpiJwVF2H0G1Mgq1ythFnhR_xIeA8oO1lDXR8ilw&s=10",description:"a playful trip from barbie land into the real world."},
+  {title:"oppenheimer",id:872585,type:"movie",collection:"popular movies",image:"https://storage.ghost.io/c/cc/38/cc38d485-3f83-4ed4-95ed-586b53e0b5c5/content/images/2023/07/oppenheimer-header.jpg",description:"a historical drama about the development of the atomic bomb."},
+  {title:"the batman",id:414906,type:"movie",collection:"superhero collection",image:"https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/dfa50804-e6f6-4fa2-a732-693dbc50527b/b2580110-66ff-11ef-bb0b-0afff21f57b1.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom"},
+  {title:"the dark knight",id:155,type:"movie",collection:"superhero collection",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbpvd4_hplTbpNCQsOcafc2jC8UIOUpa5bgKeCxEE4NXkJxoWN5lmkxjk&s=10"},
+  {title:"joker",id:475557,type:"movie",collection:"superhero collection",image:"https://bloximages.newyork1.vip.townnews.com/valpotorch.com/content/tncms/assets/v3/editorial/2/d8/2d875db0-8602-11ef-96d4-8bcb044c3b80/670e08ec63a1c.image.jpg?resize=1200%2C675"},
+  {title:"iron man",id:1726,type:"movie",collection:"marvel collection",image:"https://i.ytimg.com/vi/Nxum5ylj-ig/maxresdefault.jpg"},
+  {title:"the avengers",id:24428,type:"movie",collection:"marvel collection",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKXWhzjtwoIbhq9H_lKUNtHW-9i7xHiH2kasWWB9kNfh8MdUajHVUlr89g&s=10"},
+  {title:"avengers: age of ultron",id:99861,type:"movie",collection:"marvel collection",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-gfDe-J1HF9Hm0bDZv8gkvjtlP_hZhYBMxGQ4_arzy89aKrD1whKbHyg&s=10"},
+  {title:"avengers: infinity war",id:299536,type:"movie",collection:"marvel collection",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxZ7snFzr7t26vCLUrM28S4vkKJ3CXm4lxMuEogJfL9A&s=10"},
+  {title:"avengers: endgame",id:299534,type:"movie",collection:"marvel collection",image:"https://i0.wp.com/thecinemafix.com/wp-content/uploads/2019/05/avengers-endgame-2019-backgrounds.jpg?fit=1200%2C675&ssl=1"},
+  {title:"spider-man: into the spider-verse",id:324857,type:"movie",collection:"spider-verse collection",image:"https://i.ebayimg.com/images/g/6NwAAOSwFjhlWUsp/s-l1200.jpg"},
+  {title:"spider-man: across the spider-verse",id:569094,type:"movie",collection:"spider-verse collection",image:"https://img.usheru.com/eyJidWNrZXQiOiJzdGF0aWMudXNoZXJ1LmNvbSIsImtleSI6ImltZy9jaGFubmVscy93d3cuZmlsbW9uZW5nLmNvbS9tb3ZpZS1jdXN0b20vc3BpZGVyLW1hbi1pbnRvLXRoZS1zcGlkZXItdmVyc2Utc2VxdWVsXzE4NTJkYjFiLTIwNzMtNGE0ZS04YWRkLTkwZTcxZmFjYjQyZmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJmaXQiOiJjb3ZlciJ9fX0="},
+  {title:"spider-man: homecoming",id:315635,type:"movie",collection:"spider-man collection",image:"https://i0.wp.com/thenerdsofcolor.org/wp-content/uploads/2017/07/spider_man_homecoming_poster__2017__by_nomada_warrior-davwt5l.jpg?resize=800%2C445&ssl=1"},
+  {title:"spider-man: no way home",id:634649,type:"movie",collection:"spider-man collection",image:"https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/3b1c5f8f-1cad-49ab-a42d-2465f4941bef/df7z6yu-37d5904b-4e69-4c41-b781-5cd4db7213e3.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi8zYjFjNWY4Zi0xY2FkLTQ5YWItYTQyZC0yNDY1ZjQ5NDFiZWYvZGY3ejZ5dS0zN2Q1OTA0Yi00ZTY5LTRjNDEtYjc4MS01Y2Q0ZGI3MjEzZTMuanBnIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.23jpTPbU-fjj7dW3ViFzGpwvdqBAI2VS2YJKk6uuqiI"},
+  {title:"guardians of the galaxy",id:118340,type:"movie",collection:"marvel collection",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6N16SvdLt-b6aKGdMXPVE_aSgDDvzUkD7qjoz6Xv6wDplVdD361KwILCW&s=10"},
+  {title:"black panther",id:284054,type:"movie",collection:"marvel collection",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzM8QcwGnOJ_KCR2PZbWglaiaGf1vZNhv6zSSIcL5Ais-AT5ACNI4Kclk&s=10"},
+  {title:"deadpool",id:293668,type:"movie",collection:"superhero collection",image:"https://static1.squarespace.com/static/5a7dcf69d7bdce185884a6b5/5a7de915e22c88b9eb3f9bea/5af5ba0388251bace4ea249d/1560274152740/Deadpool+banner.jpg?format=1500w"},
+  {title:"deadpool & wolverine",id:533535,type:"movie",collection:"superhero collection",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMkPgacnumvSez7LU2jeSGQCovK0YsFVFJ360Q3b9SqJZlcutD7Ih4VUVB&s=10"},
+  // animation collection
+  // action and adventure
+  {title:"the minecraft movie",id:950387,type:"movie",collection:"action & adventure",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYrIfANrIQyoCpfGGRTvneop5s3hEKXq0giQvBZHYMLSXWFgESkHNRyz8&s=10"},
+  {title:"pirates of the caribbean: the curse of the black pearl",id:22,type:"movie",collection:"action & adventure",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLZy0wZQbMLHEKqCHMI8g7bbQMOUpg1tOs5VB1PPEsaT3Yh2LVBJE04_LG&s=10"},
+  {title:"jumanji: welcome to the jungle",id:353486,type:"movie",collection:"action & adventure",image:"https://resizing.flixster.com/_wLjLskr8hkNBaN0dRJDmNUfsCM=/620x336/v2/https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p13499680_v_h9_ak.jpg"},
+  // comedy and family
+  {title:"the parent trap",id:9820,type:"movie",collection:"comedy & family",image:"https://ntvb.tmsimg.com/assets/p21442_v_h10_ab.jpg?w=960&h=540"},
+  {title:"star trek beyond",id:188927,type:"movie",collection:"comedy & family",image:"https://thumbnails.cbsig.net/_x/w1200/CBS_Production_Entertainment_VMS/2021/04/23/1889120835793/STB_SAlone_16_9_1920x1080_2349647_1920x1080.jpg"},
+  // TV shows — TMDB series IDs; playback uses the Binge TV endpoint.
+  {title:"the mentalist",id:5920,type:"tv",image:"https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/612dfd59-5e1c-40af-bcfe-3084869f284b/749ea02e-946e-11ee-a91d-02038fb3271b?host=wbd-images.prod-vod.h264.io&partner=beamcom",description:"Patrick Jane helps investigators solve crimes through sharp observation."},
+  {title:"stranger things",id:66732,type:"tv",image:"https://ntvb.tmsimg.com/assets/p12991665_b_h10_aa.jpg?w=960&h=540"},
+  {title:"breaking bad",id:1396,type:"tv",image:"https://arhsharbinger.com/wp-content/uploads/2023/02/AAAABRwuS9u6qnSqe9jHPTLgnTo7AFdZAZM1rZ-z-jA_h1960CwRv63bUeSLO9svPp7enVpGiH7yxzdPVyY0Sp8AcTXTPwLjVB28thfg.jpeg"},
+  {title:"the office",id:2316,type:"tv",image:"https://www.caltimes.org/wp-content/uploads/2017/05/MDot-TheOffice-640x360-MP.jpg"},
+  {title:"wednesday",id:119051,type:"tv",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSph8zbEMgcwTZQunL0Ws39frQ8TrNTuTTyoIf_6NHEJTaZqKojZi3ydzUn&s=10"},
+  {title:"brooklyn nine-nine",id:48891,type:"tv",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTG8eYQzzPfRh_7E5sy6mDxiEorUeNd0YzZB9g6Rr9nkECP3J2S4HHPo4TJ&s=10"},
+  {title:"the mandalorian",id:82856,type:"tv",image:"https://images.squarespace-cdn.com/content/v1/5fbc4a62c2150e62cfcb09aa/1661086486213-7NS1F99P577N1ULR3S14/Thumbnail.jpeg"},
+  {title:"the simpsons",id:456,type:"tv",image:"https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/88b98d28-7feb-494a-b31a-05b49d71f1ea/compose?format=webp&width=467"},
+  {title:"family guy",id:1434,type:"tv",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTd5uAcSmBjr9T664RF7y3YXCixvrDZqSLG8QwLVz095WaRMnYg7m5HI8ol&s=10"},
+  {title:"rick and morty",id:60625,type:"tv",image:"https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/019eb4fc-575a-7ed2-89e2-dc8640eb7c8e/compose?format=webp&width=467"},
+  {title:"the flash",id:60735,type:"tv",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS186e0ycPGJ4rPy7bhEhfLdvPeXfBcmxlbuTlFt-JdP654QvlY2BEw7smT&s=10"},
+];
+const movieGrid = document.getElementById("movieGrid");
+const movieSearch = document.getElementById("movieSearch");
+const movieEmpty = document.getElementById("movieEmpty");
+const movieCount = document.getElementById("movieCount");
+function moviePoster(movie){
+  // Use a remote poster URL; if the original image fails, the tile gets a compact fallback poster.
+  return movie.image || `https://placehold.co/640x360/111111/ffffff?text=${encodeURIComponent(movie.title||"movie")}`;
+}
+let selectedMovie = null;
+function renderMovies(){
+  const query = movieSearch.value.trim().toLowerCase();
+  movieGrid.replaceChildren();
+  const visibleMovies = movies.filter(movie => !movie.hide && movie.title && Number.isInteger(movie.id));
+  const matching = visibleMovies.filter(movie => `${movie.title} ${movie.type||""} ${movie.description||""}`.toLowerCase().includes(query));
+  matching.forEach(movie => {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "movie-tile";
+    tile.dataset.tmdbId = String(movie.id);
+    tile.dataset.kind = movie.type;
+    const img = document.createElement("img");
+    const landscapeFallback = `https://placehold.co/640x360/111111/ffffff?text=${encodeURIComponent(movie.title)}`;
+    img.src = movie.image || landscapeFallback;
+    img.alt = movie.title + " widescreen thumbnail";
+    img.loading = "lazy";
+    img.width = 640;
+    img.height = 360;
+    img.onerror = () => { img.onerror = null; img.src = landscapeFallback; };
+    // Thumbnail is controlled directly by movie.image above, making it easy to edit in this array.
+    tile.appendChild(img);
+    const info = document.createElement("div");
+    info.className = "movie-tile-info";
+    const title = document.createElement("strong");
+    title.textContent = movie.title;
+    info.appendChild(title);
+    const type = document.createElement("span");
+    type.textContent = movie.type === "tv" ? "TV show" : "movie";
+    type.style.cssText = "font-size:12px;color:#ccc;margin-top:5px";
+    info.appendChild(type);
+    tile.appendChild(info);
+    tile.addEventListener("click", () => {
+      selectedMovie = movie;
+      // TV links use the exact Binge pattern the user supplied: /embed/tv/0000/
+      // Replace 0000 with the TMDB show ID, then append the requested source parameter.
+      if (movie.type === "tv") {
+        openTVPicker(movie, tile);
+        return;
+      }
+      const playbackUrl = `${BINGE_MOVIE_BASE}${movie.id}${BINGE_SOURCE}`;
+      openMovie({...movie, link: playbackUrl}, tile);
+    });
+    movieGrid.appendChild(tile);
+  });
+  movieEmpty.hidden = matching.length > 0;
+  movieEmpty.querySelector("strong").textContent = query ? "no titles found" : "library unavailable";
+  movieEmpty.querySelector("p").textContent = query ? "try a different title." : "the library could not be displayed.";
+  movieCount.textContent = query ? `${matching.length} ${matching.length===1?"title":"titles"} found` : `${visibleMovies.length} titles and shows`;
+}
+const tvPicker = document.getElementById("tvPicker");
+const tvSeasonSelect = document.getElementById("tvSeasonSelect");
+const tvEpisodeSelect = document.getElementById("tvEpisodeSelect");
+const tvEpisodeList = document.getElementById("tvEpisodeList");
+const tvPickerStatus = document.getElementById("tvPickerStatus");
+const tvPickerPlay = document.getElementById("tvPickerPlay");
+let activeTVShow = null;
+let activeTVTile = null;
+let activeTVEpisode = {season:1, episode:1, name:"Episode 1", still_path:null, overview:""};
+let tvSeasonCache = new Map();
+const tmdbImage = path => !path ? "" : (/^https?:\/\//i.test(path) ? path : `https://image.tmdb.org/t/p/w500${path}`);
+const tvMazeCache = new Map();
+const cleanEpisodeSummary = value => String(value || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/\s+/g, " ").trim();
+function tvFallbackOptions(requestedSeason=1, requestedEpisode=1, autoPlay=false){
+  tvSeasonSelect.replaceChildren();
+  for(let n=1;n<=20;n++){const o=document.createElement("option");o.value=n;o.textContent=`season ${n}`;tvSeasonSelect.appendChild(o);}
+  tvSeasonSelect.value=String(requestedSeason);
+  fillFallbackEpisodes(requestedSeason,requestedEpisode,autoPlay);
+}
+function fillFallbackEpisodes(season,requestedEpisode=1,autoPlay=false){
+  tvEpisodeSelect.replaceChildren();tvEpisodeList.replaceChildren();
+  for(let n=1;n<=30;n++){const o=document.createElement("option");o.value=n;o.textContent=`episode ${n}`;tvEpisodeSelect.appendChild(o);}
+  tvEpisodeSelect.value=String(requestedEpisode);
+  activeTVEpisode={season:Number(season),episode:Number(requestedEpisode),name:`Episode ${requestedEpisode}`,still_path:null,overview:""};
+  renderTVEpisodeOptions();
+  if(autoPlay) tvPickerPlay.click();
+}
+function renderTVEpisodeOptions(){
+  tvEpisodeList.replaceChildren();
+  const season=Number(tvSeasonSelect.value||1);
+  const selectedEpisode=Number(tvEpisodeSelect.value||1);
+  const data=tvSeasonCache.get(`${activeTVShow?.id}:${season}`);
+  const eps=data?.episodes;
+  const total=eps?.length || 30;
+  const episodeData=n=>eps?.find(ep=>ep.episode_number===n);
+  const selected=episodeData(selectedEpisode);
+  activeTVEpisode={season,episode:selectedEpisode,name:selected?.name||`Episode ${selectedEpisode}`,still_path:selected?.still_path||null,overview:selected?.overview||""};
+  for(let n=1;n<=total;n++){
+    const ep=episodeData(n);
+    const button=document.createElement("button");button.type="button";button.className="tv-episode-option"+(n===selectedEpisode?" active":"");
+    const img=document.createElement("img");img.alt="";img.loading="lazy";img.src=tmdbImage(ep?.still_path)||activeTVShow.image||"https://placehold.co/320x180/111/fff?text=episode";img.onerror=()=>{img.onerror=null;img.src=activeTVShow.image||"https://placehold.co/320x180/111/fff?text=episode";};
+    const info=document.createElement("span");const title=document.createElement("strong");title.textContent=`S${String(season).padStart(2,"0")} E${String(n).padStart(2,"0")} · ${ep?.name||`Episode ${n}`}`;const desc=document.createElement("small");desc.textContent=cleanEpisodeSummary(ep?.overview)||"episode description unavailable";info.append(title,desc);button.append(img,info);
+    button.addEventListener("click",()=>{tvEpisodeSelect.value=String(n);renderTVEpisodeOptions();});tvEpisodeList.appendChild(button);
+  }
+}
+function populateEpisodes(data,requestedEpisode=1,autoPlay=false){
+  const eps=Array.isArray(data.episodes)?data.episodes:[];tvEpisodeSelect.replaceChildren();tvEpisodeList.replaceChildren();
+  if(!eps.length){fillFallbackEpisodes(Number(tvSeasonSelect.value||1),requestedEpisode,autoPlay);return;}
+  eps.forEach(ep=>{const o=document.createElement("option");o.value=ep.episode_number;o.textContent=`episode ${ep.episode_number} — ${ep.name||"untitled"}`;tvEpisodeSelect.appendChild(o);});
+  tvEpisodeSelect.value=String(eps.some(ep=>ep.episode_number===Number(requestedEpisode))?requestedEpisode:eps[0].episode_number);
+  renderTVEpisodeOptions();
+  if(autoPlay) tvPickerPlay.click();
+}
+async function loadTVMazeShow(show){
+  if(tvMazeCache.has(show.id)) return tvMazeCache.get(show.id);
+  const response=await fetch(`https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(show.title)}&embed=episodes`);
+  if(!response.ok) throw new Error(`TVmaze returned ${response.status}`);
+  const data=await response.json();
+  const episodes=data?._embedded?.episodes||[];
+  const mapped=episodes.filter(ep=>Number(ep.season)>0 && Number(ep.number)>0).map(ep=>({
+    season_number:Number(ep.season),episode_number:Number(ep.number),name:ep.name||`Episode ${ep.number}`,
+    still_path:ep.image?.original||ep.image?.medium||null,overview:cleanEpisodeSummary(ep.summary),air_date:ep.airdate||null
+  }));
+  const result={show:data,episodes:mapped};tvMazeCache.set(show.id,result);
+  const seasons=[...new Set(mapped.map(ep=>ep.season_number))].sort((a,b)=>a-b);
+  seasons.forEach(season=>tvSeasonCache.set(`${show.id}:${season}`,{episodes:mapped.filter(ep=>ep.season_number===season).map(ep=>({episode_number:ep.episode_number,name:ep.name,still_path:ep.still_path,overview:ep.overview,air_date:ep.air_date}))}));
+  return result;
+}
+async function loadTVSeason(season,requestedEpisode=1,autoPlay=false){
+  if(!activeTVShow)return;
+  const cacheKey=`${activeTVShow.id}:${season}`;
+  if(tvSeasonCache.has(cacheKey)){populateEpisodes(tvSeasonCache.get(cacheKey),requestedEpisode,autoPlay);return;}
+  if(!TMDB_API_KEY){
+    try{
+      tvPickerStatus.textContent=`loading season ${season} episode information…`;
+      const data=await loadTVMazeShow(activeTVShow);
+      const seasons=[...new Set(data.episodes.map(ep=>ep.season_number))].sort((a,b)=>a-b);
+      if(seasons.length){populateEpisodes(tvSeasonCache.get(cacheKey)||{episodes:[]},requestedEpisode,autoPlay);tvPickerStatus.textContent="episode names, descriptions, and thumbnails loaded from TVmaze.";}
+      else {fillFallbackEpisodes(season,requestedEpisode,autoPlay);tvPickerStatus.textContent="episode metadata unavailable; using episode numbers.";}
+    }catch(error){fillFallbackEpisodes(season,requestedEpisode,autoPlay);tvPickerStatus.textContent="could not load episode metadata; using episode numbers.";}
+    return;
+  }
+  tvPickerStatus.textContent=`loading season ${season} details from TMDB…`;
+  try{
+    const response=await fetch(`https://api.themoviedb.org/3/tv/${activeTVShow.id}/season/${season}?api_key=${encodeURIComponent(TMDB_API_KEY)}&language=en-US`);
+    if(!response.ok)throw new Error(`TMDB returned ${response.status}`);
+    const data=await response.json();tvSeasonCache.set(cacheKey,data);populateEpisodes(data,requestedEpisode,autoPlay);tvPickerStatus.textContent="episode details provided by TMDB.";
+  }catch(error){fillFallbackEpisodes(season,requestedEpisode,autoPlay);tvPickerStatus.textContent="could not load TMDB episode details; using episode numbers.";}
+}
+async function openTVPicker(show,tile,request={}){
+  activeTVShow=show;activeTVTile=tile;tvPicker.hidden=false;document.body.classList.add("game-is-open");
+  const pickerPoster=document.getElementById("tvPickerPoster");
+  const pickerTitle=document.getElementById("tvPickerTitle");
+  const pickerDescription=document.getElementById("tvPickerDescription");
+  pickerPoster.src=show.image||"https://placehold.co/320x480/111/fff?text=tv+show";
+  pickerPoster.onerror=()=>{pickerPoster.onerror=null;pickerPoster.src="https://placehold.co/320x480/111/fff?text=tv+show";};
+  pickerTitle.textContent=show.title;
+  pickerDescription.textContent=show.description||"choose a season and episode to continue watching.";
+  tvPickerStatus.textContent="loading show seasons…";tvSeasonSelect.replaceChildren();tvEpisodeSelect.replaceChildren();tvEpisodeList.replaceChildren();
+  const requestedSeason=Number(request.season||1),requestedEpisode=Number(request.episode||1),autoPlay=!!request.autoPlay;
+  if(TMDB_API_KEY){
+    try{
+      const response=await fetch(`https://api.themoviedb.org/3/tv/${show.id}?api_key=${encodeURIComponent(TMDB_API_KEY)}&language=en-US`);if(!response.ok)throw new Error();const data=await response.json();
+      (data.seasons||[]).filter(season=>season.season_number>0).forEach(season=>{const o=document.createElement("option");o.value=season.season_number;o.textContent=season.name||`season ${season.season_number}`;tvSeasonSelect.appendChild(o);});
+      if(!tvSeasonSelect.options.length){const o=document.createElement("option");o.value=requestedSeason;o.textContent=`season ${requestedSeason}`;tvSeasonSelect.appendChild(o);}
+      tvSeasonSelect.value=String([...tvSeasonSelect.options].some(o=>Number(o.value)===requestedSeason)?requestedSeason:Number(tvSeasonSelect.options[0].value));
+      tvPickerStatus.textContent="choose a season and episode.";await loadTVSeason(Number(tvSeasonSelect.value),requestedEpisode,autoPlay);return;
+    }catch(e){tvPickerStatus.textContent="TMDB details unavailable; trying TVmaze episode metadata.";}
+  }
+  try{
+    const data=await loadTVMazeShow(show);const seasons=[...new Set(data.episodes.map(ep=>ep.season_number))].sort((a,b)=>a-b);
+    seasons.forEach(season=>{const o=document.createElement("option");o.value=season;o.textContent=`season ${season}`;tvSeasonSelect.appendChild(o);});
+    if(!seasons.length)throw new Error("No season metadata");
+    tvSeasonSelect.value=String(seasons.includes(requestedSeason)?requestedSeason:seasons[0]);
+    tvPickerStatus.textContent="episode names, descriptions, and thumbnails loaded from TVmaze.";
+    await loadTVSeason(Number(tvSeasonSelect.value),requestedEpisode,autoPlay);
+  }catch(error){tvFallbackOptions(requestedSeason,requestedEpisode,autoPlay);tvPickerStatus.textContent="metadata service unavailable; season and episode numbers are available.";}
+}
+tvSeasonSelect.addEventListener("change",()=>loadTVSeason(Number(tvSeasonSelect.value)));
+tvEpisodeSelect.addEventListener("change",renderTVEpisodeOptions);
+document.getElementById("tvPickerClose").addEventListener("click",()=>{tvPicker.hidden=true;document.body.classList.remove("game-is-open");});
+tvPicker.addEventListener("click",event=>{if(event.target===tvPicker){tvPicker.hidden=true;document.body.classList.remove("game-is-open");}});
+tvPickerPlay.addEventListener("click",()=>{
+  if(!activeTVShow)return;
+  const season=Number(tvSeasonSelect.value||1),episode=Number(tvEpisodeSelect.value||1);
+  const base=`https://bingeapi.st/embed/tv/${activeTVShow.id}/${season}/${episode}`;
+  const playbackUrl=base+BINGE_SOURCE;
+  tvPicker.hidden=true;document.body.classList.remove("game-is-open");
+  openMovie({...activeTVShow,link:playbackUrl,title:`${activeTVShow.title} — S${season} E${episode}`},activeTVTile);
+});
+
+movieSearch.addEventListener("input", renderMovies);
+renderMovies();
 
 // Open games inside this page with an app-style thumbnail launch animation.
 const cards = [...document.querySelectorAll(".game")];
@@ -620,11 +1005,54 @@ function openGame(game, card) {
   });
 }
 
+function openMovie(movie, tile) {
+  if (!movie || launchBusy || launcher.classList.contains("open")) return;
+  const originalUrl = movie.link || movie.googleDriveVideo || "";
+  if (!originalUrl) return;
+
+  // Always load movies into Nora's existing full-screen in-page iframe.
+  // Never use window.open/location.href for movie playback.
+  let frameUrl = originalUrl;
+  const driveMatch = originalUrl.match(/(?:drive\.google\.com\/(?:file\/d\/|open\?id=))([^/?&#]+)/i);
+  if (driveMatch) {
+    frameUrl = `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+  }
+
+  launchBusy = true;
+  const sourceImage = tile && tile.querySelector("img");
+  const rect = sourceImage ? sourceImage.getBoundingClientRect() : {left:0,top:0,width:window.innerWidth,height:window.innerHeight};
+  const clone = sourceImage ? sourceImage.cloneNode() : null;
+  if (clone) {
+    clone.className = "game-opening-image";
+    clone.style.left = `${rect.left}px`; clone.style.top = `${rect.top}px`;
+    clone.style.width = `${rect.width}px`; clone.style.height = `${rect.height}px`;
+    document.body.appendChild(clone); openingImage = clone;
+  }
+  document.body.classList.add("game-is-open");
+  launcher.classList.add("open");
+  launcher.setAttribute("aria-hidden", "false");
+  gameFrame.title = `Playing ${movie.title || movie.name || "movie"} in Nora`;
+  gameFrame.src = "about:blank";
+  requestAnimationFrame(() => {
+    gameFrame.src = frameUrl;
+    gameFrame.focus({preventScroll:true});
+  });
+  if (clone) {
+    clone.animate([
+      {left:`${rect.left}px`,top:`${rect.top}px`,width:`${rect.width}px`,height:`${rect.height}px`,borderRadius:"10px",opacity:1,transform:"scale(1)"},
+      {left:"0px",top:"0px",width:"100vw",height:"100vh",borderRadius:"0px",opacity:0,transform:"scale(1.04)"}
+    ], {duration:620,easing:"cubic-bezier(.18,.78,.22,1)",fill:"forwards"}).finished.catch(()=>{}).then(()=>{
+      clone.remove(); if(openingImage===clone) openingImage=null; launchBusy=false;
+    });
+  } else launchBusy = false;
+}
+
 function closeGame() {
   launcher.classList.remove("open");
   launcher.setAttribute("aria-hidden", "true");
   document.body.classList.remove("game-is-open");
   gameFrame.src = "about:blank";
+  gameFrame.title = "game or movie player";
 
   if (openingImage) {
     openingImage.remove();
@@ -646,6 +1074,7 @@ cards.forEach(card => {
 });
 
 closeGameButton.addEventListener("click", closeGame);
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!tvPicker.hidden){tvPicker.hidden=true;document.body.classList.remove("game-is-open");}});
 
 // Voice control: only execute commands after the wake phrase “Hey, Nora”.
 const speechToggle = document.getElementById("speechToggle");
@@ -694,6 +1123,7 @@ function normalizeVoiceText(text){
 }
 function stopSpeechRecognition(message = "Speech recognition is off."){
   speechEnabled = false;
+  if(typeof settingSpeechEnabled!=="undefined" && settingSpeechEnabled) settingSpeechEnabled.checked=false;
   speechRestartRequested = false;
   hideNoraHeardVisual();
   document.body.classList.remove("speech-listening");
@@ -749,6 +1179,9 @@ function executeVoiceCommand(rawCommand){
   if(/^(go to |open |show )?(games|game library|game list)$/.test(command)){
     showSection("games"); setSpeechStatus("Command completed: opened games."); return;
   }
+  if(/^(go to |open |show )?(movies|movie library|films)$/.test(command)){
+    showSection("movies"); setSpeechStatus("Command completed: opened movies."); return;
+  }
   if(/^(go to |open |show )?(chat|chatrooms|chat rooms)$/.test(command)){
     if(!hasAccess()) unlockWithD();
     showSection("chat"); setSpeechStatus("Command completed: opened chat."); return;
@@ -774,6 +1207,44 @@ function executeVoiceCommand(rawCommand){
     searchInput.dispatchEvent(new Event("input", {bubbles:true}));
     setSpeechStatus(`Command completed: searching games for “${searchMatch[1]}”.`);
     return;
+  }
+  // Voice playback: movie titles and exact TV season/episode requests.
+  const tvEpisodePlayMatch = command.match(/^(?:please )?(?:play|watch|open)\s+(.+?)\s+(?:season\s+(\d+)\s+episode\s+(\d+)|episode\s+(\d+)\s+season\s+(\d+))$/);
+  if(tvEpisodePlayMatch){
+    const showQuery=normalizeVoiceText(tvEpisodePlayMatch[1]).replace(/^(?:the )?tv show /,"").trim();
+    const season=Number(tvEpisodePlayMatch[2]||tvEpisodePlayMatch[5]);
+    const episode=Number(tvEpisodePlayMatch[3]||tvEpisodePlayMatch[4]);
+    const show=movies.find(item=>item.type==="tv"&&normalizeVoiceText(item.title)===showQuery)
+      ||movies.find(item=>item.type==="tv"&&(normalizeVoiceText(item.title).includes(showQuery)||showQuery.includes(normalizeVoiceText(item.title))));
+    if(show){
+      showSection("movies");selectedMovie=show;renderMovies();
+      const tile=[...movieGrid.querySelectorAll(".movie-tile")].find(item=>item.querySelector("strong")?.textContent===show.title);
+      openTVPicker(show,tile,{season,episode,autoPlay:true});
+      setSpeechStatus(`command completed: playing ${show.title}, season ${season}, episode ${episode}.`);return;
+    }
+    setSpeechStatus(`I couldn't find the TV show ${showQuery} in the watch library.`);return;
+  }
+  const moviePlayMatch = command.match(/^(?:please )?(?:play|watch|open) (.+)$/);
+  if(moviePlayMatch){
+    const movieQuery=normalizeVoiceText(moviePlayMatch[1]).replace(/^(?:the )?movie /,"").trim();
+    const genericThis=/^(this movie|this|selected movie|current movie|it)$/.test(movieQuery);
+    const availableTitles=movies.filter(movie=>!movie.hide&&movie.title&&Number.isInteger(movie.id));
+    let item=genericThis?(selectedMovie||(availableTitles.length===1?availableTitles[0]:null)):null;
+    if(!item&&!genericThis){
+      item=availableTitles.find(entry=>normalizeVoiceText(entry.title)===movieQuery)
+        ||availableTitles.find(entry=>normalizeVoiceText(entry.title).includes(movieQuery)||movieQuery.includes(normalizeVoiceText(entry.title)));
+    }
+    if(item){
+      showSection("movies");selectedMovie=item;renderMovies();
+      const tile=[...movieGrid.querySelectorAll(".movie-tile")].find(node=>node.querySelector("strong")?.textContent===item.title);
+      if(item.type==="tv"){
+        openTVPicker(item,tile);setSpeechStatus(`command completed: opened ${item.title} season and episode menu.`);return;
+      }
+      const playbackUrl=`${BINGE_MOVIE_BASE}${item.id}${BINGE_SOURCE}`;
+      openMovie({...item,link:playbackUrl},tile);
+      setSpeechStatus(`command completed: playing ${item.title}.`);return;
+    }
+    if(genericThis){setSpeechStatus('say “hey nora, play” followed by a title, or select a title first.');return;}
   }
   let gameQuery = command.replace(/^(?:open|launch|play) (?:the )?(?:game )?/, "").trim();
   if(gameQuery && /^(open|launch|play) /.test(command)){
@@ -870,7 +1341,10 @@ function startSpeechRecognition(){
   try { speechRecognition.start(); }
   catch(error){ stopSpeechRecognition(`Couldn't start microphone listening: ${error.message || error}`); }
 }
-speechToggle.addEventListener("click", () => speechEnabled ? stopSpeechRecognition() : startSpeechRecognition());
+speechToggle.addEventListener("click", () => {
+  if(speechEnabled){ settingSpeechEnabled.checked=false; savePrefs(); stopSpeechRecognition(); }
+  else { settingSpeechEnabled.checked=true; savePrefs(); startSpeechRecognition(); }
+});
 speechTest.addEventListener("click", () => {
   if(!SpeechRecognitionAPI) setSpeechStatus("This browser doesn't provide the Web Speech Recognition API. Try Chrome on the published HTTPS site.");
   else setSpeechStatus("Speech recognition is supported here. Press “turn on speech recognition” and allow microphone access when prompted.");
@@ -915,7 +1389,7 @@ window.addEventListener("pointermove", event => {
 
   const now = performance.now();
 
-  if (now - lastTrailAt > 24) {
+  if (now - lastTrailAt > 24 && (!settingCursorTrail || settingCursorTrail.checked)) {
     const particle = document.createElement("span");
     particle.className = `cursor-trail ${trailFlip ? "white" : "black"}`;
     particle.style.left = `${event.clientX}px`;
@@ -993,7 +1467,256 @@ window.addEventListener("resize", () => {
 });
 
 updateCursorMotion();
+
+updateCursorMotion();
+
+// Settings: persist accessible preferences locally.
+const settingsModal = document.getElementById("settingsModal");
+const settingsButton = document.getElementById("settingsButton");
+const settingsClose = document.getElementById("settingsClose");
+const settingCursorEnabled = document.getElementById("settingCursorEnabled");
+const settingCursorUrl = document.getElementById("settingCursorUrl");
+const settingCursorUpload = document.getElementById("settingCursorUpload");
+const settingCursorColor = document.getElementById("settingCursorColor");
+const settingCursorSize = document.getElementById("settingCursorSize");
+const settingCursorTrail = document.getElementById("settingCursorTrail");
+const settingCustomCursorEnabled = document.getElementById("settingCustomCursorEnabled");
+const settingPageTitle = document.getElementById("settingPageTitle");
+const settingFaviconUrl = document.getElementById("settingFaviconUrl");
+const settingFaviconUpload = document.getElementById("settingFaviconUpload");
+const settingFontUpload = document.getElementById("settingFontUpload");
+const settingBackgroundColor = document.getElementById("settingBackgroundColor");
+const settingAccentColor = document.getElementById("settingAccentColor");
+let faviconUploadedData = "";
+let fontUploadedData = "";
+let fontUploadedFormat = "woff2";
+const settingSpeechEnabled = document.getElementById("settingSpeechEnabled");
+const settingNarratorEnabled = document.getElementById("settingNarratorEnabled");
+const settingsStatus = document.getElementById("settingsStatus");
+const PREFS_KEY = "nora_settings_v1";
+let cursorUploadedData = "";
+let narratorLastText = "";
+let narratorLastAt = 0;
+function loadPrefs(){
+  try { return JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"); } catch { return {}; }
+}
+function savePrefs(){
+  const prefs = {cursorEnabled:settingCursorEnabled.checked,customCursorEnabled:settingCustomCursorEnabled.checked,cursorUrl:settingCursorUrl.value.trim(),cursorUpload:cursorUploadedData,cursorColor:settingCursorColor.value,cursorSize:Number(settingCursorSize.value),cursorTrail:settingCursorTrail.checked,speechEnabled:settingSpeechEnabled.checked,narratorEnabled:settingNarratorEnabled.checked,pageTitle:settingPageTitle.value,faviconUrl:settingFaviconUrl.value.trim(),faviconUpload:faviconUploadedData,backgroundColor:settingBackgroundColor.value,accentColor:settingAccentColor.value,fontUpload:fontUploadedData,fontFormat:fontUploadedFormat};
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {}
+}
+function applyCursorSettings(){
+  const enabled = settingCursorEnabled.checked;
+  document.body.classList.toggle("native-cursor", !enabled);
+  customCursor.style.display = enabled ? "" : "none";
+  const imageUrl = settingCustomCursorEnabled.checked ? (cursorUploadedData || settingCursorUrl.value.trim()) : "";
+  const cursorSize = Math.max(16,Math.min(96,Number(settingCursorSize.value)||32));
+  customCursor.style.width = cursorSize + "px"; customCursor.style.height = cursorSize + "px";
+  if(enabled && imageUrl){
+    customCursor.classList.add("image-cursor");
+    customCursor.style.setProperty("background-image", `url("${imageUrl.replace(/["\\]/g,"")}")`, "important");
+    customCursor.style.backgroundSize = "contain";
+    customCursor.style.backgroundPosition = "center";
+    customCursor.style.backgroundRepeat = "no-repeat";
+    customCursor.style.border = "0";
+    customCursor.style.width = cursorSize + "px"; customCursor.style.height = cursorSize + "px";
+  } else {
+    customCursor.classList.remove("image-cursor");
+    customCursor.style.removeProperty("background-image");
+    customCursor.style.width = ""; customCursor.style.height = "";
+    customCursor.style.borderColor = settingCursorColor.value;
+    customCursor.style.setProperty("--cursor-color",settingCursorColor.value);
+    customCursor.style.boxShadow = `0 0 0 2px #000,0 0 12px ${settingCursorColor.value}55`;
+    customCursor.style.setProperty("--cursor-color",settingCursorColor.value);
+    customCursor.style.background = "#050505";
+    customCursor.style.setProperty("border-color",settingCursorColor.value);
+    customCursor.style.setProperty("color",settingCursorColor.value);
+  }
+  document.querySelectorAll(".cursor-trail").forEach(el=>el.remove());
+}
+function applyThemeSettings(){
+  const title=(settingPageTitle.value||"").trim();
+  document.title=title || " ";
+  document.querySelectorAll('link[rel~="icon"],link[rel="shortcut icon"]').forEach(link=>link.remove());
+  const icon=faviconUploadedData || settingFaviconUrl.value.trim();
+  if(icon){const link=document.createElement("link");link.rel="icon";link.href=icon;document.head.appendChild(link);const shortcut=document.createElement("link");shortcut.rel="shortcut icon";shortcut.href=icon;document.head.appendChild(shortcut);}
+  document.documentElement.style.setProperty("--site-background",settingBackgroundColor.value||"#000000");
+  document.documentElement.style.setProperty("--site-accent",settingAccentColor.value||"#ffffff");
+  if(fontUploadedData){
+    let style=document.getElementById("userUploadedFontStyle");if(!style){style=document.createElement("style");style.id="userUploadedFontStyle";document.head.appendChild(style);}
+    style.textContent='@font-face{font-family:"NoraCustomUploaded";src:url("'+fontUploadedData.replace(/["\\]/g,"")+'");font-display:swap} :root{--site-font:"NoraCustomUploaded"}';
+  }else{document.getElementById("userUploadedFontStyle")?.remove();document.documentElement.style.setProperty("--site-font","Arial");}
+}
+function readImageFile(file, callback){if(!file)return;if(!file.type.startsWith("image/")){settingsStatus.textContent="please choose an image file.";return;}const reader=new FileReader();reader.onload=()=>callback(String(reader.result||""));reader.onerror=()=>{settingsStatus.textContent="could not read that file.";};reader.readAsDataURL(file);}
+function restoreDefaultSettings(){
+  // Restore the original Nora appearance and preference values.
+  settingCursorEnabled.checked = true;
+  settingCustomCursorEnabled.checked = true;
+  settingCursorUrl.value = "";
+  settingCursorColor.value = "#ffffff";
+  settingCursorSize.value = "32";
+  settingCursorTrail.checked = true;
+  settingPageTitle.value = "Nora";
+  settingFaviconUrl.value = "https://noraproxy.github.io/falvicon.png";
+  settingBackgroundColor.value = "#000000";
+  settingAccentColor.value = "#ffffff";
+  settingSpeechEnabled.checked = false;
+  settingNarratorEnabled.checked = false;
+
+  cursorUploadedData = "";
+  faviconUploadedData = "";
+  fontUploadedData = "";
+  fontUploadedFormat = "woff2";
+  settingCursorUpload.value = "";
+  settingFaviconUpload.value = "";
+  settingFontUpload.value = "";
+
+  applyCursorSettings();
+  applyThemeSettings();
+  savePrefs();
+  syncSpeechPreference();
+  settingsStatus.textContent = "all settings restored to default.";
+}
+document.getElementById("restoreDefaultSettings").addEventListener("click", restoreDefaultSettings);
+
+function syncSpeechPreference(){
+  if(settingSpeechEnabled.checked){ if(!speechEnabled) startSpeechRecognition(); }
+  else if(speechEnabled) stopSpeechRecognition("speech recognition turned off in settings.");
+}
+function openSettings(){settingsModal.hidden=false;}
+function closeSettings(){settingsModal.hidden=true;}
+settingsButton.addEventListener("click",openSettings);
+settingsClose.addEventListener("click",closeSettings);
+settingsModal.addEventListener("click",e=>{if(e.target===settingsModal)closeSettings();});
+settingsModal.addEventListener("dragover",e=>{e.preventDefault();settingsStatus.textContent="drop an image here to use it as your cursor.";});
+settingsModal.addEventListener("drop",e=>{
+  e.preventDefault();
+  const file=[...(e.dataTransfer?.files||[])].find(item=>item.type.startsWith("image/"));
+  if(!file){settingsStatus.textContent="drop an image file to set your cursor.";return;}
+  const reader=new FileReader();
+  reader.onload=()=>{cursorUploadedData=String(reader.result||"");settingCursorUrl.value="";applyCursorSettings();savePrefs();settingsStatus.textContent="cursor image loaded.";};
+  reader.readAsDataURL(file);
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!settingsModal.hidden)closeSettings();});
+document.getElementById("settingCursorUploadButton").addEventListener("click",()=>settingCursorUpload.click());
+settingCursorUpload.addEventListener("change",()=>{
+  const file=settingCursorUpload.files&&settingCursorUpload.files[0]; if(!file)return;
+  if(!file.type.startsWith("image/")){settingsStatus.textContent="please choose an image file.";return;}
+  const reader=new FileReader(); reader.onload=()=>{cursorUploadedData=String(reader.result||"");settingCursorUrl.value="";applyCursorSettings();savePrefs();settingsStatus.textContent="cursor image loaded.";};reader.readAsDataURL(file);
+});
+settingCursorUrl.addEventListener("change",()=>{cursorUploadedData="";applyCursorSettings();savePrefs();if(settingCursorUrl.value.trim()){const test=new Image();test.onload=()=>{settingsStatus.textContent="cursor image loaded.";};test.onerror=()=>{settingsStatus.textContent="could not load that image URL. use a direct image link ending in .png, .jpg, .gif, or .webp.";};test.src=settingCursorUrl.value.trim();}});
+settingCursorSize.addEventListener("input",()=>{applyCursorSettings();savePrefs();});
+settingCursorTrail.addEventListener("change",()=>{applyCursorSettings();savePrefs();});
+settingCursorEnabled.addEventListener("change",()=>{applyCursorSettings();savePrefs();});
+settingCursorColor.addEventListener("input",()=>{applyCursorSettings();savePrefs();});
+settingCustomCursorEnabled.addEventListener("change",()=>{applyCursorSettings();savePrefs();});
+settingPageTitle.addEventListener("input",()=>{applyThemeSettings();savePrefs();});
+settingFaviconUrl.addEventListener("change",()=>{faviconUploadedData="";applyThemeSettings();savePrefs();if(settingFaviconUrl.value.trim()){const test=new Image();test.onload=()=>settingsStatus.textContent="favicon loaded.";test.onerror=()=>settingsStatus.textContent="could not load that favicon URL. use a direct image URL.";test.src=settingFaviconUrl.value.trim();}});
+document.getElementById("settingFaviconUploadButton").addEventListener("click",()=>settingFaviconUpload.click());
+settingFaviconUpload.addEventListener("change",()=>readImageFile(settingFaviconUpload.files&&settingFaviconUpload.files[0],data=>{faviconUploadedData=data;settingFaviconUrl.value="";applyThemeSettings();savePrefs();settingsStatus.textContent="favicon uploaded.";}));
+document.getElementById("settingFontUploadButton").addEventListener("click",()=>settingFontUpload.click());
+settingFontUpload.addEventListener("change",()=>{const file=settingFontUpload.files&&settingFontUpload.files[0];if(!file)return;const ext=(file.name.split(".").pop()||"woff2").toLowerCase();if(!["woff","woff2","ttf","otf"].includes(ext)){settingsStatus.textContent="please upload a woff, woff2, ttf, or otf font.";return;}const reader=new FileReader();reader.onload=()=>{fontUploadedData=String(reader.result||"");fontUploadedFormat=ext;applyThemeSettings();savePrefs();settingsStatus.textContent="custom font applied.";};reader.onerror=()=>settingsStatus.textContent="could not read that font file.";reader.readAsDataURL(file);});
+document.getElementById("settingFontClearButton").addEventListener("click",()=>{fontUploadedData="";applyThemeSettings();savePrefs();settingsStatus.textContent="custom font cleared.";});
+settingBackgroundColor.addEventListener("input",()=>{applyThemeSettings();savePrefs();});
+settingAccentColor.addEventListener("input",()=>{applyThemeSettings();savePrefs();});
+settingSpeechEnabled.addEventListener("change",()=>{savePrefs();syncSpeechPreference();});
+settingNarratorEnabled.addEventListener("change",savePrefs);
+const initialPrefs=loadPrefs();
+settingCursorEnabled.checked=initialPrefs.cursorEnabled!==false;
+settingCursorUrl.value=initialPrefs.cursorUrl||"";
+settingCursorColor.value=initialPrefs.cursorColor||"#ffffff";
+settingCursorSize.value=initialPrefs.cursorSize||32;
+settingCursorTrail.checked=initialPrefs.cursorTrail!==false;
+settingCustomCursorEnabled.checked=initialPrefs.customCursorEnabled!==false;
+settingPageTitle.value=initialPrefs.pageTitle===undefined?"Nora":initialPrefs.pageTitle;
+settingFaviconUrl.value=initialPrefs.faviconUrl||"";
+faviconUploadedData=initialPrefs.faviconUpload||"";
+settingBackgroundColor.value=initialPrefs.backgroundColor||"#000000";
+settingAccentColor.value=initialPrefs.accentColor||"#ffffff";
+fontUploadedData=initialPrefs.fontUpload||"";
+fontUploadedFormat=initialPrefs.fontFormat||"woff2";
+cursorUploadedData=initialPrefs.cursorUpload||"";
+settingSpeechEnabled.checked=!!initialPrefs.speechEnabled;
+settingNarratorEnabled.checked=!!initialPrefs.narratorEnabled;
+applyCursorSettings();
+applyThemeSettings();
+document.querySelectorAll("button").forEach(btn=>{
+  if(!btn.hasAttribute("aria-label") && !btn.title) btn.title=btn.innerText.trim().replace(/\s+/g," ");
+});
+document.addEventListener("pointerover",event=>{
+  if(!settingNarratorEnabled.checked)return;
+  const target=event.target.closest("button,.game,[role=button],a,select");
+  if(!target)return;
+  const text=(target.dataset.altName||target.getAttribute("aria-label")||target.querySelector(".game-info strong")?.textContent||target.innerText||target.alt||target.title||"").trim();
+  if(!text)return;
+  const now=Date.now(); if(text===narratorLastText&&now-narratorLastAt<1800)return;
+  narratorLastText=text;narratorLastAt=now;noraSpeak(text);
+});
+function openSiteVariant(kind){
+  const targetUrl=location.href;
+  let tab=null;
+  try { tab=window.open("about:blank","_blank"); } catch {}
+  if(!tab){settingsStatus.textContent="your browser blocked the new tab. allow pop-ups and try again.";return;}
+  const disguise=kind==="disguise";
+  const quotedBlank=kind==="quotedBlank";
+  const blankTitle='\u00a0\u200b\u00a0';
+  const safeUrl=targetUrl.replace(/&/g,"&amp;").replace(/"/g,"&quot;");
+  const inner=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${disguise?'Campus Student':blankTitle}</title></head><body style="margin:0;background:#000"><iframe title="nora" src="${safeUrl}" style="position:fixed;inset:0;width:100%;height:100%;border:0"></iframe></body></html>`;
+  function setDisguise(){
+    try{
+      tab.document.title="Campus Student";
+      let icon=tab.document.querySelector('link[rel~="icon"]');
+      if(!icon){icon=tab.document.createElement("link");icon.rel="icon";tab.document.head.appendChild(icon);}
+      icon.href="https://resources.finalsite.net/images/f_auto,q_auto/v1686340745/puhsdorg/kbja0jqffcfcisjmob5c/ic.png";
+      tab.document.documentElement.style.cssText="height:100%;overflow:auto";
+      tab.document.body.innerHTML="";
+      tab.document.body.style.cssText="margin:0;background:#fff;min-height:100%;overflow:auto";
+      const img=tab.document.createElement("img");
+      img.src="https://proxysuniversity.github.io/hidepage.png";
+      img.alt="Campus Student";
+      img.style.cssText="display:block;width:100%;height:auto;min-height:100vh;object-fit:contain;object-position:top";
+      tab.document.body.appendChild(img);
+    }catch{}
+  }
+  try{
+    if(kind==="blob"){
+      const blob=new Blob([inner],{type:"text/html"});
+      const blobUrl=URL.createObjectURL(blob);
+      tab.location.href=blobUrl;
+      settingsStatus.textContent="opened a blob tab.";
+    }else{
+      tab.document.open();tab.document.write(inner);tab.document.close();
+      // These variants intentionally use a visually blank title and no explicit favicon.
+      if(!disguise){
+        tab.document.title=blankTitle;
+        tab.document.querySelectorAll('link[rel~="icon"]').forEach(link=>link.remove());
+      }
+      if(disguise){
+        const activateOnSpace=event=>{
+          if((event.code==="Space" || event.key===" ") && !["INPUT","TEXTAREA"].includes(event.target?.tagName)){
+            event.preventDefault();setDisguise();
+          }
+        };
+        tab.document.addEventListener("keydown",activateOnSpace);
+        tab.document.addEventListener("keyup",event=>{if(event.code==="Space")event.preventDefault();});
+        const disguiseFrame=tab.document.querySelector("iframe");
+        disguiseFrame.addEventListener("load",()=>{
+          try{disguiseFrame.contentWindow.addEventListener("keydown",activateOnSpace);}catch{}
+        });
+        settingsStatus.textContent="opened the about:Blank disguise tab. press space to activate the disguise.";
+      }else if(quotedBlank){
+        settingsStatus.textContent='opened the about:"BLANK" variant with a blank title and no explicit favicon.';
+      }else settingsStatus.textContent="opened an about:blank tab with a blank title and no explicit favicon.";
+    }
+  }catch(error){settingsStatus.textContent="couldn't open that variant in this browser."; }
+}
+document.getElementById("openBlobVariant").addEventListener("click",()=>openSiteVariant("blob"));
+document.getElementById("openBlankVariant").addEventListener("click",()=>openSiteVariant("blank"));
+document.getElementById("openDisguiseVariant").addEventListener("click",()=>openSiteVariant("disguise"));
+document.getElementById("openQuotedBlankVariant").addEventListener("click",()=>openSiteVariant("quotedBlank"));
+
 </script>
+
+
 
 
 
