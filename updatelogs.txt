@@ -1,0 +1,6 @@
+- added a movies section powered by BingeAPI for showing them and really Vidy.st and The Movie Data Base for supplying the movies.
+- added avengers doomsday section where u can watch a list of movies to get ready for avengers doomsday, don't mind civil war though ima remove that
+- added a browser section, secured by a trafficing thing at the end of all those links so it can be unfiltered if u do this kind of stuff you will know what I mean.
+- added Nora speech recongition so you can be like "hey Nora, play the mentalist, season 1, episode 1"
+
+peace!
