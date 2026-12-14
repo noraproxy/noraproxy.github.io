@@ -220,6 +220,29 @@ body.native-cursor .custom-cursor,body.native-cursor .cursor-trail{display:none!
 @media(hover:none){.doomsday-item-copy{opacity:1;transform:none}}
 @media(max-width:600px){.movie-tile.doomsday-feature{grid-column:span 2;width:100%}.doomsday-modal{padding:10px}.doomsday-header{min-height:170px}.doomsday-heading{padding:18px 48px 18px 16px}.doomsday-heading h2{font-size:27px}.doomsday-item{flex-basis:130px;width:130px}.doomsday-close{right:8px;top:8px;width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){.doomsday-item img,.doomsday-item-copy{transition:none}}
+
+/* built-in browser */
+#browserTab{padding:8.4px 14.7px;transform:scale(1.05);transform-origin:center;position:relative;border-color:#666;background:linear-gradient(135deg,#171717,#080808);color:#eee;isolation:isolate}
+#browserTab:before{content:"";position:absolute;inset:-2px;border-radius:8px;padding:2px;background:linear-gradient(120deg,#444,#aaa,#292929,#777,#333);background-size:300% 300%;animation:browserBorderMove 4s linear infinite;z-index:-1;opacity:.95}
+#browserTab:after{content:"";position:absolute;inset:1px;border-radius:5px;background:#101010;z-index:-1}
+@keyframes browserBorderMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+#browserTab.active{background:linear-gradient(135deg,#242424,#090909)!important;color:#fff!important;border-color:#888!important}
+.browser-section{height:calc(100vh - 160px);height:calc(100dvh - 160px);min-height:360px;width:100%;display:flex;flex-direction:column;overflow:hidden;background:#000}
+.browser-toolbar{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:9px 22px;border-bottom:1px solid #292929;background:#080808}
+.browser-nav-button{height:36px;min-width:36px;padding:0 10px;border:1px solid #383838;border-radius:6px;background:#141414;color:#eee;font:18px Arial,sans-serif;display:grid;place-items:center;flex:0 0 auto}
+.browser-nav-button:hover{background:#292929;border-color:#777}
+#browserAddress{height:36px;min-width:0;flex:1;width:100%;padding:0 13px;border:1px solid #383838;border-radius:7px;outline:none;background:#111;color:#fff;font:13px Arial,Helvetica,sans-serif}
+#browserAddress:focus{border-color:#888;background:#151515}
+#browserFrame{display:block;flex:1 1 auto;width:100%;height:100%;min-height:0;border:0;background:#fff}
+#browserFullscreen{font-size:17px;font-weight:700}
+.browser-section:fullscreen{width:100vw;height:100vh;height:100dvh;min-height:0;background:#000}
+.browser-section:fullscreen .browser-toolbar{padding:10px 16px}
+.browser-section:fullscreen #browserFrame{flex:1;min-height:0}
+@media(max-width:520px){.browser-toolbar{padding:8px 12px;gap:5px}.browser-nav-button{min-width:32px;height:34px;padding:0 7px}#browserAddress{height:34px;font-size:12px}.browser-section{height:calc(100vh - 145px);height:calc(100dvh - 145px);min-height:360px}}
+#browserSection.browser-fallback-fullscreen{position:fixed;inset:0;z-index:99999;width:100vw;height:100vh;height:100dvh;min-height:0}
+#browserSection.browser-fallback-fullscreen #browserFrame{flex:1;min-height:0}
+@media(prefers-reduced-motion:reduce){#browserTab:before{animation:none}}
+
 </style>
 </head>
 <body>
@@ -234,6 +257,7 @@ body.native-cursor .custom-cursor,body.native-cursor .cursor-trail{display:none!
     <button class="section-tab" id="songsTab" type="button" aria-selected="false">songs</button>
     <button class="section-tab" id="moviesTab" type="button" aria-selected="false">watch</button>
     <button class="section-tab" id="speechTab" type="button" aria-selected="false">Nora Speech Recgonition</button>
+    <button class="section-tab" id="browserTab" type="button" aria-selected="false">browser</button>
     <div class="account-status" id="accountStatus" hidden><div class="account-status-info"><span id="accountStatusText"></span><button id="viewWebsiteIP" type="button" hidden>website info & changes</button></div><button id="signOutButton" type="button">lock</button></div>
     <button id="settingsButton" type="button" aria-label="settings" title="settings"><img src="https://noraproxy.github.io/settingsicon.png" alt=""></button>
   </nav>
@@ -290,6 +314,18 @@ body.native-cursor .custom-cursor,body.native-cursor .cursor-trail{display:none!
       </ul>
       <p class="speech-note">Voice recognition requires a supported browser, an internet connection in many browsers, and microphone permission. For safety, Nora only acts on commands that start with “Hey, Nora.” A browser may block closing its own tab; you can always close it normally.</p>
     </div>
+  </section>
+  <section class="page-section browser-section" id="browserSection" aria-label="browser" hidden>
+    <div class="browser-toolbar">
+      <button class="browser-nav-button" id="browserReload" type="button" aria-label="reload" title="reload">↻</button>
+      <button class="browser-nav-button" id="browserBack" type="button" aria-label="back" title="back">‹</button>
+      <button class="browser-nav-button" id="browserNext" type="button" aria-label="next" title="next">›</button>
+      <form id="browserAddressForm" style="display:flex;flex:1;min-width:0;margin:0">
+        <input id="browserAddress" type="search" placeholder="search or enter website" aria-label="search or enter website" autocomplete="url" spellcheck="false">
+      </form>
+      <button class="browser-nav-button" id="browserFullscreen" type="button" aria-label="enter browser fullscreen" title="fullscreen">⛶</button>
+    </div>
+    <iframe id="browserFrame" title="browser" src="about:blank" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay; clipboard-read; clipboard-write"></iframe>
   </section>
 </main>
 
@@ -478,6 +514,8 @@ const chatTab = document.getElementById("chatTab");
 const songsTab = document.getElementById("songsTab");
 const moviesTab = document.getElementById("moviesTab");
 const speechTab = document.getElementById("speechTab");
+const browserTab = document.getElementById("browserTab");
+const browserSection = document.getElementById("browserSection");
 const speechSection = document.getElementById("speechSection");
 const gamesSection = document.getElementById("gamesSection");
 const chatSection = document.getElementById("chatSection");
@@ -515,7 +553,8 @@ function showSection(section) {
   songsSection.hidden = !visible.has("songs");
   moviesSection.hidden = !visible.has("movies");
   speechSection.hidden = !visible.has("speech");
-  [[gamesTab,"games"],[chatTab,"chat"],[songsTab,"songs"],[moviesTab,"movies"],[speechTab,"speech"]].forEach(([tab,name]) => {
+  browserSection.hidden = !visible.has("browser");
+  [[gamesTab,"games"],[chatTab,"chat"],[songsTab,"songs"],[moviesTab,"movies"],[speechTab,"speech"],[browserTab,"browser"]].forEach(([tab,name]) => {
     const active = visible.has(name);
     tab.classList.toggle("active", active);
     tab.setAttribute("aria-selected", String(active));
@@ -696,6 +735,219 @@ chatTab.addEventListener("click", () => hasAccess() ? showSection("chat") : open
 songsTab.addEventListener("click", () => hasAccess() ? showSection("songs") : openAccountGate("songs"));
 moviesTab.addEventListener("click", () => showSection("movies"));
 speechTab.addEventListener("click", () => showSection("speech"));
+browserTab.addEventListener("click", () => showSection("browser"));
+
+// Browser toolbar with an embedded Nora Search page. Search results are rendered locally
+// inside the iframe using Wikipedia's public search API, so the search page itself does not
+// rely on embedding a third-party search-results website that may refuse iframes.
+const browserAddressForm = document.getElementById("browserAddressForm");
+const browserAddress = document.getElementById("browserAddress");
+const browserFrame = document.getElementById("browserFrame");
+const browserReload = document.getElementById("browserReload");
+const browserBack = document.getElementById("browserBack");
+const browserNext = document.getElementById("browserNext");
+const browserFullscreen = document.getElementById("browserFullscreen");
+function updateBrowserFullscreenButton() {
+  const isFullscreen = document.fullscreenElement === browserSection;
+  browserFullscreen.textContent = isFullscreen ? "⛶" : "⛶";
+  browserFullscreen.title = isFullscreen ? "exit fullscreen" : "fullscreen";
+  browserFullscreen.setAttribute("aria-label", isFullscreen ? "exit browser fullscreen" : "enter browser fullscreen");
+}
+browserFullscreen.addEventListener("click", async () => {
+  try {
+    if (document.fullscreenElement === browserSection) await document.exitFullscreen();
+    else if (browserSection.requestFullscreen) await browserSection.requestFullscreen();
+    else {
+      // Fallback for browsers without the Fullscreen API: expand the browser to the viewport.
+      browserSection.classList.toggle("browser-fallback-fullscreen");
+    }
+  } catch (error) {
+    browserSection.classList.toggle("browser-fallback-fullscreen");
+  }
+  updateBrowserFullscreenButton();
+});
+document.addEventListener("fullscreenchange", updateBrowserFullscreenButton);
+let browserHistory = [];
+let browserHistoryIndex = -1;
+let searchHistoryEnabled = true;
+function ensureNoraHistoryPanel() {
+  let panel = document.getElementById("noraHistoryPanel");
+  if (panel) return panel;
+  panel = document.createElement("div");
+  panel.id = "noraHistoryPanel";
+  panel.hidden = true;
+  panel.style.cssText = "position:fixed;inset:0;z-index:100000;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;font:14px Arial,sans-serif";
+  panel.innerHTML = '<section style="width:min(640px,100%);max-height:80vh;overflow:auto;background:#fff;color:#171717;border:1px solid #bbb;border-radius:12px;padding:18px;box-shadow:0 18px 60px #0005"><header style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h2 style="margin:0;font-size:20px">Nora browser history</h2><button id="noraHistoryClose" type="button" style="border:1px solid #ccc;background:#f5f5f5;border-radius:7px;padding:7px 11px;cursor:pointer">close ×</button></header><p id="noraHistoryMode" style="color:#666;margin:10px 0 14px"></p><div id="noraHistoryItems"></div></section>';
+  document.body.appendChild(panel);
+  panel.addEventListener("click", e => { if (e.target === panel) { panel.hidden = true; panel.style.display = "none"; } });
+  panel.querySelector("#noraHistoryClose").addEventListener("click", () => { panel.hidden = true; panel.style.display = "none"; });
+  return panel;
+}
+function showNoraHistory() {
+  const panel = ensureNoraHistoryPanel();
+  const list = panel.querySelector("#noraHistoryItems");
+  panel.querySelector("#noraHistoryMode").textContent = "Search history: " + (searchHistoryEnabled ? "on" : "off (Q toggles it)") + ". Press Alt+H to open or close this panel; press Q to toggle search-history recording.";
+  const entries = browserHistory.slice().reverse();
+  if (!entries.length) list.innerHTML = '<p style="color:#666">No browser history yet.</p>';
+  else list.innerHTML = entries.map((entry, i) => {
+    const label = entry.type === "search" ? "Search: " + entry.query : entry.url;
+    const safe = String(label).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[ch]));
+    return '<button type="button" data-history-index="' + (browserHistory.length - 1 - i) + '" style="display:block;text-align:left;width:100%;padding:10px 8px;border:0;border-bottom:1px solid #eee;background:#fff;color:#1558a6;cursor:pointer;overflow-wrap:anywhere">' + safe + '</button>';
+  }).join("");
+  list.querySelectorAll("button[data-history-index]").forEach(button => button.addEventListener("click", () => {
+    const index = Number(button.dataset.historyIndex), entry = browserHistory[index];
+    if (!entry) return;
+    browserHistoryIndex = index;
+    if (entry.type === "search") showNoraSearch(entry.query, false);
+    else openInNoraBrowser(entry.url, false);
+    panel.hidden = true;
+  }));
+  panel.hidden = false;
+  panel.style.display = "flex";
+}
+function toggleNoraSearchHistory() {
+  searchHistoryEnabled = !searchHistoryEnabled;
+  const panel = document.getElementById("noraHistoryPanel");
+  if (panel && !panel.hidden) showNoraHistory();
+}
+function openNoraHistory() {
+  const panel = ensureNoraHistoryPanel();
+  if (panel.hidden) showNoraHistory(); else { panel.hidden = true; panel.style.display = "none"; }
+}
+document.addEventListener("keydown", event => {
+  const target = event.target;
+  const typing = target && (target.matches("input, textarea, select") || target.isContentEditable);
+  if (event.altKey && event.key.toLowerCase() === "h") {
+    event.preventDefault();
+    openNoraHistory();
+    return;
+  }
+  if (!event.altKey && !event.ctrlKey && !event.metaKey && event.key.toLowerCase() === "q" && !typing) toggleNoraSearchHistory();
+});
+function normalizeBrowserUrl(raw) {
+  let value = String(raw || "").trim();
+  if (!value) return "";
+  if (value.includes(" ") || (!value.includes(".") && !value.startsWith("localhost") && !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(value))) {
+    return "nora-search:" + value;
+  }
+  if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(value)) value = "https://" + value;
+  try {
+    const url = new URL(value);
+    if (url.searchParams.get("utm_source") === "noraproxy.github.io") url.searchParams.delete("utm_source");
+    return url.href;
+  }
+  catch (error) { return "nora-search:" + raw.trim(); }
+}
+function withNoraSource(raw) {
+  try {
+    const url = new URL(raw);
+    url.searchParams.set("utm_source", "noraproxy.github.io");
+    return url.href;
+  } catch (error) { return raw; }
+}
+function noraSearchDocument(initialQuery) {
+  const safeQuery = String(initialQuery || "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nora Search</title><style>
+  *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#fff;color:#171717;font:15px Arial,Helvetica,sans-serif}body{min-height:100vh;padding:30px 22px 18px}main{max-width:980px;margin:0 auto;min-height:calc(100vh - 48px);display:flex;flex-direction:column}.brand{font-size:clamp(32px,5vw,46px);font-weight:750;letter-spacing:-2px;margin:4px 0 22px;text-align:center;color:#111}.brand span{color:#555}.search{display:flex;gap:8px;max-width:760px;width:100%;margin:0 auto 22px}.search input{flex:1;min-width:0;border:1px solid #cfcfcf;border-radius:8px;background:#fff;color:#111;padding:13px 15px;font-size:16px;outline:none;box-shadow:0 1px 3px #0000000d}.search input:focus{border-color:#777;box-shadow:0 0 0 2px #0000000c}.search button,.more{border:1px solid #c9c9c9;border-radius:8px;background:#f5f5f5;color:#111;padding:0 18px;font-weight:700;cursor:pointer}.search button:hover,.more:hover{background:#eaeaea}.results{display:flex;flex-direction:column;gap:0}.result{display:block;color:#222;text-decoration:none;padding:16px 12px;border-bottom:1px solid #e7e7e7;min-height:84px;cursor:pointer}.result:first-child{border-top:1px solid #e7e7e7}.result:hover{background:#fafafa}.title{font-size:17px;color:#1558a6;margin-bottom:6px}.result:hover .title{text-decoration:underline}.url{font-size:12px;color:#666;margin-bottom:6px;overflow-wrap:anywhere}.snippet{font-size:13px;line-height:1.5;color:#444}.status{color:#666;text-align:center;margin:25px 0}.more-wrap{text-align:center;padding:20px 0 14px}.more{padding:11px 28px;display:none}.more:disabled{opacity:.55;cursor:default}.search-foot{margin-top:auto;text-align:center;padding:35px 0 6px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#555;font-size:13px}.search-foot img{width:88px;height:auto;max-height:80px;object-fit:contain}.search-foot span{color:#555}.hint{font-size:12px;color:#777;text-align:center;margin:-10px 0 18px}@media(max-width:520px){body{padding:20px 12px 12px}.search{gap:6px}.search button{padding:0 12px}.result{padding:14px 8px}.search-foot{padding-top:24px}}
+  </style></head><body><main><h1 class="brand">nora search</h1><form class="search" id="sf"><input id="q" aria-label="Search" placeholder="Search the web…" value="${safeQuery}" autofocus><button type="submit">search</button></form><div class="results" id="results" aria-live="polite"><p class="status">Type something to search.</p></div><div class="more-wrap"><button class="more" id="more" type="button">search more</button></div><footer class="search-foot"><img src="https://noraproxy.github.io/logo.png" alt="Nora logo"><span>nora's search engine :)</span></footer></main><script>
+  const form=document.getElementById('sf'),input=document.getElementById('q'),out=document.getElementById('results'),more=document.getElementById('more');
+  let activeQuery='',offset=0,loading=false,hasMore=false;
+  function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  async function search(q,append=false){q=q.trim();if(!q||loading)return;if(!append){activeQuery=q;offset=0;out.innerHTML='';more.style.display='none';hasMore=false}else if(!hasMore)return;loading=true;more.disabled=true;more.textContent='searching…';if(!append)out.innerHTML='<p class="status">Searching…</p>';try{const u='https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(q)+'&format=json&origin=*&srlimit=4&sroffset='+offset;const r=await fetch(u);if(!r.ok)throw new Error('search unavailable');const d=await r.json();const items=d.query?.search||[];if(!append)out.innerHTML='';if(!items.length&&!append){out.innerHTML='<p class="status">No results found. Try another search.</p>';more.style.display='none';return}const html=items.map(x=>{const title=x.title.replace(/ /g,'_');const href='https://en.wikipedia.org/wiki/'+encodeURIComponent(title);return '<div class="result" role="link" tabindex="0" data-href="'+href+'"><div class="title">'+esc(x.title)+'</div><div class="url">wikipedia.org/wiki/'+esc(title)+'</div><div class="snippet">'+x.snippet+'</div></div>'}).join('');out.insertAdjacentHTML('beforeend',html);offset+=items.length;hasMore=items.length===4;more.style.display=hasMore?'inline-block':'none';more.textContent='search more';}catch(e){if(!append)out.innerHTML='<p class="status">Search could not connect. Check your connection and try again.</p>';more.style.display='none'}finally{loading=false;more.disabled=false;if(more.textContent==='searching…')more.textContent='search more'}}
+  out.addEventListener('click',e=>{const row=e.target.closest('.result[data-href]');if(row&&parent&&typeof parent.openInNoraBrowser==='function')parent.openInNoraBrowser(row.dataset.href)});out.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const row=e.target.closest('.result[data-href]');if(row){e.preventDefault();if(parent&&typeof parent.openInNoraBrowser==='function')parent.openInNoraBrowser(row.dataset.href)}}});form.addEventListener('submit',e=>{e.preventDefault();if(parent&&typeof parent.recordNoraSearch==='function')parent.recordNoraSearch(input.value);search(input.value,false)});more.addEventListener('click',()=>search(activeQuery,true));document.addEventListener('keydown',e=>{const t=e.target,typing=t&&(t.matches('input,textarea,select')||t.isContentEditable);if(e.altKey&&e.key.toLowerCase()==='h'){e.preventDefault();if(parent&&typeof parent.openNoraHistory==='function')parent.openNoraHistory()}else if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&e.key.toLowerCase()==='q'&&!typing){if(parent&&typeof parent.toggleNoraSearchHistory==='function')parent.toggleNoraSearchHistory()}});if(input.value.trim())search(input.value,false);
+  <\/script></body></html>`;
+}
+function recordBrowserHistory(entry) {
+  browserHistory = browserHistory.slice(0, browserHistoryIndex + 1);
+  browserHistory.push(entry);
+  browserHistoryIndex = browserHistory.length - 1;
+}
+function recordNoraSearch(query) {
+  const cleanQuery = String(query || "").trim();
+  if (!cleanQuery || !searchHistoryEnabled) return;
+  recordBrowserHistory({ type: "search", query: cleanQuery });
+}
+function showNoraSearch(query = "", addHistory = true) {
+  showSection("browser");
+  browserAddress.value = query;
+  browserFrame.srcdoc = noraSearchDocument(query);
+  if (addHistory) recordBrowserHistory({ type: "search", query });
+}
+function openInNoraBrowser(raw, addHistory = true) {
+  const cleanUrl = normalizeBrowserUrl(raw);
+  if (!cleanUrl) return;
+  showSection("browser");
+  if (cleanUrl.startsWith("nora-search:")) {
+    const query = cleanUrl.slice("nora-search:".length);
+    browserAddress.value = query;
+    browserFrame.srcdoc = noraSearchDocument(query);
+    if (addHistory && searchHistoryEnabled) recordBrowserHistory({ type: "search", query });
+    return;
+  }
+  browserAddress.value = cleanUrl;
+  browserFrame.removeAttribute("srcdoc");
+  browserFrame.src = withNoraSource(cleanUrl);
+  if (addHistory) recordBrowserHistory({ type: "url", url: cleanUrl });
+}
+browserAddressForm.addEventListener("submit", event => {
+  event.preventDefault();
+  openInNoraBrowser(browserAddress.value);
+});
+function syncBrowserAddress() {
+  try {
+    const current = new URL(browserFrame.contentWindow.location.href);
+    current.searchParams.delete("utm_source");
+    if (current.href !== "about:blank" && current.href !== "about:srcdoc") browserAddress.value = current.href;
+  } catch (error) { /* Cross-origin pages cannot expose their current URL to the parent page. */ }
+}
+browserFrame.addEventListener("load", syncBrowserAddress);
+browserReload.addEventListener("click", () => {
+  const entry = browserHistory[browserHistoryIndex];
+  if (entry?.type === "search") showNoraSearch(entry.query, false);
+  else if (entry?.type === "url") { browserAddress.value = entry.url; browserFrame.removeAttribute("srcdoc"); browserFrame.src = withNoraSource(entry.url); }
+  else { try { browserFrame.contentWindow.location.reload(); } catch (error) { browserFrame.src = browserFrame.src; } }
+});
+browserBack.addEventListener("click", () => {
+  if (browserHistoryIndex > 0) {
+    browserHistoryIndex--;
+    const entry = browserHistory[browserHistoryIndex];
+    if (entry.type === "search") { browserAddress.value = entry.query; browserFrame.srcdoc = noraSearchDocument(entry.query); }
+    else { browserAddress.value = entry.url; browserFrame.removeAttribute("srcdoc"); browserFrame.src = withNoraSource(entry.url); }
+  }
+});
+browserNext.addEventListener("click", () => {
+  if (browserHistoryIndex < browserHistory.length - 1) {
+    browserHistoryIndex++;
+    const entry = browserHistory[browserHistoryIndex];
+    if (entry.type === "search") { browserAddress.value = entry.query; browserFrame.srcdoc = noraSearchDocument(entry.query); }
+    else { browserAddress.value = entry.url; browserFrame.removeAttribute("srcdoc"); browserFrame.src = withNoraSource(entry.url); }
+  }
+});
+// Show Nora Search immediately when the browser section is opened for the first time.
+let noraSearchInitialized = false;
+const originalShowSectionForBrowser = showSection;
+function ensureBrowserSearchStart() {
+  if (!noraSearchInitialized && browserFrame.getAttribute("src") === "about:blank") {
+    noraSearchInitialized = true;
+    showNoraSearch("");
+  }
+}
+browserTab.addEventListener("click", ensureBrowserSearchStart);
+
+// Route ordinary links clicked anywhere on Nora into the built-in browser instead of a new tab.
+// Links inside third-party iframe pages stay inside that iframe naturally; browsers prevent this
+// page from intercepting clicks inside cross-origin websites.
+document.addEventListener("click", event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+  if (!link || link.hasAttribute("download") || link.target === "_blank") return;
+  const href = link.getAttribute("href");
+  if (!href || href.startsWith("#") || href.startsWith("javascript:") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+  const targetUrl = new URL(href, location.href);
+  if (targetUrl.origin === location.origin && targetUrl.pathname === location.pathname && targetUrl.hash) return;
+  event.preventDefault();
+  openInNoraBrowser(targetUrl.href);
+}, true);
 updateAccountStatus();
 
 const container = document.getElementById("games");
@@ -1220,12 +1472,16 @@ function closeGame() {
 }
 
 cards.forEach(card => {
-  card.addEventListener("click", () => openGame(card._gameData, card));
-
+  const openCardDestination = () => {
+    const game = card._gameData;
+    if (game && game.link) openInNoraBrowser(game.link);
+    else openGame(game, card);
+  };
+  card.addEventListener("click", openCardDestination);
   card.addEventListener("keydown", event => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      openGame(card._gameData, card);
+      openCardDestination();
     }
   });
 });
