@@ -4,6 +4,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* SITE CONFIG — edit these values */
+window.NORA_CONFIG = {
+  maintenance: false,
+  maintenanceMessage: "Nora is currently under maintenance. Please check back soon.",
+  showWipNotice: true,
+  showWipNoticeText: "Nora (v1.4.6), If anything happens in the browser that is not my fault, the browsers not fully done yet, nor is the website/app, this website is still in w.i.p, things are still getting added and done, (reminder: on december 20th we are shutting down the website until it's done"
+};
+if (window.NORA_CONFIG.maintenance) {
+  document.documentElement.classList.add("maintenance-mode");
+  document.documentElement.style.setProperty("--maintenance-message", JSON.stringify(window.NORA_CONFIG.maintenanceMessage));
+}
+</script>
 <title>Nora</title>
 <meta name="description" content="nora is a upcoming w.i.p proxy where u can chat, call, play games, watch movies, use ai alot of more features, stay tuned, install to keep yourself updated!">
 
@@ -23,6 +36,9 @@
 <meta name="format-detection" content="telephone=no">
 
 <style>
+html.maintenance-mode,html.maintenance-mode body{background:#fff!important;color:#000!important;min-height:100%;}
+html.maintenance-mode body>*{display:none!important;}
+html.maintenance-mode body::before{content:var(--maintenance-message,"Nora is currently under maintenance.");display:block;position:fixed;inset:0;background:#fff;color:#000;padding:24px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px Arial,Helvetica,sans-serif;text-transform:none!important;z-index:2147483647;}
 /* keep all displayed website text lowercase */
 body{ text-transform: lowercase; }
 input,textarea,select,button{ text-transform: lowercase; }
@@ -50,7 +66,7 @@ main{width:100%;max-width:none;margin:0;padding:10px 0 0;min-height:calc(100vh -
 .category-picker{display:inline-flex;align-items:center}
 .category-select{width:auto;min-width:0;max-width:190px;padding:3px 5px;border:1px solid #777;border-radius:2px;background:ButtonFace;color:ButtonText;font:13px Arial,Helvetica,sans-serif;cursor:auto}
 .empty-category{display:none;margin:0;padding:16px 0;color:#888;font-size:13px}
-.section-tabs{display:flex;gap:8px;align-items:center;margin:4px 0 14px;padding:0 22px}.section-tab{appearance:none;border:1px solid #444;border-radius:6px;background:#111;color:#aaa;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}.section-tab.active{background:#fff;color:#000;border-color:#fff}.chat-tab{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}.chat-tab small{font-size:10px;font-weight:400;color:#888;line-height:1.2}.chat-tab.active small{color:#666}.page-section[hidden]{display:none!important}
+.section-tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 14px;padding:0 22px}.section-tab{appearance:none;border:1px solid #444;border-radius:6px;background:#111;color:#aaa;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}.section-tab.active{background:#fff;color:#000;border-color:#fff}.nora-wip-notice{flex:1 1 250px;min-width:180px;color:#888;font-size:11px;line-height:1.45;text-transform:none!important}.chat-tab{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}.chat-tab small{font-size:10px;font-weight:400;color:#888;line-height:1.2}.chat-tab.active small{color:#666}.page-section[hidden]{display:none!important}
 .game-category{padding:0 22px}.embed-section{display:block;margin:0;padding:0;width:100%;height:calc(100vh - 160px);height:calc(100dvh - 160px);min-height:360px;overflow:hidden}.embed-frame{display:block;width:100%;height:100%;min-height:0;border:0;border-radius:0;outline:0;background:#000}@media(max-width:520px){main{padding-top:8px}.section-tabs{padding:0 12px;margin-bottom:10px}.game-category{padding:0 12px}.embed-section{height:calc(100vh - 145px);height:calc(100dvh - 145px);min-height:360px}}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
 .game[hidden]{display:none!important}
@@ -258,6 +274,7 @@ body.native-cursor .custom-cursor,body.native-cursor .cursor-trail{display:none!
     <button class="section-tab" id="moviesTab" type="button" aria-selected="false">watch</button>
     <button class="section-tab" id="speechTab" type="button" aria-selected="false">Nora Speech Recgonition</button>
     <button class="section-tab" id="browserTab" type="button" aria-selected="false">browser</button>
+    <span class="nora-wip-notice" id="noraWipNotice"></span>
     <div class="account-status" id="accountStatus" hidden><div class="account-status-info"><span id="accountStatusText"></span><button id="viewWebsiteIP" type="button" hidden>website info & changes</button></div><button id="signOutButton" type="button">lock</button></div>
     <button id="settingsButton" type="button" aria-label="settings" title="settings"><img src="https://noraproxy.github.io/settingsicon.png" alt=""></button>
   </nav>
@@ -419,6 +436,16 @@ body.native-cursor .custom-cursor,body.native-cursor .cursor-trail{display:none!
 <audio id="doomsdayMusic" preload="none" loop src="https://noraproxy.github.io/Alan%20Silvestri%20-%20The%20Avengers%20(From%20The%20Avengers%20).mp3"></audio>
 
 <script src="https://unpkg.com/movie-art"></script>
+<script>
+// Apply the W.I.P. notice setting from the SITE CONFIG at the top of this file.
+document.addEventListener("DOMContentLoaded", () => {
+  const notice = document.querySelector(".nora-wip-notice");
+  if (notice) {
+    notice.hidden = !window.NORA_CONFIG.showWipNotice;
+    notice.textContent = window.NORA_CONFIG.showWipNoticeText;
+  }
+});
+</script>
 <script>
 const games = [
   {"Noah's tutoring games": false, "name": "basket random", "image": "https://imgs.crazygames.com/basket-random_16x9/20240617090207/basket-random_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop", "link": "https://proxysuniversity.github.io/games/basket-random.html"},
@@ -1474,8 +1501,8 @@ function closeGame() {
 cards.forEach(card => {
   const openCardDestination = () => {
     const game = card._gameData;
-    if (game && game.link) openInNoraBrowser(game.link);
-    else openGame(game, card);
+    // Launch games in Nora's full-screen game player, not the built-in browser section.
+    if (game && game.link) openGame(game, card);
   };
   card.addEventListener("click", openCardDestination);
   card.addEventListener("keydown", event => {
