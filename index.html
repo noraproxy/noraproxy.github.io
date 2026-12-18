@@ -229,6 +229,7 @@ body.native-cursor .custom-cursor,body.native-cursor .cursor-trail{display:none!
 .doomsday-list{display:flex;flex-direction:row;gap:12px;overflow-x:auto;overflow-y:hidden;padding:12px 0 10px;scroll-snap-type:x mandatory;align-items:flex-start;scrollbar-color:#555 transparent;scrollbar-width:thin}
 .doomsday-item{display:flex;flex:0 0 150px;flex-direction:column;gap:7px;align-items:stretch;width:150px;padding:0 0 4px;border:0;border-radius:0;background:transparent;color:#fff;text-align:left;scroll-snap-align:start;cursor:pointer;position:relative}
 .doomsday-item:after{content:none}
+.doomsday-item.doomsday-final-feature{flex-basis:180px;width:180px}
 .doomsday-item img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:0;background:transparent;transition:opacity .15s}
 .doomsday-item:hover img,.doomsday-item:focus-visible img{opacity:.8}
 .doomsday-item-copy{opacity:0;transform:translateY(3px);transition:opacity .15s ease,transform .15s ease}.doomsday-item:hover .doomsday-item-copy,.doomsday-item:focus-visible .doomsday-item-copy{opacity:1;transform:none}.doomsday-item strong{display:block;font-size:12px;line-height:1.35;margin-bottom:4px}.doomsday-item small{color:#999;font-size:10px;line-height:1.4}
@@ -1051,6 +1052,7 @@ const movies = [
   // Example: image:"https://your-site.com/your-thumbnail.jpg"
   // Use a direct image URL (JPG, PNG, or WebP). The image field controls the visible tile thumbnail.
   // Recently requested titles — kept first in the Watch library.
+  {title:"avengers: doomsday",id:1003596,type:"movie",collection:"marvel collection",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr7tdbsPo0ilUYBhvSUWUe686VrCOIhh-kH7EE4GlAJPk-Cqa4boqVoco&s=10",description:"The Avengers, Wakandans, Fantastic Four, Thunderbolts, and X-Men face Doctor Doom."},
   {title:"spider-man: brand new day",id:969681,type:"movie",collection:"spider-man collection",image:"https://4kwallpapers.com/images/walls/thumbs_2t/26612.jpg",description:"Peter Parker returns as Spider-Man in the next chapter of the Marvel story."},
   {title:"invincible",id:95557,type:"tv",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVw5xeOZoEejfaQ1AL6azplvH-voPBvxFr4hBTRwD4Jg&s=10",description:"Mark Grayson develops superhero powers and learns what being a hero really means."},
   // Recently requested titles, kept at the top so they are easy to find.
@@ -1190,7 +1192,6 @@ const doomsdayRelatedTitles = [
   {title:"X-Men",id:36657,type:"movie",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz7Y-qY99vknb1OsoLKjSj3ygWZ66DzrTJ9ORIwJnVDA&s=10"},
   {title:"X2",id:36658,type:"movie",image:"https://lumiere-a.akamaihd.net/v1/images/image_0f350195.jpeg?region=0,0,1024,441&width=960"},
   {title:"Captain America: The First Avenger",id:1771,type:"movie",image:"https://image.tmdb.org/t/p/w500/vSNxAJTlD0r02V9sPYpOjqDZXUK.jpg"},
-  {title:"Captain America: Civil War",id:271110,type:"movie",image:"https://image.tmdb.org/t/p/w500/rAGiXaUfPzY7CDEyNKUofk3Kw2e.jpg"},
   {title:"The Avengers",id:24428,type:"movie",image:"https://image.tmdb.org/t/p/w500/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg"},
   {title:"Avengers: Infinity War",id:299536,type:"movie",image:"https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg"},
   {title:"Avengers: Endgame",id:299534,type:"movie",image:"https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg"},
@@ -1202,7 +1203,8 @@ const doomsdayRelatedTitles = [
   {title:"Deadpool & Wolverine",id:533535,type:"movie",image:"https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg"},
   {title:"Doctor Strange in the Multiverse of Madness",id:453395,type:"movie",image:"https://m.media-amazon.com/images/S/pv-target-images/a75ce14beee6899bab1f465bbb75a22796b911741166a91107f0a13cf464ca06._UR1920,1080_.jpg"},
   {title:"Thunderbolts",id:986056,type:"movie",image:"https://bleedingcool.com/wp-content/uploads/2025/04/Thunderbolts_IMAX_SpecialScreening_Digital_KA_v2_Lg-2000x1125.jpg"},
-  {title:"The Fantastic Four: First Steps",id:617126,type:"movie",image:"https://www.superherohype.com/wp-content/uploads/sites/4/2025/07/Fantastic-Four-First-Steps-Teaser-Poster.jpg?w=1024"}
+  {title:"The Fantastic Four: First Steps",id:617126,type:"movie",image:"https://www.superherohype.com/wp-content/uploads/sites/4/2025/07/Fantastic-Four-First-Steps-Teaser-Poster.jpg?w=1024"},
+  {title:"Avengers: Doomsday",id:1003596,type:"movie",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr7tdbsPo0ilUYBhvSUWUe686VrCOIhh-kH7EE4GlAJPk-Cqa4boqVoco&s=10"}
 ];
 function openDoomsdayEvent(){
   doomsdayModal.hidden = false;
@@ -1219,6 +1221,7 @@ function openDoomsdayEvent(){
     const item = document.createElement("button");
     item.type = "button";
     item.className = "doomsday-item";
+    if (entry.id === 1003596 && entry.type === "movie") item.classList.add("doomsday-final-feature");
     item.setAttribute("aria-label", `open ${entry.title}`);
     const img = document.createElement("img");
     img.src = movie.image || entry.image || `https://placehold.co/640x360/111111/ffffff?text=${encodeURIComponent(entry.title)}`;
