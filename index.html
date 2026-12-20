@@ -10,7 +10,7 @@ window.NORA_CONFIG = {
   maintenance: false,
   maintenanceMessage: "Nora is currently under maintenance. Please check back soon.",
   showWipNotice: true,
-  showWipNoticeText: "Nora (v1.5.3), If anything happens in the browser that is not my fault, the browsers not fully done yet, nor is the website/app, this website is still in w.i.p, things are still getting added and done, (i've updated songs and working on my game so this website will be updated barley maybe) ppl who are biased like JACOBI needs to read this...."
+  showWipNoticeText: "Nora (v1.5.4), If anything happens in the browser that is not my fault, the browsers not fully done yet, nor is the website/app, this website is still in w.i.p, things are still getting added and done, (i've updated songs and added dune 3! and working on my game so this website will be updated barley maybe) ppl who are biased like JACOBI needs to read this...."
 };
 if (window.NORA_CONFIG.maintenance) {
   document.documentElement.classList.add("maintenance-mode");
@@ -1056,7 +1056,7 @@ const movies = [
   // Example: image:"https://your-site.com/your-thumbnail.jpg"
   // Use a direct image URL (JPG, PNG, or WebP). The image field controls the visible tile thumbnail.
   // Recently requested titles — kept first in the Watch library.
-  {title:"avengers: doomsday",id:1003596,type:"movie",collection:"marvel collection",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr7tdbsPo0ilUYBhvSUWUe686VrCOIhh-kH7EE4GlAJPk-Cqa4boqVoco&s=10",description:"The Avengers, Wakandans, Fantastic Four, Thunderbolts, and X-Men face Doctor Doom.", "notice": false, "noticetext": "", "hide": false},
+  {title:"avengers: doomsday",id:1003596,type:"movie",collection:"marvel collection",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr7tdbsPo0ilUYBhvSUWUe686VrCOIhh-kH7EE4GlAJPk-Cqa4boqVoco&s=10",description:"The Avengers, Wakandans, Fantastic Four, Thunderbolts, and X-Men face Doctor Doom.", "notice": true, "noticetext": "(Movie has bad provider and quality at the moment.)", "hide": false},
   {title:"spider-man: brand new day",id:969681,type:"movie",collection:"spider-man collection",image:"https://4kwallpapers.com/images/walls/thumbs_2t/26612.jpg",description:"Peter Parker returns as Spider-Man in the next chapter of the Marvel story.", "notice": false, "noticetext": "", "hide": false},
   {title:"invincible",id:95557,type:"tv",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVw5xeOZoEejfaQ1AL6azplvH-voPBvxFr4hBTRwD4Jg&s=10",description:"Mark Grayson develops superhero powers and learns what being a hero really means.", "notice": false, "noticetext": "", "hide": false},
   // Recently requested titles, kept at the top so they are easy to find.
@@ -1082,7 +1082,8 @@ const movies = [
   {title:"deadpool & wolverine",id:533535,type:"movie",collection:"superhero collection",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMkPgacnumvSez7LU2jeSGQCovK0YsFVFJ360Q3b9SqJZlcutD7Ih4VUVB&s=10", "notice": false, "noticetext": "", "hide": false},
   {title:"captain america: civil war",id:271110,type:"movie",collection:"marvel collection",image:"https://image.tmdb.org/t/p/w1280/rAGiXaUfPzY7CDEyNKUofk3Kw2e.jpg",description:"Captain America and Iron Man clash over the future of the Avengers.", "notice": false, "noticetext": "", "hide": false},
   {title:"dune",id:438631,type:"movie",collection:"sci-fi collection",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFygE8a3Vz4uvFpmlLAFR73YHvOzwH3QKimtKjT01oyw&s=10",description:"Paul Atreides travels to the dangerous desert planet Arrakis.", "notice": false, "noticetext": "", "hide": false},
-  {title:"dune: part two",id:693134,type:"movie",collection:"sci-fi collection",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjMgClBrXx9cV5LkcPIuZZ8xJoVt7X5KUBwVkkgUKXvZr5_tdvGzNEGEI&s=10",description:"Paul unites with the Fremen as the struggle for Arrakis continues.", "notice": true, "noticetext": "Adding Dune 3, Dec 20th!", "hide": false},
+  {title:"dune: part two",id:693134,type:"movie",collection:"sci-fi collection",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjMgClBrXx9cV5LkcPIuZZ8xJoVt7X5KUBwVkkgUKXvZr5_tdvGzNEGEI&s=10",description:"Paul unites with the Fremen as the struggle for Arrakis continues.", "notice": false, "noticetext": "Adding Dune 3, Dec 20th!", "hide": false},
+  {title:"dune: part three",id:1170608,type:"movie",collection:"sci-fi collection",image:"https://upload.wikimedia.org/wikipedia/commons/b/b9/Dune_part_three_title_with_orange_awesome_background.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",description:"set nearly two decades after seizing the throne, emperor paul Atreides faces the devastating fallout of a galaxy-wide holy war waged in his name.", "notice": true, "noticetext": "New! (Movie has bad provider and quality at the moment.)", "hide": false},
   // animation collection
   // action and adventure
   {title:"the minecraft movie",id:950387,type:"movie",collection:"action & adventure",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYrIfANrIQyoCpfGGRTvneop5s3hEKXq0giQvBZHYMLSXWFgESkHNRyz8&s=10", "notice": true, "noticetext": "Getting Replaced, Dec 25th!", "hide": false},
